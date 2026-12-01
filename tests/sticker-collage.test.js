@@ -67,6 +67,10 @@ test("stickerUrls points at the pinned original files", () => {
   assert.match(fallback, /^https:\/\/raw\.githubusercontent\.com\//);
 });
 
+test("bird stickers are pinned to an upstream commit, not a branch", () => {
+  assert.match(index.tag, /^[0-9a-f]{40}$/);
+});
+
 test("mammal stickers come from their own repository, pinned to a commit", () => {
   const deer = matchSticker(mammals, "Odocoileus virginianus");
   assert.equal(deer.key, "mammal/Odocoileus_virginianus");
