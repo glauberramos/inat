@@ -265,11 +265,13 @@ function seededRandom(seed) {
 }
 
 // How much of the page a bird gets, before scaling. Default: area follows
-// mass^0.4, which keeps small birds visible next to big ones. True size: length
+// mass^0.4, which keeps small birds visible next to big ones (layoutCollage
+// lowers the power when one animal would outgrow the page). True size: length
 // follows the cube root of mass, so area follows mass^(2/3).
-function stickerWeight(massG, trueSize) {
+const EVEN_POWER = 0.4;
+function stickerWeight(massG, trueSize, power = EVEN_POWER) {
   const mass = Math.max(massG || 0, 2);
-  return trueSize ? Math.pow(mass, 2 / 3) : Math.pow(mass, 0.4);
+  return trueSize ? Math.pow(mass, 2 / 3) : Math.pow(mass, power);
 }
 
 const MONTH_NAMES = [
@@ -492,7 +494,6 @@ function layoutCollage(birds, options) {
   candidates.sort((a, b) => a.d - b.d);
 
   const weights = birds.map((bird) => stickerWeight(bird.massG, trueSize));
-  const totalWeight = weights.reduce((sum, w) => sum + w, 0) || 1;
   const order = birds
     .map((_, i) => i)
     .sort((a, b) => weights[b] - weights[a] || (birds[a].key < birds[b].key ? -1 : 1));
@@ -515,21 +516,40 @@ function layoutCollage(birds, options) {
   function pack(fill) {
     const occupied = new Uint8Array(cols * rows);
     markReserve(occupied, cols, rows, cell, reserve);
-    const k = (fill * freeArea) / totalWeight;
     // Size each sticker by the area its bird covers, not its box.
-    const sizes = birds.map((bird, i) => {
-      const boxArea = (k * weights[i]) / Math.max(bird.opaque || 0.5, 0.15);
-      const h = Math.sqrt(boxArea / bird.aspect);
-      return { w: h * bird.aspect, h };
-    });
-    // No sticker may be wider or taller than maxShare of the page. Shrink them
-    // all by the same factor rather than capping the big ones, so the sizes
-    // keep following mass exactly (a few big birds would otherwise all come
-    // out the same size).
-    const limit = Math.min(
-      1,
-      ...sizes.map((s) => Math.min((maxShare * height) / s.h, (maxShare * width) / s.w))
-    );
+    function sizesFor(w) {
+      const k = (fill * freeArea) / (w.reduce((sum, x) => sum + x, 0) || 1);
+      return birds.map((bird, i) => {
+        const boxArea = (k * w[i]) / Math.max(bird.opaque || 0.5, 0.15);
+        const h = Math.sqrt(boxArea / bird.aspect);
+        return { w: h * bird.aspect, h };
+      });
+    }
+    // How far the stickers must shrink so none is wider or taller than
+    // maxShare of the page (1: they fit).
+    const limitOf = (s) =>
+      Math.min(1, ...s.map((b) => Math.min((maxShare * height) / b.h, (maxShare * width) / b.w)));
+    let sizes = sizesFor(weights);
+    let limit = limitOf(sizes);
+    if (limit < 1 && !trueSize) {
+      // One animal far heavier than the rest (a whale among mice) would
+      // outgrow the page. Rather than shrinking everyone to fit it, even the
+      // sizes out further: the highest power of mass that fits, so heavier
+      // animals still come out bigger and the page stays full.
+      let lo = 0;
+      let hi = EVEN_POWER;
+      for (let step = 0; step < 20; step++) {
+        const mid = (lo + hi) / 2;
+        if (limitOf(sizesFor(birds.map((bird) => stickerWeight(bird.massG, false, mid)))) >= 1)
+          lo = mid;
+        else hi = mid;
+      }
+      sizes = sizesFor(birds.map((bird) => stickerWeight(bird.massG, false, lo)));
+      limit = limitOf(sizes);
+    }
+    // In true size, shrink them all by the same factor rather than capping the
+    // big ones, so the sizes keep following mass exactly (a few big birds would
+    // otherwise all come out the same size).
     const placed = [];
     for (const i of order) {
       const bird = birds[i];

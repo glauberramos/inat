@@ -292,6 +292,46 @@ test("layoutCollage keeps true-size proportions when the biggest birds hit the s
   assert.ok(Math.max(...placements.map((p) => p.h)) <= 900 * 0.36 + 1e-9);
 });
 
+test("layoutCollage fills the page when one animal is far heavier than the rest", () => {
+  // Mammals: a right whale (23 t) with a manatee, dolphins and a few dozen
+  // small and middling ones. Shrinking everyone to fit the whale under the size
+  // cap left the collage a small island in the middle of the page.
+  const masses = [2.3e7, 433333, 175000, 48000, 30000, 8000, 5000, 3000, 900, 600, 200, 40, 13];
+  // The whale and the manatee are wide stickers, so they hit the cap first.
+  const wide = { width: 78, height: 30, data: new Uint8Array(78 * 30).fill(1) };
+  const birds = Array.from({ length: 30 }, (_, i) => {
+    const { mask, opaque } = ellipseMask();
+    const massG = masses[i % masses.length] * (1 + i / 100);
+    return massG > 1e5
+      ? { key: `animal${i}`, massG, aspect: 2.6, opaque: 0.6, mask: wide }
+      : { key: `animal${i}`, massG, aspect: 0.75, opaque, mask };
+  });
+  const width = 1600;
+  const height = 2000;
+  const { placements } = layoutCollage(birds, {
+    width,
+    height,
+    reserve: [{ x: 500, y: 750, w: 600, h: 500 }],
+  });
+  assert.equal(placements.length, birds.length);
+  const area = placements.reduce((sum, p) => sum + p.w * p.h, 0);
+  assert.ok(
+    area / (width * height) > 0.3,
+    `stickers cover ${((100 * area) / (width * height)).toFixed(1)}% of the page`
+  );
+  assert.ok(Math.max(...placements.map((p) => p.h)) <= height * 0.36 + 1e-9);
+  // Heavier animals still cover more of the page.
+  const byKey = new Map(birds.map((bird) => [bird.key, bird]));
+  const covered = (p) => p.w * p.h * byKey.get(p.key).opaque;
+  const byMass = placements.slice().sort((a, b) => byKey.get(b.key).massG - byKey.get(a.key).massG);
+  for (let i = 1; i < byMass.length; i++) {
+    assert.ok(
+      covered(byMass[i - 1]) >= covered(byMass[i]) - 1e-6,
+      `${byMass[i - 1].key} is smaller than ${byMass[i].key}`
+    );
+  }
+});
+
 test("centerText swaps in the typed lines and keeps the automatic ones for blanks", () => {
   const auto = {
     who: "@pampasorro",
