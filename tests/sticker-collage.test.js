@@ -293,16 +293,45 @@ test("layoutCollage keeps true-size proportions when the biggest birds hit the s
 });
 
 test("layoutCollage fills the page when one animal is far heavier than the rest", () => {
-  // Mammals: a right whale (23 t) with a manatee, dolphins and a few dozen
-  // small and middling ones. Shrinking everyone to fit the whale under the size
+  // Mammals, like a Brazilian list: a right whale (23 t), a manatee, two
+  // dolphins and a sea lion among capybaras, peccaries, monkeys, opossums,
+  // guinea pigs and bats. Shrinking everyone to fit the whale under the size
   // cap left the collage a small island in the middle of the page.
-  const masses = [2.3e7, 433333, 175000, 48000, 30000, 8000, 5000, 3000, 900, 600, 200, 40, 13];
-  // The whale and the manatee are wide stickers, so they hit the cap first.
+  const giants = [2.3e7, 433333, 175000, 45000];
+  const masses = [
+    ...giants,
+    150000,
+    48000,
+    35000,
+    25000,
+    9000,
+    6937,
+    5000,
+    4000,
+    3500,
+    3000,
+    2500,
+    1500,
+    1200,
+    900,
+    800,
+    549,
+    400,
+    300,
+    200,
+    150,
+    100,
+    60,
+    40,
+    25,
+    14,
+    13,
+  ];
+  // The sea mammals are wide stickers, so they hit the cap first.
   const wide = { width: 78, height: 30, data: new Uint8Array(78 * 30).fill(1) };
-  const birds = Array.from({ length: 30 }, (_, i) => {
+  const birds = masses.map((massG, i) => {
     const { mask, opaque } = ellipseMask();
-    const massG = masses[i % masses.length] * (1 + i / 100);
-    return massG > 1e5
+    return giants.includes(massG)
       ? { key: `animal${i}`, massG, aspect: 2.6, opaque: 0.6, mask: wide }
       : { key: `animal${i}`, massG, aspect: 0.75, opaque, mask };
   });
@@ -320,14 +349,31 @@ test("layoutCollage fills the page when one animal is far heavier than the rest"
     `stickers cover ${((100 * area) / (width * height)).toFixed(1)}% of the page`
   );
   assert.ok(Math.max(...placements.map((p) => p.h)) <= height * 0.36 + 1e-9);
-  // Heavier animals still cover more of the page.
+  // Among stickers of the same shape, heavier animals still come out bigger,
+  // and the whale is the widest sticker on the page.
   const byKey = new Map(birds.map((bird) => [bird.key, bird]));
   const covered = (p) => p.w * p.h * byKey.get(p.key).opaque;
-  const byMass = placements.slice().sort((a, b) => byKey.get(b.key).massG - byKey.get(a.key).massG);
-  for (let i = 1; i < byMass.length; i++) {
+  for (const aspect of [0.75, 2.6]) {
+    const byMass = placements
+      .filter((p) => byKey.get(p.key).aspect === aspect)
+      .sort((a, b) => byKey.get(b.key).massG - byKey.get(a.key).massG);
+    for (let i = 1; i < byMass.length; i++) {
+      assert.ok(
+        covered(byMass[i - 1]) >= covered(byMass[i]) - 1e-6,
+        `${byMass[i - 1].key} is smaller than ${byMass[i].key}`
+      );
+    }
+  }
+  const widest = placements.reduce((a, b) => (b.w > a.w ? b : a));
+  assert.equal(byKey.get(widest.key).massG, 2.3e7);
+  // Only the giants give way: the rest keep their exact sizes, so a coypu
+  // (7 kg) still comes out clearly bigger than a guinea pig (550 g).
+  const ordinary = placements.filter((p) => byKey.get(p.key).massG < 10000);
+  const perWeight = ordinary.map((p) => covered(p) / Math.pow(byKey.get(p.key).massG, 0.4));
+  for (const value of perWeight) {
     assert.ok(
-      covered(byMass[i - 1]) >= covered(byMass[i]) - 1e-6,
-      `${byMass[i - 1].key} is smaller than ${byMass[i].key}`
+      Math.abs(value / perWeight[0] - 1) < 1e-6,
+      `sizes don't follow mass: ${perWeight.join(", ")}`
     );
   }
 });
