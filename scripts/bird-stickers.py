@@ -25,7 +25,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "alchaincyf/huashu-bird-sticker"
-REF = "729d372f553a594ade354d0771aef5217237f6d7"  # main, data 2.3.13 (2026-12-01)
+REF = "c47e1d03c0255a28884cbb7bc01b57c8702465d9"  # main, data 2.3.15 (2026-12-13)
 IUCN = ["", "LC", "NT", "VU", "EN", "CR", "EW", "EX", "DD"]
 
 
