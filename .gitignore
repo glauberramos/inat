@@ -5,3 +5,5 @@ node_modules/
 /scripts/.env
 /docs/
 __pycache__/
+/.cache/
+.DS_Store
