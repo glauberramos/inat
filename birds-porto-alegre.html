@@ -12,15 +12,16 @@
     <link rel="icon" href="favicon.ico" />
     <meta name="theme-color" content="#f2f2f7" />
     <link rel="canonical" href="https://glauberramos.github.io/inat/birds-porto-alegre" />
-    <meta name="description" content="Aves de Porto Alegre, com fotos e cantos." />
+    <meta name="description" content="Aves de Porto Alegre, com ilustrações e cantos." />
     <meta property="og:title" content="Aves de Porto Alegre" />
-    <meta property="og:description" content="Aves de Porto Alegre, com fotos e cantos." />
+    <meta property="og:description" content="Aves de Porto Alegre, com ilustrações e cantos." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://glauberramos.github.io/inat/birds-porto-alegre" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:image" content="https://glauberramos.github.io/inat/logo.png" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Glauber Ramos" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="dark-mode.css?v=8" />
     <style>
@@ -213,7 +214,7 @@
       /* Three birds per row on desktop, two on tablets, one on phones */
       .birds {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 20px;
       }
       .bird {
@@ -226,31 +227,19 @@
       .bird[hidden] {
         display: none; /* display: flex above would otherwise override [hidden], which the family filter uses */
       }
-      /* Every card shows a 3:2 frame. Photos close to that fill it; any other shape (portraits, square
-         or very wide shots) is shown whole, on a blurred copy of itself, so the bird is never cut off. */
-      .bird-photo {
-        position: relative;
+      /* Every card shows a 3:2 frame with the bird's sticker, a cut-out on a transparent background, whole */
+      .bird-sticker {
         aspect-ratio: 3 / 2;
-        overflow: hidden;
+        overflow: hidden; /* without it, a tall sticker would stretch the frame past 3:2 */
+        box-sizing: border-box;
+        padding: 16px 20px;
         background: var(--fill);
       }
-      .bird-photo img {
-        position: relative;
+      .bird-sticker img {
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-      }
-      .bird-photo.is-whole img {
         object-fit: contain;
-      }
-      .bird-photo.is-whole::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: var(--photo) center / cover;
-        filter: blur(24px) saturate(1.2) brightness(0.85);
-        transform: scale(1.2); /* hides the blur's soft edge */
       }
       .bird-body {
         padding: 14px 16px 16px;
@@ -845,7 +834,8 @@
         width: 40px;
         height: 40px;
         border-radius: 8px;
-        object-fit: cover;
+        padding: 3px;
+        object-fit: contain;
         background: var(--fill);
       }
       .quiz-review-name {
@@ -1022,7 +1012,8 @@
         width: 48px;
         height: 48px;
         border-radius: 10px;
-        object-fit: cover;
+        padding: 4px;
+        object-fit: contain;
         background: var(--fill);
       }
       .quiz-option-name {
@@ -1130,6 +1121,12 @@
         outline-offset: 2px;
       }
 
+      /* Four per row only where each card stays at least about 270px wide */
+      @media (max-width: 1180px) {
+        .birds {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
       @media (max-width: 1000px) {
         .birds {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1257,6 +1254,12 @@
           Chiarani, Clube de Observadores de Aves de Porto Alegre (COA-POA), 31 de agosto de 2020. Espécies ameaçadas: Decreto estadual 51.797/2014 (RS) e
           Lista Vermelha da IUCN.
         </p>
+        <p class="credits-note">
+          Ilustrações:
+          <a href="https://github.com/alchaincyf/huashu-bird-sticker" target="_blank" rel="noopener">huashu-bird-sticker</a>, de alchaincyf, figurinhas de aves
+          geradas por inteligência artificial, sob licença
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Cantos:
+        </p>
         <ul id="birdsCredits"></ul>
         <p class="credits-note">
           Espectrogramas gerados por este site a partir das gravações e compartilhados sob a mesma licença de cada uma. Gravações cuja licença não
@@ -1362,7 +1365,7 @@
       };
 
       // The license a credit names and links to. xeno-canto recordings carry their version
-      // (2.5, 3.0 or 4.0); iNaturalist licenses its photos and sounds under 4.0.
+      // (2.5, 3.0 or 4.0); iNaturalist licenses its sounds under 4.0.
       function ccLicense(code, version = "4.0") {
         if (code === "cc0") return { text: "CC0", href: "https://creativecommons.org/publicdomain/zero/1.0/" };
         return {
@@ -1371,18 +1374,22 @@
         };
       }
 
-      // Photos come from iNaturalist with its credit line: "(c) Name, some rights reserved (CC BY-NC), uploaded
-      // by Name", or "no rights reserved, uploaded by Name" for CC0. The credit links to the photo's page and its license.
-      function photoCredit(bird) {
-        const owner = bird.photoCredit.match(/^\(c\) (.+?), some rights reserved/);
-        const uploader = bird.photoCredit.match(/uploaded by (.+)$/);
-        const cc = bird.photoCredit.match(/\((CC [^)]+)\)/);
-        const code = cc ? cc[1].toLowerCase().replace(/ /g, "-") : "cc0";
-        return {
-          text: owner ? `© ${owner[1]}` : uploader ? uploader[1] : bird.photoCredit,
-          href: `https://www.inaturalist.org/photos/${bird.photo.match(/photos\/(\d+)\//)[1]}`,
-          license: ccLicense(code),
-        };
+      // Each bird's sticker, pinned to BIRD_STICKER_SOURCE's commit on jsDelivr (cached for good), with raw GitHub
+      // as the fallback when jsDelivr fails
+      function birdStickerUrls(bird) {
+        const { repo, tag } = BIRD_STICKER_SOURCE;
+        const path = `stickers/${bird.sticker}.webp`;
+        return [`https://cdn.jsdelivr.net/gh/${repo}@${tag}/${path}`, `https://raw.githubusercontent.com/${repo}/${tag}/${path}`];
+      }
+
+      function stickerImg(bird, alt) {
+        const [src, fallback] = birdStickerUrls(bird);
+        const img = el("img", { src, alt, loading: "lazy" });
+        img.addEventListener("error", function retry() {
+          img.removeEventListener("error", retry);
+          img.src = fallback;
+        });
+        return img;
       }
 
       // Playing only part of a recording is a change the CC licenses ask credits to mention
@@ -1637,7 +1644,7 @@
         });
 
         return el("article", { class: "bird" }, [
-          renderPhoto(bird),
+          el("div", { class: "bird-sticker" }, [stickerImg(bird, bird.name)]),
           el("div", { class: "bird-body" }, [
             el("p", { class: "bird-family", text: BIRD_FAMILIES[bird.family] }),
             el("h2", { class: "bird-name", text: bird.name }),
@@ -1737,30 +1744,9 @@
         ];
       }
 
-      // How far a photo's shape can stray from the 3:2 frame and still fill it; a 4:3 photo would lose
-      // a tenth of its height, enough to cut off a head or tail
-      const PHOTO_FILL_MIN = 1.4;
-      const PHOTO_FILL_MAX = 1.65;
-
-      function renderPhoto(bird) {
-        const img = el("img", { src: bird.photo, alt: bird.name, title: bird.photoCredit, loading: "lazy" });
-        const frame = el("div", { class: "bird-photo" }, [img]);
-        img.addEventListener("load", () => {
-          const ratio = img.naturalWidth / img.naturalHeight;
-          if (ratio >= PHOTO_FILL_MIN && ratio <= PHOTO_FILL_MAX) return;
-          // Set only once loaded, so the backdrop reuses the cached photo instead of loading every one up front
-          frame.style.setProperty("--photo", `url("${bird.photo}")`);
-          frame.classList.add("is-whole");
-        });
-        return frame;
-      }
-
       function renderCredits(bird) {
         const li = el("li");
         li.appendChild(el("strong", { text: `${bird.name}: ` }));
-        const photo = photoCredit(bird);
-        li.append("foto ", link(photo.href, photo.text), " · ", link(photo.license.href, photo.license.text));
-        if (bird.sounds.length) li.append("; cantos ");
         bird.sounds.forEach((s, j) => {
           if (j) li.appendChild(document.createTextNode(", "));
           li.append(...creditLinks(s, false));
@@ -1773,7 +1759,7 @@
       const cards = BIRDS.map((bird) => {
         const card = renderBird(bird);
         grid.appendChild(card);
-        credits.appendChild(renderCredits(bird));
+        if (bird.sounds.length) credits.appendChild(renderCredits(bird));
         return { bird, card };
       });
 
@@ -2056,7 +2042,7 @@
           ...missed.map(({ bird, sound }) => {
             const row = makeRow(sound, bird.name, "");
             row.el = el("li", { class: "rec" }, [
-              el("img", { src: bird.photo, alt: "" }),
+              stickerImg(bird, ""),
               el("span", { class: "quiz-review-name", text: bird.name }),
               row.btn,
             ]);
@@ -2178,7 +2164,7 @@
         quizOptions.replaceChildren(
           ...choices.map((choice) => {
             const btn = el("button", { class: "quiz-option", type: "button" }, [
-              el("img", { src: choice.photo, alt: "" }),
+              stickerImg(choice, ""),
               el("span", { class: "quiz-option-name", text: choice.name }),
               el("span", { class: "quiz-mark", "aria-hidden": "true" }),
             ]);

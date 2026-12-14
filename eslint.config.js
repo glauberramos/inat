@@ -79,6 +79,7 @@ const sharedGlobals = {
   // birds-porto-alegre-data.js
   BIRD_FAMILIES: "readonly",
   BIRDS_PORTO_ALEGRE: "readonly",
+  BIRD_STICKER_SOURCE: "readonly",
   // birds-porto-alegre-ebird.js
   BIRD_EBIRD_REGION: "readonly",
   BIRD_EBIRD_WEEKS: "readonly",

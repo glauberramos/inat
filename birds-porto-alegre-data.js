@@ -3,6 +3,9 @@
 // The species are WikiAves's list for Porto Alegre (https://www.wikiaves.com.br/especies.php?&t=c&c=4314902,
 // 286 species in October 2026), named as iNaturalist names them today and grouped in WikiAves's families (the CBRO's,
 // which split some of iNaturalist's: the arapaçus, vira-folhas, patinhos, borboletinhas and papa-piri have their own).
+// Each bird's picture is its sticker from huashu-bird-sticker (https://github.com/alchaincyf/huashu-bird-sticker,
+// CC BY 4.0, AI-generated illustrations): sticker is its path under stickers/, without .webp, at the commit in
+// BIRD_STICKER_SOURCE, the one bird-stickers-data.js pins (tests/birds-porto-alegre.test.js checks both).
 // Birds without sounds have sounds: [].
 // Birds are listed by family, in the order of BIRD_FAMILIES; within a family, the ones eBird checklists in
 // Porto Alegre report most often come first. The page shows them all commonest first: by rarity, then eBird presence.
@@ -34,6 +37,11 @@
 //
 // Spectrograms live in images/birds-porto-alegre/ (<iNat sound id>.webp or xc<XC number>.webp).
 // After adding sounds, run: python3 scripts/bird-spectrograms.py
+
+const BIRD_STICKER_SOURCE = {
+  repo: "alchaincyf/huashu-bird-sticker",
+  tag: "c47e1d03c0255a28884cbb7bc01b57c8702465d9",
+};
 
 // Portuguese names for each bird's family (from iNaturalist, or the COA list for the CBRO's own families),
 // A-Z by name, the order of the page's family filter.
@@ -111,8 +119,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pandion haliaetus",
     family: "Pandionidae",
     inatTaxonId: 116999,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/6903515/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Accipitriformes/Pandionidae/Pandion_haliaetus",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [],
   },
@@ -121,8 +128,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pachyramphus viridis",
     family: "Tityridae",
     inatTaxonId: 8711,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/237484813/medium.jpg",
-    photoCredit: "no rights reserved, uploaded by Paulo Mascaretti",
+    sticker: "Passeriformes/Tityridae/Pachyramphus_viridis",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -131,8 +137,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pachyramphus polychopterus",
     family: "Tityridae",
     inatTaxonId: 8716,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/84283/medium.jpg",
-    photoCredit: "(c) Dominic Sherony, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tityridae/Pachyramphus_polychopterus",
     coa: { frequency: "Incomum", season: "Primavera/verão" },
     sounds: [],
   },
@@ -141,8 +146,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pygochelidon cyanoleuca",
     family: "Hirundinidae",
     inatTaxonId: 68826,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/267351662/medium.jpg",
-    photoCredit: "(c) Steve Foss, some rights reserved (CC BY-NC), uploaded by Steve Foss",
+    sticker: "Passeriformes/Hirundinidae/Pygochelidon_cyanoleuca",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -165,8 +169,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Progne tapera",
     family: "Hirundinidae",
     inatTaxonId: 11870,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1082378/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Hirundinidae/Progne_tapera",
     coa: { frequency: "Comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -188,8 +191,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Progne chalybea",
     family: "Hirundinidae",
     inatTaxonId: 11872,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/172076738/medium.jpeg",
-    photoCredit: "(c) Esteban Poveda, some rights reserved (CC BY), uploaded by Esteban Poveda",
+    sticker: "Passeriformes/Hirundinidae/Progne_chalybea",
     coa: { frequency: "Comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -213,8 +215,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Stelgidopteryx ruficollis",
     family: "Hirundinidae",
     inatTaxonId: 11972,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/663372181/medium.jpg",
-    photoCredit: "(c) Donald Davesne, some rights reserved (CC BY), uploaded by Donald Davesne",
+    sticker: "Passeriformes/Hirundinidae/Stelgidopteryx_ruficollis",
     coa: { frequency: "Pouco comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -237,8 +238,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tachycineta leucorrhoa",
     family: "Hirundinidae",
     inatTaxonId: 11936,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/28096412/medium.jpeg",
-    photoCredit: "(c) Diana Fuentes, some rights reserved (CC BY-SA), uploaded by Diana Fuentes",
+    sticker: "Passeriformes/Hirundinidae/Tachycineta_leucorrhoa",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -261,8 +261,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Hirundo rustica",
     family: "Hirundinidae",
     inatTaxonId: 11901,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/122469139/medium.jpg",
-    photoCredit: "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+    sticker: "Passeriformes/Hirundinidae/Hirundo_rustica",
     sounds: [],
   },
   {
@@ -270,10 +269,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chaetura meridionalis",
     family: "Apodidae",
     inatTaxonId: 6581,
-    // large: the medium size of this portrait photo is only 333px wide
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/31261952/large.jpg",
-    photoCredit:
-      "(c) marcelo_allende, some rights reserved (CC BY-NC), uploaded by marcelo_allende",
+    sticker: "Apodiformes/Apodidae/Chaetura_meridionalis",
     coa: { frequency: "Muito comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -297,8 +293,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Streptoprocne zonaris",
     family: "Apodidae",
     inatTaxonId: 6597,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/12179299/medium.jpg",
-    photoCredit: "(c) Arnold Wijker, some rights reserved (CC BY-NC), uploaded by Arnold Wijker",
+    sticker: "Apodiformes/Apodidae/Streptoprocne_zonaris",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -320,9 +315,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chauna torquata",
     family: "Anhimidae",
     inatTaxonId: 6910,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/249989101/medium.jpg",
-    photoCredit:
-      "(c) Antonino Gonçalves Medina, some rights reserved (CC BY-NC), uploaded by Antonino Gonçalves Medina",
+    sticker: "Anseriformes/Anhimidae/Chauna_torquata",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -347,9 +340,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Sittasomus griseicapillus",
     family: "Dendrocolaptidae",
     inatTaxonId: 11511,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/245961193/medium.jpg",
-    photoCredit:
-      "(c) Tomaz Nascimento de Melo, some rights reserved (CC BY-NC-ND), uploaded by Tomaz Nascimento de Melo",
+    sticker: "Passeriformes/Furnariidae/Sittasomus_griseicapillus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -371,8 +362,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Lepidocolaptes falcinellus",
     family: "Dendrocolaptidae",
     inatTaxonId: 11579,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/253159/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Furnariidae/Lepidocolaptes_falcinellus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -396,9 +386,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Dendrocolaptes platyrostris",
     family: "Dendrocolaptidae",
     inatTaxonId: 11122,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/278377638/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Furnariidae/Dendrocolaptes_platyrostris",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -407,9 +395,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cyanoloxia glaucocaerulea",
     family: "Cardinalidae",
     inatTaxonId: 10690,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/66731977/medium.jpg",
-    photoCredit:
-      "(c) Javier González, some rights reserved (CC BY-NC), uploaded by Javier González",
+    sticker: "Passeriformes/Cardinalidae/Cyanoloxia_glaucocaerulea",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -431,9 +417,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Habia rubica",
     family: "Cardinalidae",
     inatTaxonId: 9935,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/424905909/medium.jpg",
-    photoCredit:
-      "(c) Enéas V. Gouvêa Junior, some rights reserved (CC BY-SA), uploaded by Enéas V. Gouvêa Junior",
+    sticker: "Passeriformes/Cardinalidae/Habia_rubica",
     sounds: [],
   },
   {
@@ -441,8 +425,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cyanoloxia brissonii",
     family: "Cardinalidae",
     inatTaxonId: 558592,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/67327517/medium.jpg",
-    photoCredit: "(c) Norton Santos, some rights reserved (CC BY-NC), uploaded by Norton Santos",
+    sticker: "Passeriformes/Cardinalidae/Cyanoloxia_brissonii",
     sounds: [],
   },
   {
@@ -450,9 +433,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Piranga flava",
     family: "Cardinalidae",
     inatTaxonId: 9924,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/396726768/medium.jpg",
-    photoCredit:
-      "(c) Manequinho Correia, some rights reserved (CC BY-NC), uploaded by Manequinho Correia",
+    sticker: "Passeriformes/Cardinalidae/Piranga_flava",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -461,9 +442,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Systellura longirostris",
     family: "Caprimulgidae",
     inatTaxonId: 605123,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/28959565/medium.jpg",
-    photoCredit:
-      "(c) Josh van der Meulen, some rights reserved (CC BY-NC-ND), uploaded by Josh van der Meulen",
+    sticker: "Caprimulgiformes/Caprimulgidae/Systellura_longirostris",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -489,8 +468,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Hydropsalis torquata",
     family: "Caprimulgidae",
     inatTaxonId: 19565,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/151522305/medium.jpg",
-    photoCredit: "(c) eneaschr, some rights reserved (CC BY-NC)",
+    sticker: "Caprimulgiformes/Caprimulgidae/Hydropsalis_torquata",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -499,8 +477,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chordeiles nacunda",
     family: "Caprimulgidae",
     inatTaxonId: 19661,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/150819319/medium.jpg",
-    photoCredit: "(c) Paul Donahue, some rights reserved (CC BY-NC), uploaded by Paul Donahue",
+    sticker: "Caprimulgiformes/Caprimulgidae/Chordeiles_nacunda",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [],
   },
@@ -509,8 +486,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Lurocalis semitorquatus",
     family: "Caprimulgidae",
     inatTaxonId: 19645,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1418104/medium.jpg",
-    photoCredit: "(c) barloventomagico, some rights reserved (CC BY-NC-ND)",
+    sticker: "Caprimulgiformes/Caprimulgidae/Lurocalis_semitorquatus",
     sounds: [],
   },
   {
@@ -518,8 +494,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Nyctidromus albicollis",
     family: "Caprimulgidae",
     inatTaxonId: 19627,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/209035/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Caprimulgiformes/Caprimulgidae/Nyctidromus_albicollis",
     sounds: [],
   },
   {
@@ -527,9 +502,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Setopagis parvula",
     family: "Caprimulgidae",
     inatTaxonId: 367507,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/182555778/medium.jpg",
-    photoCredit:
-      "(c) Lilian Tomazelli, some rights reserved (CC BY-NC), uploaded by Lilian Tomazelli",
+    sticker: "Caprimulgiformes/Caprimulgidae/Setopagis_parvula",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -538,9 +511,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Polioptila dumicola",
     family: "Polioptilidae",
     inatTaxonId: 7509,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/321464947/medium.jpeg",
-    photoCredit:
-      "(c) Gustavo Fernando Durán, some rights reserved (CC BY-NC-SA), uploaded by Gustavo Fernando Durán",
+    sticker: "Passeriformes/Polioptilidae/Polioptila_dumicola",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -564,8 +535,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Vanellus chilensis",
     family: "Charadriidae",
     inatTaxonId: 4867,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/366729434/medium.jpg",
-    photoCredit: "(c) joakosbirdlife, some rights reserved (CC BY-NC)",
+    sticker: "Charadriiformes/Charadriidae/Vanellus_chilensis",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -587,8 +557,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Anarhynchus collaris",
     family: "Charadriidae",
     inatTaxonId: 1505645,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/37910349/medium.jpg",
-    photoCredit: "(c) pedro vargas, some rights reserved (CC BY-NC), uploaded by pedro vargas",
+    sticker: "Charadriiformes/Charadriidae/Anarhynchus_collaris",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -597,9 +566,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Hylocharis chrysura",
     family: "Trochilidae",
     inatTaxonId: 5979,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/407947064/medium.jpg",
-    photoCredit:
-      "(c) Leonardo Quintana, some rights reserved (CC BY-NC), uploaded by Leonardo Quintana",
+    sticker: "Apodiformes/Trochilidae/Hylocharis_chrysura",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -623,8 +590,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chlorostilbon lucidus",
     family: "Trochilidae",
     inatTaxonId: 6085,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/32687025/medium.jpeg",
-    photoCredit: "(c) Nicolas Olejnik, some rights reserved (CC BY), uploaded by Nicolas Olejnik",
+    sticker: "Apodiformes/Trochilidae/Chlorostilbon_lucidus",
     coa: { frequency: "Comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -648,9 +614,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Florisuga fusca",
     family: "Trochilidae",
     inatTaxonId: 6420,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/178158642/medium.jpg",
-    photoCredit:
-      "(c) Claudio Martins de Souza, some rights reserved (CC BY-NC), uploaded by Claudio Martins de Souza",
+    sticker: "Apodiformes/Trochilidae/Florisuga_fusca",
     coa: { frequency: "Pouco comum", season: "Outono/inverno" },
     sounds: [
       {
@@ -676,9 +640,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Eupetomena macroura",
     family: "Trochilidae",
     inatTaxonId: 6065,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/586765879/medium.jpg",
-    photoCredit:
-      "(c) Mauricio Mercadante, some rights reserved (CC BY-NC-SA), uploaded by Mauricio Mercadante",
+    sticker: "Apodiformes/Trochilidae/Eupetomena_macroura",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [
       {
@@ -699,8 +661,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Leucochloris albicollis",
     family: "Trochilidae",
     inatTaxonId: 6521,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/182457798/medium.jpeg",
-    photoCredit: "(c) Peter Taylor, some rights reserved (CC BY-NC), uploaded by Peter Taylor",
+    sticker: "Apodiformes/Trochilidae/Leucochloris_albicollis",
     coa: { frequency: "Incomum", season: "Outono/inverno" },
     sounds: [
       {
@@ -722,8 +683,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Thalurania glaucopis",
     family: "Trochilidae",
     inatTaxonId: 5947,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/26314598/medium.jpeg",
-    photoCredit: "(c) guyincognito, some rights reserved (CC BY-NC), uploaded by guyincognito",
+    sticker: "Apodiformes/Trochilidae/Thalurania_glaucopis",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -746,8 +706,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Anthracothorax nigricollis",
     family: "Trochilidae",
     inatTaxonId: 5807,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/219766479/medium.jpg",
-    photoCredit: "(c) photokeen, some rights reserved (CC BY-NC-ND), uploaded by photokeen",
+    sticker: "Apodiformes/Trochilidae/Anthracothorax_nigricollis",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [
       {
@@ -772,8 +731,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Stephanoxis loddigesii",
     family: "Trochilidae",
     inatTaxonId: 513980,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/168812870/medium.jpg",
-    photoCredit: "no rights reserved, uploaded by Frank Thomas Sautter",
+    sticker: "Apodiformes/Trochilidae/Stephanoxis_loddigesii",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -796,8 +754,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Heliomaster furcifer",
     family: "Trochilidae",
     inatTaxonId: 5868,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/419072263/medium.jpg",
-    photoCredit: "(c) Lindolfo Souto, some rights reserved (CC BY), uploaded by Lindolfo Souto",
+    sticker: "Apodiformes/Trochilidae/Heliomaster_furcifer",
     coa: { frequency: "Acidental", season: "Indeterminada" },
     sounds: [],
   },
@@ -806,9 +763,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chrysuronia versicolor",
     family: "Trochilidae",
     inatTaxonId: 1289647,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/244361576/medium.jpg",
-    photoCredit:
-      "(c) Tomaz Nascimento de Melo, some rights reserved (CC BY-NC-ND), uploaded by Tomaz Nascimento de Melo",
+    sticker: "Apodiformes/Trochilidae/Chrysuronia_versicolor",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -817,9 +772,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Estrilda astrild",
     family: "Estrildidae",
     inatTaxonId: 13770,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/397446858/medium.jpg",
-    photoCredit:
-      "(c) David Barros Cardona, some rights reserved (CC BY-NC), uploaded by David Barros Cardona",
+    sticker: "Passeriformes/Estrildidae/Estrilda_astrild",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     introduced: true,
     sounds: [
@@ -844,8 +797,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Anhinga anhinga",
     family: "Anhingidae",
     inatTaxonId: 5063,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/195512943/medium.jpg",
-    photoCredit: "(c) Shiva Shenoy, some rights reserved (CC BY), uploaded by Shiva Shenoy",
+    sticker: "Suliformes/Anhingidae/Anhinga_anhinga",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [
       {
@@ -870,9 +822,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Poecilotriccus plumbeiceps",
     family: "Rhynchocyclidae",
     inatTaxonId: 17050,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/118442274/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Tyrannidae/Poecilotriccus_plumbeiceps",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -896,8 +846,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Phylloscartes ventralis",
     family: "Rhynchocyclidae",
     inatTaxonId: 16948,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/11319747/medium.jpg",
-    photoCredit: "(c) Arnold Wijker, some rights reserved (CC BY-NC), uploaded by Arnold Wijker",
+    sticker: "Passeriformes/Tyrannidae/Phylloscartes_ventralis",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -921,8 +870,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tolmomyias sulphurescens",
     family: "Rhynchocyclidae",
     inatTaxonId: 16567,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/130260728/medium.jpg",
-    photoCredit: "(c) Sergio R Porto, some rights reserved (CC BY-NC), uploaded by Sergio R Porto",
+    sticker: "Passeriformes/Tyrannidae/Tolmomyias_sulphurescens",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -945,8 +893,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Todirostrum cinereum",
     family: "Rhynchocyclidae",
     inatTaxonId: 17148,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/369307358/medium.jpg",
-    photoCredit: "(c) terence zahner, some rights reserved (CC BY-NC), uploaded by terence zahner",
+    sticker: "Passeriformes/Tyrannidae/Todirostrum_cinereum",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -955,8 +902,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Leptopogon amaurocephalus",
     family: "Rhynchocyclidae",
     inatTaxonId: 16371,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/77930/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Leptopogon_amaurocephalus",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -965,9 +911,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Anthus chii",
     family: "Motacillidae",
     inatTaxonId: 1506152,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/581440670/medium.jpg",
-    photoCredit:
-      "(c) Enéas V. Gouvêa Junior, some rights reserved (CC BY-SA), uploaded by Enéas V. Gouvêa Junior",
+    sticker: "Passeriformes/Motacillidae/Anthus_chii",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [],
   },
@@ -976,8 +920,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Aramus guarauna",
     family: "Aramidae",
     inatTaxonId: 7,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/161521395/medium.jpg",
-    photoCredit: "(c) David Monroy R, some rights reserved (CC BY-NC), uploaded by David Monroy R",
+    sticker: "Gruiformes/Aramidae/Aramus_guarauna",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1002,8 +945,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Mycteria americana",
     family: "Ciconiidae",
     inatTaxonId: 4742,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/87252334/medium.jpg",
-    photoCredit: "(c) chezasaurus, some rights reserved (CC BY-NC), uploaded by chezasaurus",
+    sticker: "Ciconiiformes/Ciconiidae/Mycteria_americana",
     coa: { frequency: "Incomum", season: "Primavera/verão" },
     sounds: [
       {
@@ -1028,9 +970,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ciconia maguari",
     family: "Ciconiidae",
     inatTaxonId: 4740,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/14171302/medium.jpg",
-    photoCredit:
-      "(c) João Vitor Andriola, some rights reserved (CC BY-NC), uploaded by João Vitor Andriola",
+    sticker: "Ciconiiformes/Ciconiidae/Ciconia_maguari",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1053,8 +993,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Jabiru mycteria",
     family: "Ciconiidae",
     inatTaxonId: 4773,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/578900/medium.jpg",
-    photoCredit: "(c) David Schenfeld (busy), some rights reserved (CC BY-NC-ND)",
+    sticker: "Ciconiiformes/Ciconiidae/Jabiru_mycteria",
     sounds: [],
   },
   {
@@ -1062,8 +1001,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Thamnophilus caerulescens",
     family: "Thamnophilidae",
     inatTaxonId: 15757,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/210204427/medium.jpeg",
-    photoCredit: "(c) joseluisblazquez, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Thamnophilidae/Thamnophilus_caerulescens",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1087,9 +1025,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Thamnophilus ruficapillus",
     family: "Thamnophilidae",
     inatTaxonId: 15758,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/11210811/medium.jpg",
-    photoCredit:
-      "(c) fabiomanfredini, some rights reserved (CC BY-NC), uploaded by fabiomanfredini",
+    sticker: "Passeriformes/Thamnophilidae/Thamnophilus_ruficapillus",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1114,9 +1050,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Mackenziaena leachii",
     family: "Thamnophilidae",
     inatTaxonId: 15857,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/66271126/medium.jpg",
-    photoCredit:
-      "(c) Hudson Martins Soares, some rights reserved (CC BY-NC), uploaded by Hudson Martins Soares",
+    sticker: "Passeriformes/Thamnophilidae/Mackenziaena_leachii",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -1125,8 +1059,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Conopophaga lineata",
     family: "Conopophagidae",
     inatTaxonId: 578313,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/730663816/medium.jpg",
-    photoCredit: "(c) Don Marsille, some rights reserved (CC BY-NC), uploaded by Don Marsille",
+    sticker: "Passeriformes/Conopophagidae/Conopophaga_lineata",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -1150,8 +1083,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Amazonetta brasiliensis",
     family: "Anatidae",
     inatTaxonId: 7182,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/247800710/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Anseriformes/Anatidae/Amazonetta_brasiliensis",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1174,8 +1106,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Callonetta leucophrys",
     family: "Anatidae",
     inatTaxonId: 7188,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/329671116/medium.jpeg",
-    photoCredit: "(c) Martin Arregui, some rights reserved (CC BY-NC), uploaded by Martin Arregui",
+    sticker: "Anseriformes/Anatidae/Callonetta_leucophrys",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -1199,9 +1130,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Anas flavirostris",
     family: "Anatidae",
     inatTaxonId: 6947,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/452559360/medium.jpg",
-    photoCredit:
-      "(c) Gonzalo González Mora, some rights reserved (CC BY), uploaded by Gonzalo González Mora",
+    sticker: "Anseriformes/Anatidae/Anas_flavirostris",
     coa: { frequency: "Rara", season: "Outono/inverno" },
     sounds: [
       {
@@ -1224,8 +1153,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Dendrocygna viduata",
     family: "Anatidae",
     inatTaxonId: 6898,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/30515510/medium.jpeg",
-    photoCredit: "(c) Bird Explorers, some rights reserved (CC BY-NC), uploaded by Bird Explorers",
+    sticker: "Anseriformes/Anatidae/Dendrocygna_viduata",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1247,9 +1175,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Spatula versicolor",
     family: "Anatidae",
     inatTaxonId: 558431,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/166959095/medium.jpeg",
-    photoCredit:
-      "(c) Bryan Caro San Martin, some rights reserved (CC BY-NC), uploaded by Bryan Caro San Martin",
+    sticker: "Anseriformes/Anatidae/Spatula_versicolor",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -1274,9 +1200,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Dendrocygna autumnalis",
     family: "Anatidae",
     inatTaxonId: 6893,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/411123026/medium.jpg",
-    photoCredit:
-      "(c) cello caruso-turiello, some rights reserved (CC BY), uploaded by cello caruso-turiello",
+    sticker: "Anseriformes/Anatidae/Dendrocygna_autumnalis",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -1285,8 +1209,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Dendrocygna bicolor",
     family: "Anatidae",
     inatTaxonId: 6899,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/91528685/medium.jpg",
-    photoCredit: "(c) Tom Benson, some rights reserved (CC BY-NC-ND)",
+    sticker: "Anseriformes/Anatidae/Dendrocygna_bicolor",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -1295,8 +1218,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cairina moschata",
     family: "Anatidae",
     inatTaxonId: 7120,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/54389963/medium.jpg",
-    photoCredit: "(c) Bernard DUPONT, some rights reserved (CC BY-SA)",
+    sticker: "Anseriformes/Anatidae/Cairina_moschata",
     conservation: { status: "NT", list: "RS" },
     sounds: [],
   },
@@ -1305,8 +1227,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Anas georgica",
     family: "Anatidae",
     inatTaxonId: 6988,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/177332894/medium.jpeg",
-    photoCredit: "(c) markus lilje, some rights reserved (CC BY-NC-ND), uploaded by markus lilje",
+    sticker: "Anseriformes/Anatidae/Anas_georgica",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -1315,8 +1236,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Coscoroba coscoroba",
     family: "Anatidae",
     inatTaxonId: 7166,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/160405251/medium.jpg",
-    photoCredit: "(c) Ninosca Angel, some rights reserved (CC BY-NC), uploaded by Ninosca Angel",
+    sticker: "Anseriformes/Anatidae/Coscoroba_coscoroba",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -1325,9 +1245,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Anas bahamensis",
     family: "Anatidae",
     inatTaxonId: 6951,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/173806806/medium.jpg",
-    photoCredit:
-      "(c) Mariano Fernández Kloster, some rights reserved (CC BY-NC), uploaded by Mariano Fernández Kloster",
+    sticker: "Anseriformes/Anatidae/Anas_bahamensis",
     sounds: [],
   },
   {
@@ -1335,8 +1253,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Nomonyx dominicus",
     family: "Anatidae",
     inatTaxonId: 7172,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/3010674/medium.jpg",
-    photoCredit: "(c) Richard  Crook, some rights reserved (CC BY-NC-ND)",
+    sticker: "Anseriformes/Anatidae/Nomonyx_dominicus",
     sounds: [],
   },
   {
@@ -1344,8 +1261,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Phimosus infuscatus",
     family: "Threskiornithidae",
     inatTaxonId: 3736,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/417897827/medium.jpg",
-    photoCredit: "(c) Bernard DUPONT, some rights reserved (CC BY-SA)",
+    sticker: "Pelecaniformes/Threskiornithidae/Phimosus_infuscatus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1369,8 +1285,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Plegadis chihi",
     family: "Threskiornithidae",
     inatTaxonId: 3759,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/369174108/medium.jpg",
-    photoCredit: "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+    sticker: "Pelecaniformes/Threskiornithidae/Plegadis_chihi",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1394,8 +1309,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Platalea ajaja",
     family: "Threskiornithidae",
     inatTaxonId: 62529,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2069153/medium.jpg",
-    photoCredit: "(c) Nigel Voaden, some rights reserved (CC BY)",
+    sticker: "Pelecaniformes/Threskiornithidae/Platalea_ajaja",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [
       {
@@ -1420,8 +1334,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Theristicus caudatus",
     family: "Threskiornithidae",
     inatTaxonId: 3766,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/9867600/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Pelecaniformes/Threskiornithidae/Theristicus_caudatus",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [
       {
@@ -1444,8 +1357,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Mesembrinibis cayennensis",
     family: "Threskiornithidae",
     inatTaxonId: 3770,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/739170999/medium.jpg",
-    photoCredit: "(c) Matt Blue, some rights reserved (CC BY-NC), uploaded by Matt Blue",
+    sticker: "Pelecaniformes/Threskiornithidae/Mesembrinibis_cayennensis",
     coa: { frequency: "Acidental", season: "Indeterminada" },
     conservation: { status: "NT", list: "RS" },
     sounds: [],
@@ -1455,9 +1367,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Coragyps atratus",
     family: "Cathartidae",
     inatTaxonId: 4765,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/176419188/medium.jpg",
-    photoCredit:
-      "(c) eduardovieira17, some rights reserved (CC BY-NC), uploaded by eduardovieira17",
+    sticker: "Cathartiformes/Cathartidae/Coragyps_atratus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1480,8 +1390,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cathartes aura",
     family: "Cathartidae",
     inatTaxonId: 4756,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/52277010/medium.jpg",
-    photoCredit: "(c) Seig, some rights reserved (CC BY), uploaded by Seig",
+    sticker: "Cathartiformes/Cathartidae/Cathartes_aura",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [],
   },
@@ -1490,8 +1399,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cathartes burrovianus",
     family: "Cathartidae",
     inatTaxonId: 4761,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/260941303/medium.jpg",
-    photoCredit: "(c) Anthony Batista, some rights reserved (CC BY), uploaded by Anthony Batista",
+    sticker: "Cathartiformes/Cathartidae/Cathartes_burrovianus",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -1500,9 +1408,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Nannopterum brasilianum",
     family: "Phalacrocoracidae",
     inatTaxonId: 1289601,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/23856507/medium.jpg",
-    photoCredit:
-      "(c) Kala Murphy King, some rights reserved (CC BY-NC-ND), uploaded by Kala Murphy King",
+    sticker: "Suliformes/Phalacrocoracidae/Nannopterum_brasilianum",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1526,8 +1432,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Troglodytes musculus",
     family: "Troglodytidae",
     inatTaxonId: 1578442,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2074835/medium.jpg",
-    photoCredit: "(c) elhoffa, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Troglodytidae/Troglodytes_musculus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1551,8 +1456,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Asio clamator",
     family: "Strigidae",
     inatTaxonId: 558468,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/466424122/medium.jpg",
-    photoCredit: "(c) poli782003, some rights reserved (CC BY-NC)",
+    sticker: "Strigiformes/Strigidae/Asio_clamator",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1574,9 +1478,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Athene cunicularia",
     family: "Strigidae",
     inatTaxonId: 19975,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/271464379/medium.jpg",
-    photoCredit:
-      "(c) Steven Mlodinow, some rights reserved (CC BY-NC), uploaded by Steven Mlodinow",
+    sticker: "Strigiformes/Strigidae/Athene_cunicularia",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1599,9 +1501,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Asio stygius",
     family: "Strigidae",
     inatTaxonId: 20331,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1119324/medium.jpg",
-    photoCredit:
-      "(c) Aldo Ortíz Reyes, some rights reserved (CC BY-NC), uploaded by Aldo Ortíz Reyes",
+    sticker: "Strigiformes/Strigidae/Asio_stygius",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -1624,8 +1524,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Megascops choliba",
     family: "Strigidae",
     inatTaxonId: 19788,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/460430074/medium.jpg",
-    photoCredit: "(c) DavidLarson, some rights reserved (CC BY-NC), uploaded by DavidLarson",
+    sticker: "Strigiformes/Strigidae/Megascops_choliba",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1650,10 +1549,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Bubo virginianus",
     family: "Strigidae",
     inatTaxonId: 20044,
-    // large: the medium size of this portrait photo is only 358px wide
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/14549085/large.jpg",
-    photoCredit:
-      "(c) Paul G. Johnson, some rights reserved (CC BY-NC-SA), uploaded by Paul G. Johnson",
+    sticker: "Strigiformes/Strigidae/Bubo_virginianus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -1662,10 +1558,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Megascops sanctaecatarinae",
     family: "Strigidae",
     inatTaxonId: 19784,
-    // large: the medium size of this portrait photo is only 346px wide
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/117550780/large.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Strigiformes/Strigidae/Megascops_sanctaecatarinae",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -1674,8 +1567,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Strix virgata",
     family: "Strigidae",
     inatTaxonId: 72674,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/774636/medium.jpg",
-    photoCredit: "(c) dominic sherony, some rights reserved (CC BY-SA)",
+    sticker: "Strigiformes/Strigidae/Strix_virgata",
     coa: { frequency: "Acidental", season: "Indeterminada" },
     sounds: [],
   },
@@ -1684,9 +1576,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cyanocorax chrysops",
     family: "Corvidae",
     inatTaxonId: 8484,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/234531093/medium.jpg",
-    photoCredit:
-      "(c) abelardomendesjr, some rights reserved (CC BY-NC), uploaded by abelardomendesjr",
+    sticker: "Passeriformes/Corvidae/Cyanocorax_chrysops",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [
       {
@@ -1710,8 +1600,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pyroderus scutatus",
     family: "Cotingidae",
     inatTaxonId: 8884,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2510145/medium.jpg",
-    photoCredit: "(c) Francesco Veronesi, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Cotingidae/Pyroderus_scutatus",
     coa: { frequency: "Acidental", season: "Indeterminada" },
     conservation: { status: "VU", list: "RS" },
     sounds: [],
@@ -1721,9 +1610,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Guira guira",
     family: "Cuculidae",
     inatTaxonId: 1979,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/23659730/medium.jpg",
-    photoCredit:
-      "(c) Josh van der Meulen, some rights reserved (CC BY-NC-ND), uploaded by Josh van der Meulen",
+    sticker: "Cuculiformes/Cuculidae/Guira_guira",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1745,9 +1632,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Piaya cayana",
     family: "Cuculidae",
     inatTaxonId: 1758,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/59994525/medium.jpg",
-    photoCredit:
-      "(c) Roberto González, some rights reserved (CC BY-NC), uploaded by Roberto González",
+    sticker: "Cuculiformes/Cuculidae/Piaya_cayana",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1770,8 +1655,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Crotophaga ani",
     family: "Cuculidae",
     inatTaxonId: 1971,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/114342665/medium.jpeg",
-    photoCredit: "(c) Esteban Poveda, some rights reserved (CC BY), uploaded by Esteban Poveda",
+    sticker: "Cuculiformes/Cuculidae/Crotophaga_ani",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1793,8 +1677,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tapera naevia",
     family: "Cuculidae",
     inatTaxonId: 1989,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/123443099/medium.jpeg",
-    photoCredit: "(c) ggroitman, some rights reserved (CC BY-NC), uploaded by ggroitman",
+    sticker: "Cuculiformes/Cuculidae/Tapera_naevia",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1816,8 +1699,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Coccyzus melacoryphus",
     family: "Cuculidae",
     inatTaxonId: 1966,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/17537/medium.jpg",
-    photoCredit: "(c) Edwin Harvey, some rights reserved (CC BY-NC-SA)",
+    sticker: "Cuculiformes/Cuculidae/Coccyzus_melacoryphus",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [],
   },
@@ -1826,9 +1708,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Dromococcyx pavoninus",
     family: "Cuculidae",
     inatTaxonId: 1981,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/65334465/medium.jpg",
-    photoCredit:
-      "(c) Hudson Martins Soares, some rights reserved (CC BY-NC), uploaded by Hudson Martins Soares",
+    sticker: "Cuculiformes/Cuculidae/Dromococcyx_pavoninus",
     coa: { frequency: "Rara", season: "Indeterminada" },
     conservation: { status: "VU", list: "RS" },
     sounds: [],
@@ -1838,9 +1718,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Caracara plancus",
     family: "Falconidae",
     inatTaxonId: 4715,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/344678876/medium.jpeg",
-    photoCredit:
-      "(c) Juan Cruzado Cortés, some rights reserved (CC BY), uploaded by Juan Cruzado Cortés",
+    sticker: "Falconiformes/Falconidae/Caracara_plancus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1861,9 +1739,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Falco sparverius",
     family: "Falconidae",
     inatTaxonId: 4665,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/23121348/medium.jpg",
-    photoCredit:
-      "(c) Josh van der Meulen, some rights reserved (CC BY-NC-ND), uploaded by Josh van der Meulen",
+    sticker: "Falconiformes/Falconidae/Falco_sparverius",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1886,8 +1762,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Falco peregrinus",
     family: "Falconidae",
     inatTaxonId: 4647,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/212499566/medium.jpg",
-    photoCredit: "(c) nautiboy, some rights reserved (CC BY-NC)",
+    sticker: "Falconiformes/Falconidae/Falco_peregrinus",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [
       {
@@ -1911,8 +1786,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Daptrius chimachima",
     family: "Falconidae",
     inatTaxonId: 1432779,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/677390581/medium.jpg",
-    photoCredit: "(c) Manuel Raab, some rights reserved (CC BY-NC), uploaded by Manuel Raab",
+    sticker: "Falconiformes/Falconidae/Daptrius_chimachima",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1934,8 +1808,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Daptrius chimango",
     family: "Falconidae",
     inatTaxonId: 1432781,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/240521909/medium.jpeg",
-    photoCredit: "(c) graciela_gplp, some rights reserved (CC BY-NC)",
+    sticker: "Falconiformes/Falconidae/Daptrius_chimango",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -1958,9 +1831,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Micrastur semitorquatus",
     family: "Falconidae",
     inatTaxonId: 4698,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/394112373/medium.jpg",
-    photoCredit:
-      "(c) Alvaro Monter Pozos, some rights reserved (CC BY-NC), uploaded by Alvaro Monter Pozos",
+    sticker: "Falconiformes/Falconidae/Micrastur_semitorquatus",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [
       {
@@ -1982,8 +1853,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Herpetotheres cachinnans",
     family: "Falconidae",
     inatTaxonId: 4719,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/121267586/medium.jpeg",
-    photoCredit: "(c) Lina Crespo, some rights reserved (CC BY-NC), uploaded by Lina Crespo",
+    sticker: "Falconiformes/Falconidae/Herpetotheres_cachinnans",
     sounds: [],
   },
   {
@@ -1991,9 +1861,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Falco femoralis",
     family: "Falconidae",
     inatTaxonId: 4645,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/448910145/medium.jpg",
-    photoCredit:
-      "(c) eduardovieira17, some rights reserved (CC BY-NC), uploaded by eduardovieira17",
+    sticker: "Falconiformes/Falconidae/Falco_femoralis",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -2002,9 +1870,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Phoenicopterus chilensis",
     family: "Phoenicopteridae",
     inatTaxonId: 4258,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/134157343/medium.jpg",
-    photoCredit:
-      "(c) Sebastián Lescano, some rights reserved (CC BY-NC), uploaded by Sebastián Lescano",
+    sticker: "Phoenicopteriformes/Phoenicopteridae/Phoenicopterus_chilensis",
     coa: { frequency: "Acidental", season: "Indeterminada" },
     conservation: { status: "NT", list: "IUCN" },
     sounds: [],
@@ -2014,9 +1880,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Fregata magnificens",
     family: "Fregatidae",
     inatTaxonId: 4631,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/176818863/medium.jpg",
-    photoCredit:
-      "(c) Kenneth Lorenzen, some rights reserved (CC BY-NC), uploaded by Kenneth Lorenzen",
+    sticker: "Suliformes/Fregatidae/Fregata_magnificens",
     sounds: [],
   },
   {
@@ -2024,8 +1888,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Phaetusa simplex",
     family: "Laridae",
     inatTaxonId: 4569,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/54870147/medium.jpeg",
-    photoCredit: "(c) Eric Carpenter, some rights reserved (CC BY-NC), uploaded by Eric Carpenter",
+    sticker: "Charadriiformes/Laridae/Phaetusa_simplex",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2049,8 +1912,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chroicocephalus maculipennis",
     family: "Laridae",
     inatTaxonId: 144504,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2667918/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Charadriiformes/Laridae/Chroicocephalus_maculipennis",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -2074,8 +1936,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chroicocephalus cirrocephalus",
     family: "Laridae",
     inatTaxonId: 144508,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/4183449/medium.jpg",
-    photoCredit: "(c) John Beetham, some rights reserved (CC BY-NC-SA)",
+    sticker: "Charadriiformes/Laridae/Chroicocephalus_cirrocephalus",
     coa: { frequency: "Incomum", season: "Indeterminada" },
     sounds: [
       {
@@ -2099,8 +1960,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Larus dominicanus",
     family: "Laridae",
     inatTaxonId: 4388,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/227539170/medium.jpg",
-    photoCredit: "(c) Finn Davey, some rights reserved (CC BY-NC), uploaded by Finn Davey",
+    sticker: "Charadriiformes/Laridae/Larus_dominicanus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -2124,8 +1984,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Rynchops niger",
     family: "Laridae",
     inatTaxonId: 4496,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/227666105/medium.jpg",
-    photoCredit: "(c) Scott, some rights reserved (CC BY-NC), uploaded by Scott",
+    sticker: "Charadriiformes/Laridae/Rynchops_niger",
     coa: { frequency: "Incomum", season: "Primavera/verão" },
     sounds: [
       {
@@ -2149,8 +2008,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Aramides saracura",
     family: "Rallidae",
     inatTaxonId: 458,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/8460677/medium.jpeg",
-    photoCredit: "(c) Nelson Wisnik, some rights reserved (CC BY-NC), uploaded by Nelson Wisnik",
+    sticker: "Gruiformes/Rallidae/Aramides_saracura",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2172,8 +2030,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Gallinula galeata",
     family: "Rallidae",
     inatTaxonId: 144479,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/30905992/medium.jpg",
-    photoCredit: "(c) uzun, some rights reserved (CC BY-NC), uploaded by uzun",
+    sticker: "Gruiformes/Rallidae/Gallinula_galeata",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2196,9 +2053,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pardirallus nigricans",
     family: "Rallidae",
     inatTaxonId: 297,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/532685404/medium.jpg",
-    photoCredit:
-      "(c) eduardovieira17, some rights reserved (CC BY-NC), uploaded by eduardovieira17",
+    sticker: "Gruiformes/Rallidae/Pardirallus_nigricans",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2222,8 +2077,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Laterallus melanophaius",
     family: "Rallidae",
     inatTaxonId: 329,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/922856/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Gruiformes/Rallidae/Laterallus_melanophaius",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2247,9 +2101,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Aramides cajaneus",
     family: "Rallidae",
     inatTaxonId: 513889,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/455464195/medium.jpg",
-    photoCredit:
-      "(c) eduardovieira17, some rights reserved (CC BY-NC), uploaded by eduardovieira17",
+    sticker: "Gruiformes/Rallidae/Aramides_cajaneus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2273,8 +2125,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pardirallus sanguinolentus",
     family: "Rallidae",
     inatTaxonId: 290,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/353619975/medium.jpeg",
-    photoCredit: "(c) Ben Lyle Bedard, some rights reserved (CC BY), uploaded by Ben Lyle Bedard",
+    sticker: "Gruiformes/Rallidae/Pardirallus_sanguinolentus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -2297,8 +2148,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Aramides ypecaha",
     family: "Rallidae",
     inatTaxonId: 460,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/35204644/medium.jpeg",
-    photoCredit: "(c) Gonzalo Roget, some rights reserved (CC BY), uploaded by Gonzalo Roget",
+    sticker: "Gruiformes/Rallidae/Aramides_ypecaha",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -2320,8 +2170,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pardirallus maculatus",
     family: "Rallidae",
     inatTaxonId: 300,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/409308281/medium.jpeg",
-    photoCredit: "(c) Yve Morrell, some rights reserved (CC BY-NC), uploaded by Yve Morrell",
+    sticker: "Gruiformes/Rallidae/Pardirallus_maculatus",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [
       {
@@ -2344,8 +2193,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Porphyriops melanops",
     family: "Rallidae",
     inatTaxonId: 507881,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/7582/medium.jpg",
-    photoCredit: "(c) ClÃ¡udio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Gruiformes/Rallidae/Porphyriops_melanops",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -2354,9 +2202,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Fulica leucoptera",
     family: "Rallidae",
     inatTaxonId: 486,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2229680/medium.jpg",
-    photoCredit:
-      "(c) Jorge Schlemmer, some rights reserved (CC BY-NC), uploaded by Jorge Schlemmer",
+    sticker: "Gruiformes/Rallidae/Fulica_leucoptera",
     sounds: [],
   },
   {
@@ -2364,8 +2210,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Porphyrio martinica",
     family: "Rallidae",
     inatTaxonId: 519,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/246710060/medium.jpg",
-    photoCredit: "(c) Bert Filemyr, some rights reserved (CC BY-NC), uploaded by Bert Filemyr",
+    sticker: "Gruiformes/Rallidae/Porphyrio_martinica",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [],
   },
@@ -2374,8 +2219,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ardea alba",
     family: "Ardeidae",
     inatTaxonId: 144455,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/56653891/medium.jpg",
-    photoCredit: "(c) daverowe, some rights reserved (CC BY-NC)",
+    sticker: "Pelecaniformes/Ardeidae/Ardea_alba",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2399,8 +2243,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Nycticorax nycticorax",
     family: "Ardeidae",
     inatTaxonId: 4981,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/49357930/medium.jpg",
-    photoCredit: "no rights reserved, uploaded by Kyle Nessen",
+    sticker: "Pelecaniformes/Ardeidae/Nycticorax_nycticorax",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2422,8 +2265,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Egretta thula",
     family: "Ardeidae",
     inatTaxonId: 4940,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2415351/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Pelecaniformes/Ardeidae/Egretta_thula",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2446,9 +2288,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Syrigma sibilatrix",
     family: "Ardeidae",
     inatTaxonId: 5056,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/178484205/medium.jpg",
-    photoCredit:
-      "(c) Oswaldo Hernández, some rights reserved (CC BY-NC), uploaded by Oswaldo Hernández",
+    sticker: "Pelecaniformes/Ardeidae/Syrigma_sibilatrix",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2471,8 +2311,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Butorides striata",
     family: "Ardeidae",
     inatTaxonId: 62528,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/360776243/medium.jpeg",
-    photoCredit: "(c) Bill Levine, some rights reserved (CC BY), uploaded by Bill Levine",
+    sticker: "Pelecaniformes/Ardeidae/Butorides_striata",
     coa: { frequency: "Comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -2495,8 +2334,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ardea cocoi",
     family: "Ardeidae",
     inatTaxonId: 4952,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/150223557/medium.jpg",
-    photoCredit: "(c) Paul Donahue, some rights reserved (CC BY-NC), uploaded by Paul Donahue",
+    sticker: "Pelecaniformes/Ardeidae/Ardea_cocoi",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2518,8 +2356,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ardea ibis",
     family: "Ardeidae",
     inatTaxonId: 411086,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/278764160/medium.jpg",
-    photoCredit: "(c) Алексей Сизов, some rights reserved (CC BY-NC), uploaded by Алексей Сизов",
+    sticker: "Pelecaniformes/Ardeidae/Ardea_ibis",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2542,8 +2379,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Egretta caerulea",
     family: "Ardeidae",
     inatTaxonId: 4937,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/106796895/medium.jpg",
-    photoCredit: "(c) MARMAR, some rights reserved (CC BY-NC), uploaded by MARMAR",
+    sticker: "Pelecaniformes/Ardeidae/Egretta_caerulea",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [
       {
@@ -2567,8 +2403,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tigrisoma lineatum",
     family: "Ardeidae",
     inatTaxonId: 5048,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/21359/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Pelecaniformes/Ardeidae/Tigrisoma_lineatum",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2593,9 +2428,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Botaurus involucris",
     family: "Ardeidae",
     inatTaxonId: 1583067,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/170656458/medium.jpeg",
-    photoCredit:
-      "(c) Bryan Caro San Martin, some rights reserved (CC BY-NC), uploaded by Bryan Caro San Martin",
+    sticker: "Pelecaniformes/Ardeidae/Botaurus_involucris",
     coa: { frequency: "Acidental", season: "Indeterminada" },
     sounds: [],
   },
@@ -2604,8 +2437,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Euphonia chlorotica",
     family: "Fringillidae",
     inatTaxonId: 9292,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/176773163/medium.jpg",
-    photoCredit: "(c) Egon Fink, some rights reserved (CC BY)",
+    sticker: "Passeriformes/Fringillidae/Euphonia_chlorotica",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2627,8 +2459,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chlorophonia cyanocephala",
     family: "Fringillidae",
     inatTaxonId: 1289368,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/489966317/medium.jpg",
-    photoCredit: "(c) Augusto Matheus dos Santos, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Fringillidae/Chlorophonia_cyanocephala",
     coa: { frequency: "Comum", season: "Outono/inverno" },
     sounds: [
       {
@@ -2652,8 +2483,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Euphonia pectoralis",
     family: "Fringillidae",
     inatTaxonId: 9296,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/76825/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Fringillidae/Euphonia_pectoralis",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2676,8 +2506,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chlorophonia cyanea",
     family: "Fringillidae",
     inatTaxonId: 10461,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/95545/medium.jpg",
-    photoCredit: "(c) Dave Curtis, some rights reserved (CC BY-NC-ND)",
+    sticker: "Passeriformes/Fringillidae/Chlorophonia_cyanea",
     sounds: [],
   },
   {
@@ -2685,9 +2514,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Rupornis magnirostris",
     family: "Accipitridae",
     inatTaxonId: 201041,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/395917812/medium.jpeg",
-    photoCredit:
-      "(c) floris_heemskerk, some rights reserved (CC BY-NC), uploaded by floris_heemskerk",
+    sticker: "Accipitriformes/Accipitridae/Rupornis_magnirostris",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2710,8 +2537,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Accipiter striatus",
     family: "Accipitridae",
     inatTaxonId: 5097,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/112860673/medium.jpeg",
-    photoCredit: "(c) Troy B, some rights reserved (CC BY), uploaded by Troy B",
+    sticker: "Accipitriformes/Accipitridae/Accipiter_striatus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2734,8 +2560,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Rostrhamus sociabilis",
     family: "Accipitridae",
     inatTaxonId: 5349,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/361425135/medium.jpg",
-    photoCredit: "(c) Victor, some rights reserved (CC BY-NC-ND)",
+    sticker: "Accipitriformes/Accipitridae/Rostrhamus_sociabilis",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -2758,9 +2583,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Buteo brachyurus",
     family: "Accipitridae",
     inatTaxonId: 5186,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/102440509/medium.jpeg",
-    photoCredit:
-      "(c) Patricia Tiller, some rights reserved (CC BY-NC), uploaded by Patricia Tiller",
+    sticker: "Accipitriformes/Accipitridae/Buteo_brachyurus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2783,8 +2606,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Circus buffoni",
     family: "Accipitridae",
     inatTaxonId: 5177,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/210653314/medium.jpg",
-    photoCredit: "(c) Hugo, some rights reserved (CC BY-NC), uploaded by Hugo",
+    sticker: "Accipitriformes/Accipitridae/Circus_buffoni",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -2807,8 +2629,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Buteogallus meridionalis",
     family: "Accipitridae",
     inatTaxonId: 5235,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/12999578/medium.jpg",
-    photoCredit: "(c) Francesco Veronesi, some rights reserved (CC BY-SA)",
+    sticker: "Accipitriformes/Accipitridae/Buteogallus_meridionalis",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2832,9 +2653,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ictinia plumbea",
     family: "Accipitridae",
     inatTaxonId: 5415,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/603366621/medium.jpg",
-    photoCredit:
-      "(c) Ana Laura Campioto, some rights reserved (CC BY-NC), uploaded by Ana Laura Campioto",
+    sticker: "Accipitriformes/Accipitridae/Ictinia_plumbea",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [
       {
@@ -2859,8 +2678,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Buteogallus urubitinga",
     family: "Accipitridae",
     inatTaxonId: 5238,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/56759119/medium.jpg",
-    photoCredit: "(c) Allan Hopkins, some rights reserved (CC BY-NC-ND)",
+    sticker: "Accipitriformes/Accipitridae/Buteogallus_urubitinga",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [
       {
@@ -2881,8 +2699,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Parabuteo unicinctus",
     family: "Accipitridae",
     inatTaxonId: 5355,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/191470/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Accipitriformes/Accipitridae/Parabuteo_unicinctus",
     sounds: [],
   },
   {
@@ -2890,8 +2707,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Geranospiza caerulescens",
     family: "Accipitridae",
     inatTaxonId: 5411,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/93130641/medium.jpg",
-    photoCredit: "(c) Geir Drange, some rights reserved (CC BY-NC), uploaded by Geir Drange",
+    sticker: "Accipitriformes/Accipitridae/Geranospiza_caerulescens",
     sounds: [],
   },
   {
@@ -2899,8 +2715,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Geranoaetus albicaudatus",
     family: "Accipitridae",
     inatTaxonId: 201043,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/28307351/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Accipitriformes/Accipitridae/Geranoaetus_albicaudatus",
     sounds: [],
   },
   {
@@ -2908,8 +2723,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Leptodon cayanensis",
     family: "Accipitridae",
     inatTaxonId: 5283,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/93330234/medium.jpeg",
-    photoCredit: "(c) andretostes, some rights reserved (CC BY-NC), uploaded by andretostes",
+    sticker: "Accipitriformes/Accipitridae/Leptodon_cayanensis",
     conservation: { status: "NT", list: "RS" },
     sounds: [],
   },
@@ -2918,8 +2732,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Elanoides forficatus",
     family: "Accipitridae",
     inatTaxonId: 5301,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/21518168/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Accipitriformes/Accipitridae/Elanoides_forficatus",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [],
   },
@@ -2928,9 +2741,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Mimus saturninus",
     family: "Mimidae",
     inatTaxonId: 14878,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/197389027/medium.jpg",
-    photoCredit:
-      "(c) Quentin Vandemoortele, some rights reserved (CC BY-NC), uploaded by Quentin Vandemoortele",
+    sticker: "Passeriformes/Mimidae/Mimus_saturninus",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -2954,9 +2765,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Mimus triurus",
     family: "Mimidae",
     inatTaxonId: 14885,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1913375/medium.jpg",
-    photoCredit:
-      "(c) Jorge Schlemmer, some rights reserved (CC BY-NC), uploaded by Jorge Schlemmer",
+    sticker: "Passeriformes/Mimidae/Mimus_triurus",
     coa: { frequency: "Rara", season: "Outono/inverno" },
     sounds: [
       {
@@ -2979,9 +2788,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Crypturellus obsoletus",
     family: "Tinamidae",
     inatTaxonId: 20599,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/86359703/medium.jpg",
-    photoCredit:
-      "(c) Juan Diego Döke, some rights reserved (CC BY-NC), uploaded by Juan Diego Döke",
+    sticker: "Tinamiformes/Tinamidae/Crypturellus_obsoletus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -3005,9 +2812,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Nothura maculosa",
     family: "Tinamidae",
     inatTaxonId: 20656,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/103997991/medium.jpeg",
-    photoCredit:
-      "(c) Diego Caballero, some rights reserved (CC BY-NC), uploaded by Diego Caballero",
+    sticker: "Tinamiformes/Tinamidae/Nothura_maculosa",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -3016,9 +2821,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Molothrus bonariensis",
     family: "Icteridae",
     inatTaxonId: 10371,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/158695164/medium.jpg",
-    photoCredit:
-      "(c) eduardovieira17, some rights reserved (CC BY-NC), uploaded by eduardovieira17",
+    sticker: "Passeriformes/Icteridae/Molothrus_bonariensis",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3041,8 +2844,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Agelaioides badius",
     family: "Icteridae",
     inatTaxonId: 516244,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/9004519/medium.jpeg",
-    photoCredit: "(c) markus lilje, some rights reserved (CC BY-NC-ND), uploaded by markus lilje",
+    sticker: "Passeriformes/Icteridae/Agelaioides_badius",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3067,8 +2869,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Icterus pyrrhopterus",
     family: "Icteridae",
     inatTaxonId: 72954,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/114288120/medium.jpeg",
-    photoCredit: "(c) Tim Hirsch, some rights reserved (CC BY), uploaded by Tim Hirsch",
+    sticker: "Passeriformes/Icteridae/Icterus_pyrrhopterus",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3092,8 +2893,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chrysomus ruficapillus",
     family: "Icteridae",
     inatTaxonId: 69696,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/28034/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Icteridae/Chrysomus_ruficapillus",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3117,9 +2917,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Amblyramphus holosericeus",
     family: "Icteridae",
     inatTaxonId: 10694,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/59361562/medium.jpeg",
-    photoCredit:
-      "(c) Adrian Braidotti, some rights reserved (CC BY-NC), uploaded by Adrian Braidotti",
+    sticker: "Passeriformes/Icteridae/Amblyramphus_holosericeus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -3140,9 +2938,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Molothrus rufoaxillaris",
     family: "Icteridae",
     inatTaxonId: 10370,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/249037827/medium.jpg",
-    photoCredit:
-      "(c) Ariel Cabrera Foix, some rights reserved (CC BY-NC-SA), uploaded by Ariel Cabrera Foix",
+    sticker: "Passeriformes/Icteridae/Molothrus_rufoaxillaris",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3166,9 +2962,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Leistes superciliaris",
     family: "Icteridae",
     inatTaxonId: 793309,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/362293734/medium.jpg",
-    photoCredit:
-      "(c) eduardovieira17, some rights reserved (CC BY-NC), uploaded by eduardovieira17",
+    sticker: "Passeriformes/Icteridae/Leistes_superciliaris",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -3192,9 +2986,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pseudoleistes guirahuro",
     family: "Icteridae",
     inatTaxonId: 10709,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/442402880/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Icteridae/Pseudoleistes_guirahuro",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -3218,8 +3010,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cacicus haemorrhous",
     family: "Icteridae",
     inatTaxonId: 10357,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/648143/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Icteridae/Cacicus_haemorrhous",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [
       {
@@ -3244,9 +3035,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cacicus chrysopterus",
     family: "Icteridae",
     inatTaxonId: 10361,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/210327137/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Icteridae/Cacicus_chrysopterus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -3255,8 +3044,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Jacana jacana",
     family: "Jacanidae",
     inatTaxonId: 4580,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/9867610/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Charadriiformes/Jacanidae/Jacana_jacana",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3280,8 +3068,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Furnarius rufus",
     family: "Furnariidae",
     inatTaxonId: 11275,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/182076045/medium.jpg",
-    photoCredit: "(c) Ron Knight, some rights reserved (CC BY)",
+    sticker: "Passeriformes/Furnariidae/Furnarius_rufus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3304,8 +3091,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cranioleuca obsoleta",
     family: "Furnariidae",
     inatTaxonId: 11254,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/221333003/medium.jpg",
-    photoCredit: "no rights reserved, uploaded by Nina Wenóli",
+    sticker: "Passeriformes/Furnariidae/Cranioleuca_obsoleta",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3328,9 +3114,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Synallaxis spixi",
     family: "Furnariidae",
     inatTaxonId: 10915,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/274670794/medium.jpeg",
-    photoCredit:
-      "(c) Enéas V. Gouvêa Junior, some rights reserved (CC BY-SA), uploaded by Enéas V. Gouvêa Junior",
+    sticker: "Passeriformes/Furnariidae/Synallaxis_spixi",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3353,8 +3137,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Certhiaxis cinnamomeus",
     family: "Furnariidae",
     inatTaxonId: 11364,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/565788/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Furnariidae/Certhiaxis_cinnamomeus",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3377,8 +3160,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Synallaxis cinerascens",
     family: "Furnariidae",
     inatTaxonId: 10974,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1718802/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Furnariidae/Synallaxis_cinerascens",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3402,8 +3184,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Syndactyla rufosuperciliata",
     family: "Furnariidae",
     inatTaxonId: 11472,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/225009370/medium.jpeg",
-    photoCredit: "(c) silviolamothe, some rights reserved (CC BY-NC), uploaded by silviolamothe",
+    sticker: "Passeriformes/Furnariidae/Syndactyla_rufosuperciliata",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3425,9 +3206,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Anumbius annumbi",
     family: "Furnariidae",
     inatTaxonId: 11850,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/31184030/medium.jpg",
-    photoCredit:
-      "(c) marcelo_allende, some rights reserved (CC BY-NC), uploaded by marcelo_allende",
+    sticker: "Passeriformes/Furnariidae/Anumbius_annumbi",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -3451,8 +3230,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Schoeniophylax phryganophilus",
     family: "Furnariidae",
     inatTaxonId: 11821,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/107004052/medium.jpg",
-    photoCredit: "(c) Martín Ferrari, some rights reserved (CC BY-NC), uploaded by Martín Ferrari",
+    sticker: "Passeriformes/Furnariidae/Schoeniophylax_phryganophilus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3477,9 +3255,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Lochmias nematura",
     family: "Furnariidae",
     inatTaxonId: 11114,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/35800662/medium.jpg",
-    photoCredit:
-      "(c) Guillermo Menéndez, some rights reserved (CC BY-NC), uploaded by Guillermo Menéndez",
+    sticker: "Passeriformes/Furnariidae/Lochmias_nematura",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -3503,8 +3279,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Synallaxis ruficapilla",
     family: "Furnariidae",
     inatTaxonId: 10943,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/327548198/medium.jpg",
-    photoCredit: "(c) Alan Hentz, some rights reserved (CC BY-NC), uploaded by Alan Hentz",
+    sticker: "Passeriformes/Furnariidae/Synallaxis_ruficapilla",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -3513,9 +3288,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Phacellodomus ferrugineigula",
     family: "Furnariidae",
     inatTaxonId: 73181,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/110395172/medium.jpg",
-    photoCredit:
-      "(c) mauriciofreitas, some rights reserved (CC BY-NC), uploaded by mauriciofreitas",
+    sticker: "Passeriformes/Furnariidae/Phacellodomus_ferrugineigula",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -3524,9 +3297,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Phleocryptes melanops",
     family: "Furnariidae",
     inatTaxonId: 11812,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/59558992/medium.jpg",
-    photoCredit:
-      "(c) Adrian Braidotti, some rights reserved (CC BY-NC), uploaded by Adrian Braidotti",
+    sticker: "Passeriformes/Furnariidae/Phleocryptes_melanops",
     sounds: [],
   },
   {
@@ -3534,8 +3305,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Gallinago paraguaiae",
     family: "Scolopacidae",
     inatTaxonId: 3927,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/23045173/medium.jpeg",
-    photoCredit: "(c) Leonel Roget, some rights reserved (CC BY), uploaded by Leonel Roget",
+    sticker: "Charadriiformes/Scolopacidae/Gallinago_paraguaiae",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3558,8 +3328,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Actitis macularius",
     family: "Scolopacidae",
     inatTaxonId: 72458,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/46532647/medium.jpg",
-    photoCredit: "(c) Jason Headley, some rights reserved (CC BY-NC), uploaded by Jason Headley",
+    sticker: "Charadriiformes/Scolopacidae/Actitis_macularius",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [
       {
@@ -3583,8 +3352,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tringa flavipes",
     family: "Scolopacidae",
     inatTaxonId: 3893,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/260887463/medium.jpg",
-    photoCredit: "(c) Jonathan Irons, some rights reserved (CC BY-NC), uploaded by Jonathan Irons",
+    sticker: "Charadriiformes/Scolopacidae/Tringa_flavipes",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     conservation: { status: "VU", list: "IUCN" },
     sounds: [],
@@ -3594,9 +3362,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tringa solitaria",
     family: "Scolopacidae",
     inatTaxonId: 3875,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/25135180/medium.jpg",
-    photoCredit:
-      "(c) Robin Gwen Agarwal, some rights reserved (CC BY-NC), uploaded by Robin Gwen Agarwal",
+    sticker: "Charadriiformes/Scolopacidae/Tringa_solitaria",
     coa: { frequency: "Incomum", season: "Primavera/verão" },
     sounds: [],
   },
@@ -3605,9 +3371,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Setophaga pitiayumi",
     family: "Parulidae",
     inatTaxonId: 145234,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/115454163/medium.jpg",
-    photoCredit:
-      "(c) Oswaldo Hernández, some rights reserved (CC BY-NC), uploaded by Oswaldo Hernández",
+    sticker: "Passeriformes/Parulidae/Setophaga_pitiayumi",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3632,9 +3396,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Myiothlypis leucoblephara",
     family: "Parulidae",
     inatTaxonId: 201224,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/179298338/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Parulidae/Myiothlypis_leucoblephara",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3660,9 +3422,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Basileuterus culicivorus",
     family: "Parulidae",
     inatTaxonId: 10023,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/594042080/medium.jpg",
-    photoCredit:
-      "(c) Paulo Henrique da Silva, some rights reserved (CC BY-NC), uploaded by Paulo Henrique da Silva",
+    sticker: "Passeriformes/Parulidae/Basileuterus_culicivorus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3685,9 +3445,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Geothlypis velata",
     family: "Parulidae",
     inatTaxonId: 1437094,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/57668973/medium.jpg",
-    photoCredit:
-      "(c) Alexander Viduetsky, some rights reserved (CC BY-NC), uploaded by Alexander Viduetsky",
+    sticker: "Passeriformes/Parulidae/Geothlypis_velata",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3710,9 +3468,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chloroceryle amazona",
     family: "Alcedinidae",
     inatTaxonId: 2679,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/170123283/medium.jpeg",
-    photoCredit:
-      "(c) Estación Biológica Las Guacamayas, some rights reserved (CC BY-NC), uploaded by Estación Biológica Las Guacamayas",
+    sticker: "Coraciiformes/Alcedinidae/Chloroceryle_amazona",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3735,8 +3491,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Megaceryle torquata",
     family: "Alcedinidae",
     inatTaxonId: 2552,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/734984735/medium.jpg",
-    photoCredit: "(c) Matt Blue, some rights reserved (CC BY-NC), uploaded by Matt Blue",
+    sticker: "Coraciiformes/Alcedinidae/Megaceryle_torquata",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3758,9 +3513,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chloroceryle americana",
     family: "Alcedinidae",
     inatTaxonId: 2669,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/30793136/medium.jpg",
-    photoCredit:
-      "(c) José Antonio Linage Espinosa, some rights reserved (CC BY-NC), uploaded by José Antonio Linage Espinosa",
+    sticker: "Coraciiformes/Alcedinidae/Chloroceryle_americana",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3784,8 +3537,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Rollandia rolland",
     family: "Podicipedidae",
     inatTaxonId: 4251,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/103739937/medium.jpg",
-    photoCredit: "(c) Luciano Massa, some rights reserved (CC BY), uploaded by Luciano Massa",
+    sticker: "Podicipediformes/Podicipedidae/Rollandia_rolland",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -3794,8 +3546,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Podilymbus podiceps",
     family: "Podicipedidae",
     inatTaxonId: 4246,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/117828251/medium.jpg",
-    photoCredit: "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+    sticker: "Podicipediformes/Podicipedidae/Podilymbus_podiceps",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -3804,8 +3555,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Podiceps major",
     family: "Podicipedidae",
     inatTaxonId: 4229,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/4901168/medium.jpg",
-    photoCredit: "(c) Daniele Colombo, some rights reserved (CC BY-NC-SA)",
+    sticker: "Podicipediformes/Podicipedidae/Podiceps_major",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -3814,8 +3564,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ortalis squamata",
     family: "Cracidae",
     inatTaxonId: 339586,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1718628/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Galliformes/Cracidae/Ortalis_squamata",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3837,8 +3586,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tachuris rubrigastra",
     family: "Tachurisidae",
     inatTaxonId: 17174,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/327391616/medium.jpg",
-    photoCredit: "(c) By.Ulises, some rights reserved (CC BY-NC), uploaded by By.Ulises",
+    sticker: "Passeriformes/Tyrannidae/Tachuris_rubrigastra",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [
       {
@@ -3861,8 +3609,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Myiopsitta monachus",
     family: "Psittacidae",
     inatTaxonId: 19349,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/101224790/medium.jpg",
-    photoCredit: "(c) Juan Emilio, some rights reserved (CC BY-SA)",
+    sticker: "Psittaciformes/Psittacidae/Myiopsitta_monachus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -3886,8 +3633,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Brotogeris chiriri",
     family: "Psittacidae",
     inatTaxonId: 19215,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/157600886/medium.jpg",
-    photoCredit: "(c) Paulo Barradas, some rights reserved (CC BY)",
+    sticker: "Psittaciformes/Psittacidae/Brotogeris_chiriri",
     coa: { frequency: "Comum", season: "Todo o ano" },
     introduced: true,
     sounds: [
@@ -3909,8 +3655,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Amazona aestiva",
     family: "Psittacidae",
     inatTaxonId: 18978,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/751910048/medium.jpg",
-    photoCredit: "(c) Matt Blue, some rights reserved (CC BY-NC), uploaded by Matt Blue",
+    sticker: "Psittaciformes/Psittacidae/Amazona_aestiva",
     conservation: { status: "NT", list: "IUCN" },
     coa: { frequency: "Comum", season: "Todo o ano" },
     introduced: true,
@@ -3936,8 +3681,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pyrrhura frontalis",
     family: "Psittacidae",
     inatTaxonId: 19162,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/158992021/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Psittaciformes/Psittacidae/Pyrrhura_frontalis",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     introduced: true,
     sounds: [
@@ -3961,8 +3705,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Passer domesticus",
     family: "Passeridae",
     inatTaxonId: 13858,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/4608133/medium.jpg",
-    photoCredit: "(c) Ximo Galarza, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Passeridae/Passer_domesticus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     introduced: true,
     sounds: [
@@ -3984,8 +3727,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Platyrinchus mystaceus",
     family: "Platyrinchidae",
     inatTaxonId: 16230,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/77933/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Platyrinchus_mystaceus",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -3994,8 +3736,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Himantopus mexicanus melanurus",
     family: "Recurvirostridae",
     inatTaxonId: 464940,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/12159782/medium.jpeg",
-    photoCredit: "no rights reserved, uploaded by Kahio Tiberio Mazon",
+    sticker: "Charadriiformes/Recurvirostridae/Himantopus_mexicanus.melanurus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4018,9 +3759,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Colaptes melanochloros",
     family: "Picidae",
     inatTaxonId: 18250,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/171007754/medium.jpeg",
-    photoCredit:
-      "(c) Gustavo Fernando Durán, some rights reserved (CC BY-NC-SA), uploaded by Gustavo Fernando Durán",
+    sticker: "Piciformes/Picidae/Colaptes_melanochloros",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4043,8 +3782,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Colaptes campestris",
     family: "Picidae",
     inatTaxonId: 18262,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/169149980/medium.jpg",
-    photoCredit: "(c) Dave Curtis, some rights reserved (CC BY-NC-ND)",
+    sticker: "Piciformes/Picidae/Colaptes_campestris",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4067,8 +3805,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Melanerpes candidus",
     family: "Picidae",
     inatTaxonId: 18183,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/3172895/medium.jpg",
-    photoCredit: "(c) Kent Miller, some rights reserved (CC BY-ND), uploaded by Kent Miller",
+    sticker: "Piciformes/Picidae/Melanerpes_candidus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4089,9 +3826,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Veniliornis spilogaster",
     family: "Picidae",
     inatTaxonId: 18014,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/14148819/medium.jpg",
-    photoCredit:
-      "(c) João Vitor Andriola, some rights reserved (CC BY-NC), uploaded by João Vitor Andriola",
+    sticker: "Piciformes/Picidae/Veniliornis_spilogaster",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4114,9 +3849,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Celeus flavescens",
     family: "Picidae",
     inatTaxonId: 850897,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/24551368/medium.jpeg",
-    photoCredit:
-      "(c) visionsamazoniennes, some rights reserved (CC BY-NC), uploaded by visionsamazoniennes",
+    sticker: "Piciformes/Picidae/Celeus_flavescens",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -4125,9 +3858,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Piculus aurulentus",
     family: "Picidae",
     inatTaxonId: 17733,
-    // large: the medium size of this portrait photo is only 333px wide
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/12204993/large.jpg",
-    photoCredit: "(c) Gustavo Lazarini Forreque, some rights reserved (CC BY)",
+    sticker: "Piciformes/Picidae/Piculus_aurulentus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -4136,9 +3867,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chamaeza campanisona",
     family: "Formicariidae",
     inatTaxonId: 9021,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/11210781/medium.jpg",
-    photoCredit:
-      "(c) fabiomanfredini, some rights reserved (CC BY-NC), uploaded by fabiomanfredini",
+    sticker: "Passeriformes/Formicariidae/Chamaeza_campanisona",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [
       {
@@ -4163,9 +3892,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Zenaida auriculata",
     family: "Columbidae",
     inatTaxonId: 3439,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/85633474/medium.jpeg",
-    photoCredit:
-      "(c) Diego Caballero, some rights reserved (CC BY-NC), uploaded by Diego Caballero",
+    sticker: "Columbiformes/Columbidae/Zenaida_auriculata",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4188,8 +3915,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Columba livia",
     family: "Columbidae",
     inatTaxonId: 3017,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/466776975/medium.jpg",
-    photoCredit: "(c) Birds of Gilgit-Baltistan, some rights reserved (CC BY-SA)",
+    sticker: "Columbiformes/Columbidae/Columba_livia",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     introduced: true,
     sounds: [
@@ -4215,9 +3941,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Patagioenas picazuro",
     family: "Columbidae",
     inatTaxonId: 3102,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/48616256/medium.jpeg",
-    photoCredit:
-      "(c) Pablo Balduvino, some rights reserved (CC BY-NC), uploaded by Pablo Balduvino",
+    sticker: "Columbiformes/Columbidae/Patagioenas_picazuro",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4241,9 +3965,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Columbina talpacoti",
     family: "Columbidae",
     inatTaxonId: 3580,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/402007805/medium.jpg",
-    photoCredit:
-      "(c) eduardovieira17, some rights reserved (CC BY-NC), uploaded by eduardovieira17",
+    sticker: "Columbiformes/Columbidae/Columbina_talpacoti",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4268,8 +3990,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Leptotila verreauxi",
     family: "Columbidae",
     inatTaxonId: 3280,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/268175748/medium.jpeg",
-    photoCredit: "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
+    sticker: "Columbiformes/Columbidae/Leptotila_verreauxi",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4294,9 +4015,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Columbina picui",
     family: "Columbidae",
     inatTaxonId: 3577,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/553885334/medium.jpg",
-    photoCredit:
-      "(c) Pablo Edgardo Lucconi Grisolia, some rights reserved (CC BY-NC), uploaded by Pablo Edgardo Lucconi Grisolia",
+    sticker: "Columbiformes/Columbidae/Columbina_picui",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4321,8 +4040,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Leptotila rufaxilla",
     family: "Columbidae",
     inatTaxonId: 3302,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/5643258/medium.jpeg",
-    photoCredit: "(c) Claudia Komesu, some rights reserved (CC BY-NC), uploaded by Claudia Komesu",
+    sticker: "Columbiformes/Columbidae/Leptotila_rufaxilla",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -4346,9 +4064,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tyto furcata",
     family: "Tytonidae",
     inatTaxonId: 1578502,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/103695544/medium.jpg",
-    photoCredit:
-      "(c) Andria E. Hernandez, some rights reserved (CC BY-NC), uploaded by Andria E. Hernandez",
+    sticker: "Strigiformes/Tytonidae/Tyto_furcata",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -4357,8 +4073,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Trogon surrucura",
     family: "Trogonidae",
     inatTaxonId: 20763,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/544527120/medium.jpg",
-    photoCredit: "(c) Victor Kenzo F. Tanaka, some rights reserved (CC BY-NC)",
+    sticker: "Trogoniformes/Trogonidae/Trogon_surrucura",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [
       {
@@ -4381,8 +4096,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Zonotrichia capensis",
     family: "Passerellidae",
     inatTaxonId: 9183,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/112061150/medium.jpeg",
-    photoCredit: "(c) Esteban Poveda, some rights reserved (CC BY), uploaded by Esteban Poveda",
+    sticker: "Passeriformes/Passerellidae/Zonotrichia_capensis",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4407,9 +4121,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ammodramus humeralis",
     family: "Passerellidae",
     inatTaxonId: 10134,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/88171938/medium.jpeg",
-    photoCredit:
-      "(c) Diego Caballero, some rights reserved (CC BY-NC), uploaded by Diego Caballero",
+    sticker: "Passeriformes/Passerellidae/Ammodramus_humeralis",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [],
   },
@@ -4418,8 +4130,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Coereba flaveola",
     family: "Thraupidae",
     inatTaxonId: 10199,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/58407889/medium.jpeg",
-    photoCredit: "(c) subhashc, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Thraupidae/Coereba_flaveola",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4441,8 +4152,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Thraupis sayaca",
     family: "Thraupidae",
     inatTaxonId: 10293,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/9892758/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Passeriformes/Thraupidae/Thraupis_sayaca",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4465,8 +4175,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Sicalis flaveola",
     family: "Thraupidae",
     inatTaxonId: 9864,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/220765971/medium.jpg",
-    photoCredit: "(c) Alejandro  Bayer Tamayo, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Thraupidae/Sicalis_flaveola",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4489,9 +4198,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Paroaria coronata",
     family: "Thraupidae",
     inatTaxonId: 10254,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/313854459/medium.jpg",
-    photoCredit:
-      "(c) GUSTAVO PASCUAS, some rights reserved (CC BY-NC), uploaded by GUSTAVO PASCUAS",
+    sticker: "Passeriformes/Thraupidae/Paroaria_coronata",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4516,8 +4223,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Rauenia bonariensis",
     family: "Thraupidae",
     inatTaxonId: 1289360,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/169931554/medium.jpeg",
-    photoCredit: "(c) Esteban Poveda, some rights reserved (CC BY), uploaded by Esteban Poveda",
+    sticker: "Passeriformes/Thraupidae/Rauenia_bonariensis",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4541,8 +4247,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Microspingus cabanisi",
     family: "Thraupidae",
     inatTaxonId: 558562,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/102043623/medium.jpg",
-    photoCredit: "(c) Norton Santos, some rights reserved (CC BY-NC), uploaded by Norton Santos",
+    sticker: "Passeriformes/Thraupidae/Microspingus_cabanisi",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4566,8 +4271,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Saltator similis",
     family: "Thraupidae",
     inatTaxonId: 9861,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/102158323/medium.jpg",
-    photoCredit: "(c) Norton Santos, some rights reserved (CC BY-NC), uploaded by Norton Santos",
+    sticker: "Passeriformes/Thraupidae/Saltator_similis",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4591,8 +4295,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Poospiza nigrorufa",
     family: "Thraupidae",
     inatTaxonId: 890970,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/177234831/medium.jpg",
-    photoCredit: "(c) joseluisblazquez, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Thraupidae/Poospiza_nigrorufa",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4616,9 +4319,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Stilpnia preciosa",
     family: "Thraupidae",
     inatTaxonId: 979964,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/118977504/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Thraupidae/Stilpnia_preciosa",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4643,8 +4344,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Volatinia jacarina",
     family: "Thraupidae",
     inatTaxonId: 10288,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/862024/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Thraupidae/Volatinia_jacarina",
     coa: { frequency: "Pouco comum", season: "Indeterminada" },
     sounds: [
       {
@@ -4668,8 +4368,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Paroaria capitata",
     family: "Thraupidae",
     inatTaxonId: 10257,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/9854276/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Passeriformes/Thraupidae/Paroaria_capitata",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     introduced: true,
     sounds: [
@@ -4694,8 +4393,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Thraupis palmarum",
     family: "Thraupidae",
     inatTaxonId: 10297,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2967027/medium.jpg",
-    photoCredit: "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+    sticker: "Passeriformes/Thraupidae/Thraupis_palmarum",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -4720,8 +4418,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pipraeidea melanonota",
     family: "Thraupidae",
     inatTaxonId: 10711,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/14590974/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Thraupidae/Pipraeidea_melanonota",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4745,8 +4442,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Coryphospingus cucullatus",
     family: "Thraupidae",
     inatTaxonId: 10310,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/26408652/medium.jpeg",
-    photoCredit: "no rights reserved, uploaded by Diego Carús",
+    sticker: "Passeriformes/Thraupidae/Coryphospingus_cucullatus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4770,8 +4466,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tachyphonus coronatus",
     family: "Thraupidae",
     inatTaxonId: 10079,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/5643289/medium.jpeg",
-    photoCredit: "(c) Claudia Komesu, some rights reserved (CC BY-NC), uploaded by Claudia Komesu",
+    sticker: "Passeriformes/Thraupidae/Tachyphonus_coronatus",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4794,8 +4489,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Sporophila caerulescens",
     family: "Thraupidae",
     inatTaxonId: 9517,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/303058924/medium.jpeg",
-    photoCredit: "(c) Palhas, some rights reserved (CC BY-NC), uploaded by Palhas",
+    sticker: "Passeriformes/Thraupidae/Sporophila_caerulescens",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -4818,9 +4512,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Dacnis cayana",
     family: "Thraupidae",
     inatTaxonId: 10506,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/65613623/medium.jpg",
-    photoCredit:
-      "(c) Hudson Martins Soares, some rights reserved (CC BY-NC), uploaded by Hudson Martins Soares",
+    sticker: "Passeriformes/Thraupidae/Dacnis_cayana",
     coa: { frequency: "Incomum", season: "Outono/inverno" },
     sounds: [
       {
@@ -4843,9 +4535,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Stephanophorus diadematus",
     family: "Thraupidae",
     inatTaxonId: 10706,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/51069292/medium.jpg",
-    photoCredit:
-      "(c) Sebastián Lescano, some rights reserved (CC BY-NC), uploaded by Sebastián Lescano",
+    sticker: "Passeriformes/Thraupidae/Stephanophorus_diadematus",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -4869,9 +4559,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Embernagra platensis",
     family: "Thraupidae",
     inatTaxonId: 10670,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/48721764/medium.jpeg",
-    photoCredit:
-      "(c) Pablo Balduvino, some rights reserved (CC BY-NC), uploaded by Pablo Balduvino",
+    sticker: "Passeriformes/Thraupidae/Embernagra_platensis",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -4894,9 +4582,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tersina viridis",
     family: "Thraupidae",
     inatTaxonId: 10607,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/226698613/medium.jpg",
-    photoCredit:
-      "(c) Oswaldo Hernández, some rights reserved (CC BY-NC), uploaded by Oswaldo Hernández",
+    sticker: "Passeriformes/Thraupidae/Tersina_viridis",
     coa: { frequency: "Incomum", season: "Outono" },
     sounds: [
       {
@@ -4918,8 +4604,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Sicalis luteola",
     family: "Thraupidae",
     inatTaxonId: 9869,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/33491763/medium.jpeg",
-    photoCredit: "no rights reserved, uploaded by Diego Carús",
+    sticker: "Passeriformes/Thraupidae/Sicalis_luteola",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -4943,8 +4628,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Sporophila collaris",
     family: "Thraupidae",
     inatTaxonId: 9516,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/32567696/medium.jpg",
-    photoCredit: "(c) RAP, some rights reserved (CC BY), uploaded by RAP",
+    sticker: "Passeriformes/Thraupidae/Sporophila_collaris",
     coa: { frequency: "Rara", season: "Todo o ano" },
     conservation: { status: "NT", list: "RS" },
     sounds: [],
@@ -4954,9 +4638,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Hemithraupis guira",
     family: "Thraupidae",
     inatTaxonId: 10303,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/109203635/medium.jpeg",
-    photoCredit:
-      "(c) Frederico Acaz Sonntag, some rights reserved (CC BY-NC), uploaded by Frederico Acaz Sonntag",
+    sticker: "Passeriformes/Thraupidae/Hemithraupis_guira",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -4965,9 +4647,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Donacospiza albifrons",
     family: "Thraupidae",
     inatTaxonId: 10715,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/545970146/medium.jpg",
-    photoCredit:
-      "(c) Agustín Gabriel Álvarez, some rights reserved (CC BY-NC), uploaded by Agustín Gabriel Álvarez",
+    sticker: "Passeriformes/Thraupidae/Donacospiza_albifrons",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -4976,8 +4656,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Emberizoides herbicola",
     family: "Thraupidae",
     inatTaxonId: 10556,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/555212/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Thraupidae/Emberizoides_herbicola",
     coa: { frequency: "Rara", season: "Todo o ano" },
     sounds: [],
   },
@@ -4986,9 +4665,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Thlypopsis pyrrhocoma",
     family: "Thraupidae",
     inatTaxonId: 558557,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/104133569/medium.jpeg",
-    photoCredit:
-      "(c) Frederico Acaz Sonntag, some rights reserved (CC BY-NC), uploaded by Frederico Acaz Sonntag",
+    sticker: "Passeriformes/Thraupidae/Thlypopsis_pyrrhocoma",
     sounds: [],
   },
   {
@@ -4996,8 +4673,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Haplospiza unicolor",
     family: "Thraupidae",
     inatTaxonId: 9282,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1507236/medium.jpg",
-    photoCredit: "(c) Nigel Voaden, some rights reserved (CC BY)",
+    sticker: "Passeriformes/Thraupidae/Haplospiza_unicolor",
     coa: { frequency: "Acidental", season: "Indeterminada" },
     sounds: [],
   },
@@ -5006,9 +4682,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Trichothraupis melanops",
     family: "Thraupidae",
     inatTaxonId: 10719,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/27445973/medium.jpg",
-    photoCredit:
-      "(c) João Paulo Rosa, some rights reserved (CC BY-NC), uploaded by João Paulo Rosa",
+    sticker: "Passeriformes/Thraupidae/Trichothraupis_melanops",
     coa: { frequency: "Incomum", season: "Indeterminada" },
     sounds: [],
   },
@@ -5017,8 +4691,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pitangus sulphuratus",
     family: "Tyrannidae",
     inatTaxonId: 16956,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1766279/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Pitangus_sulphuratus",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5040,9 +4713,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tyrannus melancholicus",
     family: "Tyrannidae",
     inatTaxonId: 16787,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/254986834/medium.jpg",
-    photoCredit:
-      "(c) Steven Mlodinow, some rights reserved (CC BY-NC), uploaded by Steven Mlodinow",
+    sticker: "Passeriformes/Tyrannidae/Tyrannus_melancholicus",
     coa: { frequency: "Muito comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5065,9 +4736,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Camptostoma obsoletum",
     family: "Tyrannidae",
     inatTaxonId: 16972,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/158365591/medium.jpg",
-    photoCredit:
-      "(c) Oswaldo Hernández, some rights reserved (CC BY-NC), uploaded by Oswaldo Hernández",
+    sticker: "Passeriformes/Tyrannidae/Camptostoma_obsoletum",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5090,8 +4759,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Elaenia flavogaster",
     family: "Tyrannidae",
     inatTaxonId: 16714,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/664960111/medium.jpg",
-    photoCredit: "(c) Marcelo Okamoto, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Tyrannidae/Elaenia_flavogaster",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5115,9 +4783,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Tyrannus savana",
     family: "Tyrannidae",
     inatTaxonId: 16793,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/596460001/medium.jpg",
-    photoCredit:
-      "(c) Guilherme Cameis Freda, some rights reserved (CC BY-SA), uploaded by Guilherme Cameis Freda",
+    sticker: "Passeriformes/Tyrannidae/Tyrannus_savana",
     coa: { frequency: "Comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5141,9 +4807,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Serpophaga subcristata",
     family: "Tyrannidae",
     inatTaxonId: 17211,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/31262667/medium.jpg",
-    photoCredit:
-      "(c) marcelo_allende, some rights reserved (CC BY-NC), uploaded by marcelo_allende",
+    sticker: "Passeriformes/Tyrannidae/Serpophaga_subcristata",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5167,9 +4831,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Elaenia parvirostris",
     family: "Tyrannidae",
     inatTaxonId: 16733,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/103260661/medium.jpg",
-    photoCredit:
-      "(c) Reinaldo de Oliveira Elias, some rights reserved (CC BY), uploaded by Reinaldo de Oliveira Elias",
+    sticker: "Passeriformes/Tyrannidae/Elaenia_parvirostris",
     coa: { frequency: "Muito comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5193,8 +4855,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Machetornis rixosa",
     family: "Tyrannidae",
     inatTaxonId: 17289,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/60197023/medium.jpg",
-    photoCredit: "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+    sticker: "Passeriformes/Tyrannidae/Machetornis_rixosa",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5218,8 +4879,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Myiodynastes maculatus",
     family: "Tyrannidae",
     inatTaxonId: 16063,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/620371179/medium.jpg",
-    photoCredit: "(c) Anthony Batista, some rights reserved (CC BY), uploaded by Anthony Batista",
+    sticker: "Passeriformes/Tyrannidae/Myiodynastes_maculatus",
     coa: { frequency: "Pouco comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5243,8 +4903,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Satrapa icterophrys",
     family: "Tyrannidae",
     inatTaxonId: 17345,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/241563790/medium.jpg",
-    photoCredit: "no rights reserved, uploaded by Paulo Mascaretti",
+    sticker: "Passeriformes/Tyrannidae/Satrapa_icterophrys",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5269,8 +4928,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Empidonomus varius",
     family: "Tyrannidae",
     inatTaxonId: 17060,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/293335919/medium.jpeg",
-    photoCredit: "(c) Agustina Medina, some rights reserved (CC BY), uploaded by Agustina Medina",
+    sticker: "Passeriformes/Tyrannidae/Empidonomus_varius",
     coa: { frequency: "Comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5292,8 +4950,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Xolmis irupero",
     family: "Tyrannidae",
     inatTaxonId: 16134,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1613677/medium.jpg",
-    photoCredit: "(c) Lip Kee, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Xolmis_irupero",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5317,8 +4974,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Megarynchus pitangua",
     family: "Tyrannidae",
     inatTaxonId: 16737,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/33899382/medium.jpg",
-    photoCredit: "(c) iturriagal, some rights reserved (CC BY-NC-ND), uploaded by iturriagal",
+    sticker: "Passeriformes/Tyrannidae/Megarynchus_pitangua",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -5340,9 +4996,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Elaenia sordida",
     family: "Tyrannidae",
     inatTaxonId: 979710,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/280201570/medium.jpg",
-    photoCredit:
-      "(c) Josh van der Meulen, some rights reserved (CC BY-NC-ND), uploaded by Josh van der Meulen",
+    sticker: "Passeriformes/Tyrannidae/Elaenia_sordida",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5367,8 +5021,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Myiarchus swainsoni",
     family: "Tyrannidae",
     inatTaxonId: 16029,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/436950508/medium.jpeg",
-    photoCredit: "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
+    sticker: "Passeriformes/Tyrannidae/Myiarchus_swainsoni",
     coa: { frequency: "Pouco comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5392,8 +5045,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pyrocephalus rubinus",
     family: "Tyrannidae",
     inatTaxonId: 16447,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/13441277/medium.jpg",
-    photoCredit: "(c) davy, some rights reserved (CC BY-NC), uploaded by davy",
+    sticker: "Passeriformes/Tyrannidae/Pyrocephalus_rubinus",
     coa: { frequency: "Incomum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5418,8 +5070,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Elaenia mesoleuca",
     family: "Tyrannidae",
     inatTaxonId: 16694,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/169802538/medium.jpeg",
-    photoCredit: "(c) Guille Ivan Spajic, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Tyrannidae/Elaenia_mesoleuca",
     coa: { frequency: "Pouco comum", season: "Primavera" },
     sounds: [
       {
@@ -5444,8 +5095,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Serpophaga nigricans",
     family: "Tyrannidae",
     inatTaxonId: 17210,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/164526641/medium.jpg",
-    photoCredit: "(c) https://www.flickr.com/photos/dariosanches/, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Serpophaga_nigricans",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -5470,8 +5120,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Lathrotriccus euleri",
     family: "Tyrannidae",
     inatTaxonId: 17231,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/6863445/medium.jpg",
-    photoCredit: "(c) Cláudio Dias Timm, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Tyrannidae/Lathrotriccus_euleri",
     coa: { frequency: "Pouco comum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5495,9 +5144,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Elaenia spectabilis",
     family: "Tyrannidae",
     inatTaxonId: 16734,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/14148886/medium.jpg",
-    photoCredit:
-      "(c) João Vitor Andriola, some rights reserved (CC BY-NC), uploaded by João Vitor Andriola",
+    sticker: "Passeriformes/Tyrannidae/Elaenia_spectabilis",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [
       {
@@ -5521,8 +5168,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Pseudocolopteryx flaviventris",
     family: "Tyrannidae",
     inatTaxonId: 16594,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1811216/medium.jpg",
-    photoCredit: "(c) Nicolas Olejnik, some rights reserved (CC BY), uploaded by Nicolas Olejnik",
+    sticker: "Passeriformes/Tyrannidae/Pseudocolopteryx_flaviventris",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [
       {
@@ -5547,9 +5193,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Legatus leucophaius",
     family: "Tyrannidae",
     inatTaxonId: 17312,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/63359967/medium.jpg",
-    photoCredit:
-      "(c) Josh van der Meulen, some rights reserved (CC BY-NC-ND), uploaded by Josh van der Meulen",
+    sticker: "Passeriformes/Tyrannidae/Legatus_leucophaius",
     sounds: [],
   },
   {
@@ -5557,8 +5201,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Myiophobus fasciatus",
     family: "Tyrannidae",
     inatTaxonId: 16862,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/77937/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Myiophobus_fasciatus",
     coa: { frequency: "Pouco comum", season: "Primavera/verão" },
     sounds: [],
   },
@@ -5567,8 +5210,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Knipolegus cyanirostris",
     family: "Tyrannidae",
     inatTaxonId: 16828,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/26406838/medium.jpeg",
-    photoCredit: "no rights reserved, uploaded by Diego Carús",
+    sticker: "Passeriformes/Tyrannidae/Knipolegus_cyanirostris",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -5577,8 +5219,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Myiopagis viridicata",
     family: "Tyrannidae",
     inatTaxonId: 16892,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2077595/medium.jpg",
-    photoCredit: "(c) Nigel Voaden, some rights reserved (CC BY)",
+    sticker: "Passeriformes/Tyrannidae/Myiopagis_viridicata",
     coa: { frequency: "Rara", season: "Primavera/verão" },
     sounds: [],
   },
@@ -5587,8 +5228,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Arundinicola leucocephala",
     family: "Tyrannidae",
     inatTaxonId: 17333,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/279432/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Arundinicola_leucocephala",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [],
   },
@@ -5597,8 +5237,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Euscarthmus meloryphus",
     family: "Tyrannidae",
     inatTaxonId: 16396,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/565889/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Euscarthmus_meloryphus",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -5607,8 +5246,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Nengetus cinereus",
     family: "Tyrannidae",
     inatTaxonId: 1289528,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1718631/medium.jpg",
-    photoCredit: "(c) Mauricio Mercadante, some rights reserved (CC BY-NC-SA)",
+    sticker: "Passeriformes/Tyrannidae/Nengetus_cinereus",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -5617,9 +5255,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Serpophaga griseicapilla",
     family: "Tyrannidae",
     inatTaxonId: 372353,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/2229701/medium.jpg",
-    photoCredit:
-      "(c) Jorge Schlemmer, some rights reserved (CC BY-NC), uploaded by Jorge Schlemmer",
+    sticker: "Passeriformes/Tyrannidae/Serpophaga_griseicapilla",
     coa: { frequency: "Rara", season: "Outono/inverno" },
     sounds: [],
   },
@@ -5628,8 +5264,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Hymenops perspicillatus",
     family: "Tyrannidae",
     inatTaxonId: 17253,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/386914/medium.jpg",
-    photoCredit: "(c) Lip Kee, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Hymenops_perspicillatus",
     coa: { frequency: "Incomum", season: "Indeterminada" },
     sounds: [],
   },
@@ -5638,9 +5273,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Fluvicola nengeta",
     family: "Tyrannidae",
     inatTaxonId: 17278,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/432771775/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Tyrannidae/Fluvicola_nengeta",
     coa: { frequency: "Rara", season: "Indeterminada" },
     sounds: [],
   },
@@ -5649,8 +5282,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Hirundinea ferruginea",
     family: "Tyrannidae",
     inatTaxonId: 17180,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/567541/medium.jpg",
-    photoCredit: "(c) Dario Sanches, some rights reserved (CC BY-SA)",
+    sticker: "Passeriformes/Tyrannidae/Hirundinea_ferruginea",
     sounds: [],
   },
   {
@@ -5658,9 +5290,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Elaenia albiceps chilensis",
     family: "Tyrannidae",
     inatTaxonId: 568439,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/462584928/medium.jpg",
-    photoCredit:
-      "(c) Cristóbal Costoya, some rights reserved (CC BY-NC), uploaded by Cristóbal Costoya",
+    sticker: "Passeriformes/Tyrannidae/Elaenia_albiceps.chilensis",
     coa: { frequency: "Rara", season: "Outono/inverno" },
     sounds: [],
   },
@@ -5669,8 +5299,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Turdus rufiventris",
     family: "Turdidae",
     inatTaxonId: 12738,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/1507197/medium.jpg",
-    photoCredit: "(c) Nigel Voaden, some rights reserved (CC BY)",
+    sticker: "Passeriformes/Turdidae/Turdus_rufiventris",
     coa: { frequency: "Muito comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5694,9 +5323,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Turdus amaurochalinus",
     family: "Turdidae",
     inatTaxonId: 12710,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/262803778/medium.jpg",
-    photoCredit:
-      "(c) Nicolas Mazzini, some rights reserved (CC BY-NC), uploaded by Nicolas Mazzini",
+    sticker: "Passeriformes/Turdidae/Turdus_amaurochalinus",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5721,9 +5348,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Turdus leucomelas",
     family: "Turdidae",
     inatTaxonId: 12737,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/416376009/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Turdidae/Turdus_leucomelas",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5747,9 +5372,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Turdus albicollis",
     family: "Turdidae",
     inatTaxonId: 12746,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/415633664/medium.jpg",
-    photoCredit:
-      "(c) Luciano Bernardes, some rights reserved (CC BY-NC), uploaded by Luciano Bernardes",
+    sticker: "Passeriformes/Turdidae/Turdus_albicollis",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5774,9 +5397,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Turdus subalaris",
     family: "Turdidae",
     inatTaxonId: 827407,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/5901302/medium.jpg",
-    photoCredit:
-      "(c) fabiomanfredini, some rights reserved (CC BY-NC), uploaded by fabiomanfredini",
+    sticker: "Passeriformes/Turdidae/Turdus_subalaris",
     coa: { frequency: "Incomum", season: "Primavera" },
     sounds: [
       {
@@ -5801,8 +5422,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Turdus flavipes",
     family: "Turdidae",
     inatTaxonId: 73542,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/276384930/medium.jpeg",
-    photoCredit: "(c) Júlio Castellain, some rights reserved (CC BY), uploaded by Júlio Castellain",
+    sticker: "Passeriformes/Turdidae/Turdus_flavipes",
     coa: { frequency: "Acidental", season: "Indeterminada" },
     sounds: [],
   },
@@ -5811,9 +5431,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ramphastos dicolorus",
     family: "Ramphastidae",
     inatTaxonId: 18808,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/66312147/medium.jpeg",
-    photoCredit:
-      "(c) Javier González, some rights reserved (CC BY-NC), uploaded by Javier González",
+    sticker: "Piciformes/Ramphastidae/Ramphastos_dicolorus",
     sounds: [],
   },
   {
@@ -5821,8 +5439,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Ramphastos toco",
     family: "Ramphastidae",
     inatTaxonId: 18793,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/63281117/medium.jpg",
-    photoCredit: "(c) Paul Steeves, some rights reserved (CC BY-NC), uploaded by Paul Steeves",
+    sticker: "Piciformes/Ramphastidae/Ramphastos_toco",
     sounds: [],
   },
   {
@@ -5830,8 +5447,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Chiroxiphia caudata",
     family: "Pipridae",
     inatTaxonId: 14306,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/543496196/medium.jpg",
-    photoCredit: "(c) drbrachydactyl, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Pipridae/Chiroxiphia_caudata",
     coa: { frequency: "Pouco comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5855,9 +5471,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Nyctibius griseus",
     family: "Nyctibiidae",
     inatTaxonId: 19667,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/508102028/medium.jpg",
-    photoCredit:
-      "(c) Gabriel Delasala, some rights reserved (CC BY-NC), uploaded by Gabriel Delasala",
+    sticker: "Nyctibiiformes/Nyctibiidae/Nyctibius_griseus",
     coa: { frequency: "Incomum", season: "Primavera/verão" },
     sounds: [
       {
@@ -5881,8 +5495,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Sclerurus scansor",
     family: "Scleruridae",
     inatTaxonId: 11653,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/457840576/medium.jpeg",
-    photoCredit: "(c) Don Marsille, some rights reserved (CC BY-NC), uploaded by Don Marsille",
+    sticker: "Passeriformes/Furnariidae/Sclerurus_scansor",
     coa: { frequency: "Incomum", season: "Todo o ano" },
     sounds: [
       {
@@ -5906,9 +5519,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Cyclarhis gujanensis",
     family: "Vireonidae",
     inatTaxonId: 17421,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/71632226/medium.jpg",
-    photoCredit:
-      "(c) Oswaldo Hernández, some rights reserved (CC BY-NC), uploaded by Oswaldo Hernández",
+    sticker: "Passeriformes/Vireonidae/Cyclarhis_gujanensis",
     coa: { frequency: "Comum", season: "Todo o ano" },
     sounds: [
       {
@@ -5931,8 +5542,7 @@ const BIRDS_PORTO_ALEGRE = [
     scientificName: "Vireo chivi",
     family: "Vireonidae",
     inatTaxonId: 827395,
-    photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/510496062/medium.jpg",
-    photoCredit: "(c) luizanjos, some rights reserved (CC BY-NC)",
+    sticker: "Passeriformes/Vireonidae/Vireo_chivi",
     coa: { frequency: "Incomum", season: "Primavera/verão" },
     sounds: [
       {
