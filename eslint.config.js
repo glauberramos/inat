@@ -76,13 +76,6 @@ const sharedGlobals = {
   initLocationAutocomplete: "readonly",
   // calendar-modal.js / download.js / widgets
   initCalendarModal: "readonly",
-  // birds-porto-alegre-data.js
-  BIRD_FAMILIES: "readonly",
-  BIRDS_PORTO_ALEGRE: "readonly",
-  BIRD_STICKER_SOURCE: "readonly",
-  // birds-porto-alegre-ebird.js
-  BIRD_EBIRD_REGION: "readonly",
-  BIRD_EBIRD_WEEKS: "readonly",
   // bird-stickers-data.js / mammal-stickers-data.js / sticker-collage.js
   BIRD_STICKERS: "readonly",
   MAMMAL_STICKERS: "readonly",
@@ -189,8 +182,6 @@ module.exports = [
       "autocomplete.js",
       "location-autocomplete.js",
       "calendar-modal.js",
-      "birds-porto-alegre-data.js",
-      "birds-porto-alegre-ebird.js",
       "bird-stickers-data.js",
       "mammal-stickers-data.js",
       "sticker-collage.js",
