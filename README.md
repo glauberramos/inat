@@ -20,6 +20,7 @@ A suite of companion tools for [iNaturalist](https://www.inaturalist.org) — ex
 
 - **SpeciesDex** — find the species you're missing nearby, Pokédex-style: the most observed species in a place, marked with the ones you've already seen
 - **Species Observed** — browse and filter all species you've observed (includes a "My Rarest Species" view — your species with the fewest observations worldwide)
+- **Observations** — browse observations by user, place or project, 200 per page, with the same filters as Species Observed
 - **Species Identified** — browse species you've identified for others
 - **First Observer** / **First Identifier** — species you were the first to record or identify on iNaturalist
 

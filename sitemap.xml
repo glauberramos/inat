@@ -33,6 +33,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://glauberramos.github.io/inat/observations</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://glauberramos.github.io/inat/species-identified</loc>
     <priority>0.8</priority>
   </url>

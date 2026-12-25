@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Runs before first paint so dark pages never flash white;
+      // dark-mode.js (end of body) syncs <body> and builds the toggle.
+      if (localStorage.getItem("darkMode") === "true") {
+        document.documentElement.classList.add("dark-mode");
+      }
+    </script>
+    <title>
+      Observations - Browse and Filter iNaturalist Observations
+    </title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#74ac00" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="logo.png" />
+    <link
+      rel="canonical"
+      href="https://glauberramos.github.io/inat/observations"
+    />
+    <meta
+      name="description"
+      content="Browse iNaturalist observations 200 at a time. Filter by user, place, project, taxon, date, quality grade and conservation status."
+    />
+    <meta
+      property="og:title"
+      content="Observations - iNaturalist Observation Browser"
+    />
+    <meta
+      property="og:description"
+      content="Browse iNaturalist observations 200 at a time, with filters."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://glauberramos.github.io/inat/observations"
+    />
+    <meta property="og:site_name" content="iNaturalist Tools" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://glauberramos.github.io/inat/logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://glauberramos.github.io/inat/logo.png" />
+    <meta name="twitter:title" content="Observations - iNaturalist Observation Browser" />
+    <meta name="twitter:description" content="Browse iNaturalist observations 200 at a time, with filters." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Glauber Ramos" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Observations",
+      "description": "Browse iNaturalist observations 200 at a time, filtered by user, place, project, taxon, date and status.",
+      "url": "https://glauberramos.github.io/inat/observations",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@type": "Person",
+        "name": "Glauber Ramos"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "iNaturalist Tools", "item": "https://glauberramos.github.io/inat/" },
+        { "@type": "ListItem", "position": 2, "name": "Observations", "item": "https://glauberramos.github.io/inat/observations" }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="dark-mode.css?v=8" />
+    <style>
+      .summary-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ddd;
+        padding: 15px 20px;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .summary-search {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        /* Fill the card's content box; without this the row sizes to its own
+           max-content and overflows the card background on both sides. */
+        width: 100%;
+        min-width: 0;
+      }
+
+      /* Text inputs, date inputs, the language select, and the Search button
+         all compute slightly different natural heights — pin them so the row
+         reads as one control strip. */
+      .summary-search input,
+      .summary-search select,
+      .summary-search button {
+        height: 42px;
+        box-sizing: border-box;
+      }
+
+      .controls {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        align-items: center;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+
+      .controls label {
+        font-weight: 500;
+        color: #2c3e50;
+      }
+
+      .controls select {
+        padding: 8px 12px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+        background: white;
+        cursor: pointer;
+      }
+
+      #observationsContainer {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .species-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ddd;
+        overflow: hidden;
+        transition: transform 0.3s;
+        position: relative;
+        display: block;
+        min-width: 0;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .species-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .conservation-status {
+        font-size: 12px;
+        color: #666;
+        margin-top: 4px;
+        padding: 4px 8px;
+        border-radius: 3px;
+        font-weight: 500;
+        display: inline-block;
+        text-transform: capitalize;
+      }
+
+      .status-cr {
+        background: #8b0000;
+        color: white;
+      }
+      .status-en {
+        background: #d12f19;
+        color: white;
+      }
+      .status-vu {
+        background: #f39c12;
+        color: white;
+      }
+      .status-nt {
+        background: #f1c40f;
+        color: #333;
+      }
+      .status-lc {
+        background: #27ae60;
+        color: white;
+      }
+
+      .species-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background: #f5f5f5;
+      }
+
+      .species-image-placeholder {
+        width: 100%;
+        height: 200px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        color: #bbb;
+      }
+
+      .species-content {
+        padding: 8px;
+        padding-top: 4px;
+      }
+
+      .species-common-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 2px;
+      }
+
+      .species-sci-name {
+        font-style: italic;
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      .observation-meta {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 2px;
+      }
+
+      .observation-place {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .status-research {
+        background: #74ac00;
+        color: white;
+      }
+
+      .status-needs-id {
+        background: #f39c12;
+        color: white;
+      }
+
+      .status-endemic {
+        background: #8e44ad;
+        color: white;
+      }
+
+      .status-introduced {
+        background: #e67e22;
+        color: white;
+      }
+
+      .pagination {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .pagination.show {
+        display: flex;
+      }
+
+      .pagination button {
+        width: auto;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 5px;
+        background: #74ac00;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .pagination button:hover:not(:disabled) {
+        background: #5d8a00;
+      }
+
+      .pagination button:disabled {
+        background: #bdc3c7;
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .pagination .page-info {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .pagination select {
+        padding: 6px 8px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      .limit-note {
+        text-align: center;
+        font-size: 13px;
+        color: #888;
+      }
+
+      .error-message {
+        background: #ffebee;
+        color: #c62828;
+        padding: 12px;
+        border-radius: 4px;
+        margin: 16px 0;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      @media (max-width: 1400px) {
+        #observationsContainer {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      @media (max-width: 1200px) {
+        #observationsContainer {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 900px) {
+        #observationsContainer {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        #observationsContainer {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+
+        .species-content {
+          padding: 6px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        #observationsContainer {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .view-controls {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        margin: 20px 0;
+      }
+
+      .results-summary {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 13px;
+        color: #666;
+      }
+
+      .summary-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        padding: 4px 12px;
+        border: none;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 13px;
+        color: #555;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      }
+
+      .summary-stat:hover {
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      }
+
+      .summary-stat .stat-value {
+        font-weight: 600;
+      }
+
+      .summary-stat.research { background: rgba(116, 172, 0, 0.13); }
+      .summary-stat.research .stat-value { color: #5d8a00; }
+      .summary-stat.needs-id { background: rgba(243, 156, 18, 0.13); }
+      .summary-stat.needs-id .stat-value { color: #d68910; }
+      .summary-stat.threatened { background: rgba(209, 47, 25, 0.11); }
+      .summary-stat.threatened .stat-value { color: #d12f19; }
+      .summary-stat.endemic { background: rgba(142, 68, 173, 0.12); }
+      .summary-stat.endemic .stat-value { color: #8e44ad; }
+      .summary-stat.introduced { background: rgba(230, 126, 34, 0.13); }
+      .summary-stat.introduced .stat-value { color: #ca6b1a; }
+
+      .summary-stat.active,
+      .summary-stat.active .stat-value {
+        color: white;
+      }
+      .summary-stat.research.active { background: #74ac00; }
+      .summary-stat.needs-id.active { background: #f39c12; }
+      .summary-stat.threatened.active { background: #d12f19; }
+      .summary-stat.endemic.active { background: #8e44ad; }
+      .summary-stat.introduced.active { background: #e67e22; }
+
+      html.dark-mode body .summary-stat { color: #ccc; }
+      html.dark-mode body .summary-stat.research { background: rgba(116, 172, 0, 0.25); }
+      html.dark-mode body .summary-stat.research .stat-value { color: #a8d34f; }
+      html.dark-mode body .summary-stat.needs-id { background: rgba(243, 156, 18, 0.22); }
+      html.dark-mode body .summary-stat.needs-id .stat-value { color: #f5b041; }
+      html.dark-mode body .summary-stat.threatened { background: rgba(209, 47, 25, 0.25); }
+      html.dark-mode body .summary-stat.threatened .stat-value { color: #f1948a; }
+      html.dark-mode body .summary-stat.endemic { background: rgba(142, 68, 173, 0.28); }
+      html.dark-mode body .summary-stat.endemic .stat-value { color: #c39bd3; }
+      html.dark-mode body .summary-stat.introduced { background: rgba(230, 126, 34, 0.24); }
+      html.dark-mode body .summary-stat.introduced .stat-value { color: #f0b27a; }
+      html.dark-mode body .summary-stat.active,
+      html.dark-mode body .summary-stat.active .stat-value {
+        color: white;
+      }
+      html.dark-mode body .summary-stat.research.active { background: #74ac00; }
+      html.dark-mode body .summary-stat.needs-id.active { background: #f39c12; }
+      html.dark-mode body .summary-stat.threatened.active { background: #d12f19; }
+      html.dark-mode body .summary-stat.endemic.active { background: #8e44ad; }
+      html.dark-mode body .summary-stat.introduced.active { background: #e67e22; }
+
+      .summary-separator {
+        color: #ddd;
+      }
+
+      .view-buttons {
+        display: flex;
+        gap: 8px;
+      }
+
+      .view-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border: 2px solid #ddd;
+        background: white;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #666;
+      }
+
+      .view-btn:hover:not(.active) {
+        background: #f5f5f5;
+      }
+
+      .view-btn.active {
+        background: #74ac00;
+        border-color: #74ac00;
+        color: white;
+      }
+
+      .species-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        margin-top: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .species-table thead {
+        background: #f5f5f5;
+        border-bottom: 2px solid #ddd;
+      }
+
+      .species-table th {
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 15px;
+      }
+
+      .species-table td {
+        padding: 6px;
+        border-bottom: 1px solid #eee;
+        font-size: 15px;
+      }
+
+      .species-table tbody tr {
+        transition: background 0.2s;
+      }
+
+      .species-table tbody tr:hover {
+        background: #f9f9f9;
+      }
+
+      .species-table .table-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+
+      .table-image-placeholder {
+        width: 60px;
+        height: 60px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: #bbb;
+        border-radius: 4px;
+      }
+
+      .species-table .table-common-name {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 15px;
+      }
+
+      .species-table .table-sci-name {
+        font-style: italic;
+        color: #666;
+        font-size: 13px;
+      }
+
+      .species-table .table-name-link {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .species-table .table-date {
+        white-space: nowrap;
+      }
+
+      #observationsContainer.table-view {
+        display: block;
+      }
+
+      #observationsContainer.photos-view {
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+        gap: 4px;
+      }
+
+      .photo-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 4px;
+        background: #f5f5f5;
+        font-size: 36px;
+        text-decoration: none;
+      }
+
+      .photo-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.2s;
+      }
+
+      .photo-tile:hover img {
+        transform: scale(1.06);
+      }
+
+      html.dark-mode body .photo-tile {
+        background: #3d3d3d;
+      }
+
+      @media (max-width: 768px) {
+        .summary-card {
+          padding: 15px;
+        }
+
+        .summary-search {
+          flex-direction: column;
+          width: 100%;
+          gap: 10px;
+        }
+
+        .summary-search .username-search-container {
+          width: 100% !important;
+        }
+
+        .summary-search button {
+          width: 100%;
+        }
+
+        .summary-search div[style*="gap: 8px"] {
+          width: 100%;
+        }
+
+        .summary-search div[style*="gap: 8px"] input[type="date"] {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .controls {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+
+        .controls label {
+          margin-left: 0 !important;
+        }
+
+        .controls select,
+        .controls input[type="text"] {
+          width: 100%;
+        }
+
+        .view-controls {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+
+        .view-buttons {
+          width: 100%;
+        }
+
+        .view-btn {
+          flex: 1;
+        }
+
+        .summary-stat {
+          width: auto;
+        }
+
+        .pagination {
+          gap: 6px;
+        }
+
+        .pagination button {
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+
+        .results-summary {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        #resultsCount {
+          text-align: center;
+        }
+
+        .species-table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding-top: 60px;
+        }
+
+        .back-button {
+          font-size: 0.8rem !important;
+          padding: 8px 12px !important;
+          top: 10px !important;
+          left: 10px !important;
+        }
+
+        .container {
+          padding: 10px;
+        }
+
+        .header-content {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .title-container {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .logo {
+          width: 50px;
+          height: 50px;
+        }
+
+        h1 {
+          font-size: 1.3rem;
+          text-align: center;
+        }
+
+        .description {
+          font-size: 0.9rem;
+          text-align: center;
+        }
+
+        .species-card {
+          margin: 0;
+        }
+
+        .species-common-name {
+          font-size: 14px;
+        }
+
+        .species-sci-name {
+          font-size: 12px;
+        }
+
+      }
+
+      /* Hide default pipeback widget */
+      #pipeback-widget-container,
+      .pipeback-launcher-frame {
+        display: none !important;
+      }
+
+      /* Custom feedback button */
+      .feedback-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #74ac00;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        z-index: 999;
+        transition: all 0.3s;
+      }
+
+      .feedback-button:hover {
+        background: #5d8a00;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+    </style>
+      <script src="analytics.js"></script>
+  </head>
+  <body>
+    <a
+      href="/inat"
+      class="back-button"
+      style="
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: #2d2d2d;
+        color: #ccc;
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 6px;
+        z-index: 1000;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: background 0.2s;
+      "
+      onmouseover="this.style.background='#3d3d3d'"
+      onmouseout="this.style.background='#2d2d2d'"
+    >
+      <span style="font-size: 1rem">←</span> More tools
+    </a>
+    <div class="container">
+      <header>
+        <div class="header-content">
+          <div class="title-container">
+            <img src="logo.png" alt="iNaturalist Logo" class="logo" />
+            <h1>Observations on iNaturalist</h1>
+          </div>
+          <p class="description">Browse observations by a user, in a place, or in a project</p>
+        </div>
+        <div class="error-message" id="errorMessage"></div>
+      </header>
+
+      <main>
+        <div class="summary-card" id="summaryCard">
+          <div class="summary-search">
+            <div class="username-search-container" style="flex: 1; min-width: 150px;">
+              <input
+                type="text"
+                id="usernameInput"
+                placeholder="Username (optional if place/project selected)"
+                autocomplete="off"
+                style="width: 100%"
+              />
+              <div
+                id="usernameAutocomplete"
+                class="username-autocomplete"
+              ></div>
+            </div>
+            <div class="username-search-container" style="flex: 1; min-width: 150px;">
+              <input
+                type="text"
+                id="locationInput"
+                placeholder="Search place or project (optional)"
+                autocomplete="off"
+                style="width: 100%"
+              />
+              <div
+                id="locationAutocomplete"
+                class="username-autocomplete"
+              ></div>
+              <input type="hidden" id="placeId" value="" />
+              <input type="hidden" id="projectId" value="" />
+            </div>
+            <div class="username-search-container" style="flex: 1; min-width: 150px;">
+              <input
+                type="text"
+                id="taxonInput"
+                placeholder="Filter by taxon (optional)"
+                autocomplete="off"
+                style="width: 100%"
+              />
+              <div id="taxonAutocomplete" class="username-autocomplete"></div>
+              <input type="hidden" id="taxonId" value="" />
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex: 1; min-width: 150px;">
+              <input
+                type="date"
+                id="dateFrom"
+                title="Initial date of observation"
+                style="padding: 8px 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 14px; cursor: pointer; flex: 1; min-width: 0;"
+              />
+              <span class="date-separator" style="color: #666; font-size: 14px;">to</span>
+              <input
+                type="date"
+                id="dateTo"
+                title="Final date of observation"
+                style="padding: 8px 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 14px; cursor: pointer; flex: 1; min-width: 0;"
+              />
+            </div>
+            <select
+              id="languageSelect"
+              class="language-select"
+              title="Language for common names"
+              style="padding: 8px 12px; font-size: 14px;"
+            >
+              <option value="en" selected>English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="pt-BR">Portuguese (Brazil)</option>
+              <option value="pt">Portuguese (Portugal)</option>
+              <option value="it">Italian</option>
+              <option value="nl">Dutch</option>
+              <option value="ru">Russian</option>
+              <option value="ja">Japanese</option>
+              <option value="zh">Chinese</option>
+            </select>
+            <button id="searchButton">Search</button>
+          </div>
+        </div>
+
+
+        <div class="controls" id="controls" style="display: none">
+          <label for="iconicTaxonSelect">Iconic Taxon:</label>
+          <select
+            id="iconicTaxonSelect"
+            style="
+              padding: 8px 12px;
+              border: 2px solid #ddd;
+              border-radius: 5px;
+              font-size: 14px;
+              background: white;
+              cursor: pointer;
+            "
+          >
+            <option value="">All</option>
+            <option value="Mammalia">Mammalia</option>
+            <option value="Aves">Aves</option>
+            <option value="Animalia">Animalia</option>
+            <option value="Mollusca">Mollusca</option>
+            <option value="Plantae">Plantae</option>
+            <option value="Arachnida">Arachnida</option>
+            <option value="Insecta">Insecta</option>
+            <option value="Amphibia">Amphibia</option>
+            <option value="Protozoa">Protozoa</option>
+            <option value="Fungi">Fungi</option>
+            <option value="Chromista">Chromista</option>
+            <option value="Actinopterygii">Actinopterygii</option>
+            <option value="Reptilia">Reptilia</option>
+          </select>
+          <label for="statusFilterSelect" style="margin-left: 20px"
+            >Status:</label
+          >
+          <select
+            id="statusFilterSelect"
+            style="
+              padding: 8px 12px;
+              border: 2px solid #ddd;
+              border-radius: 5px;
+              font-size: 14px;
+              background: white;
+              cursor: pointer;
+            "
+          >
+            <option value="">All observations</option>
+            <option value="native">Native</option>
+            <option value="introduced">Introduced</option>
+            <option value="threatened">Threatened</option>
+            <option value="endemic">Endemic</option>
+            <option value="research">Research Grade</option>
+            <option value="needs-id">Needs ID</option>
+          </select>
+          <label for="sortSelect" style="margin-left: 20px">Sort by:</label>
+          <select id="sortSelect">
+            <option value="observed">Date Observed (Newest)</option>
+            <option value="observed-asc">Date Observed (Oldest)</option>
+            <option value="added">Date Added (Newest)</option>
+            <option value="added-asc">Date Added (Oldest)</option>
+            <option value="faves">Most Faved</option>
+          </select>
+          <label for="filterInput" style="margin-left: 20px">Filter:</label>
+          <input
+            type="text"
+            id="filterInput"
+            placeholder="Search by name..."
+            title="Matches whole words in common and scientific names"
+            style="
+              padding: 8px 12px;
+              border: 2px solid #ddd;
+              border-radius: 5px;
+              font-size: 14px;
+              width: 200px;
+            "
+          />
+        </div>
+
+        <div class="view-controls" id="viewControls" style="display: none">
+          <div class="view-buttons">
+            <button id="gridViewBtn" class="view-btn active">Grid View</button>
+            <button id="photosViewBtn" class="view-btn">Photos</button>
+            <button id="tableViewBtn" class="view-btn">Table View</button>
+          </div>
+          <div id="resultsCount" style="color: #666; font-size: 14px"></div>
+          <div class="results-summary" id="resultsSummary" style="display: none">
+            <button type="button" class="summary-stat research" id="statResearch" title="Filter to research-grade observations"><span class="stat-value" id="summaryResearch">0</span> research</button>
+            <button type="button" class="summary-stat needs-id" id="statNeedsId" title="Filter to observations needing ID"><span class="stat-value" id="summaryNeedsId">0</span> needs ID</button>
+            <button type="button" class="summary-stat threatened" id="statThreatened" title="Filter to threatened observations"><span class="stat-value" id="summaryThreatened">0</span> threatened</button>
+            <button type="button" class="summary-stat endemic" id="statEndemic" title="Filter to endemic observations"><span class="stat-value" id="summaryEndemic">0</span> endemic</button>
+            <button type="button" class="summary-stat introduced" id="statIntroduced" title="Filter to introduced observations"><span class="stat-value" id="summaryIntroduced">0</span> introduced</button>
+          </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none">Loading...</div>
+        <nav class="pagination" aria-label="Pages"></nav>
+        <div class="limit-note" id="limitNote" style="display: none">
+          iNaturalist only lets us page through the first 10,000 observations.
+          Add a date range or another filter, or reverse the sort order, to
+          reach the rest.
+        </div>
+        <div id="observationsContainer"></div>
+        <nav class="pagination" aria-label="Pages"></nav>
+      </main>
+    </div>
+    <script src="constants.js"></script>
+    <script src="shared-utils.js?v=9"></script>
+    <script src="location-autocomplete.js?v=2"></script>
+    <script>
+      const usernameInput = document.getElementById("usernameInput");
+      const usernameAutocomplete = document.getElementById(
+        "usernameAutocomplete"
+      );
+      const locationInput = document.getElementById("locationInput");
+      const locationAutocomplete = document.getElementById(
+        "locationAutocomplete"
+      );
+      const placeIdInput = document.getElementById("placeId");
+      const projectIdInput = document.getElementById("projectId");
+      const taxonInput = document.getElementById("taxonInput");
+      const taxonAutocomplete = document.getElementById("taxonAutocomplete");
+      const taxonIdInput = document.getElementById("taxonId");
+      const searchButton = document.getElementById("searchButton");
+      const loading = document.getElementById("loading");
+      const resultsCount = document.getElementById("resultsCount");
+      const observationsContainer = document.getElementById("observationsContainer");
+      const paginations = document.querySelectorAll(".pagination");
+      const limitNote = document.getElementById("limitNote");
+      const resultsSummary = document.getElementById("resultsSummary");
+      const languageSelect = document.getElementById("languageSelect");
+      const controls = document.getElementById("controls");
+      const iconicTaxonSelect = document.getElementById("iconicTaxonSelect");
+      const statusFilterSelect = document.getElementById("statusFilterSelect");
+      const sortSelect = document.getElementById("sortSelect");
+      const filterInput = document.getElementById("filterInput");
+      const viewControls = document.getElementById("viewControls");
+      const gridViewBtn = document.getElementById("gridViewBtn");
+      const photosViewBtn = document.getElementById("photosViewBtn");
+      const tableViewBtn = document.getElementById("tableViewBtn");
+      const dateFrom = document.getElementById("dateFrom");
+      const dateTo = document.getElementById("dateTo");
+
+      // iNaturalist's v2 API returns only the requested fields, which makes a
+      // full 200-observation page about 30 times smaller than v1.
+      const OBSERVATIONS_API = "https://api.inaturalist.org/v2/observations";
+      const OBSERVATION_FIELDS =
+        "(id:!t,quality_grade:!t,observed_on:!t,place_guess:!t,faves_count:!t,comments_count:!t," +
+        "species_guess:!t,photos:(url:!t),sounds:(id:!t),user:(login:!t)," +
+        "taxon:(id:!t,name:!t,preferred_common_name:!t,iconic_taxon_name:!t,threatened:!t," +
+        "endemic:!t,introduced:!t,conservation_status:(status:!t,status_name:!t)))";
+      const PER_PAGE = 200; // API maximum
+      const MAX_RESULTS = 10000; // the API refuses page * per_page above this
+
+      const STATUS_PARAMS = {
+        native: "&native=true",
+        introduced: "&introduced=true",
+        threatened: "&threatened=true",
+        endemic: "&endemic=true",
+        research: "&quality_grade=research",
+        "needs-id": "&quality_grade=needs_id",
+      };
+      const SORT_PARAMS = {
+        observed: "&order_by=observed_on&order=desc",
+        "observed-asc": "&order_by=observed_on&order=asc",
+        added: "&order_by=created_at&order=desc",
+        "added-asc": "&order_by=created_at&order=asc",
+        faves: "&order_by=votes&order=desc",
+      };
+      const STAT_CHIPS = [
+        { button: "statResearch", value: "summaryResearch", status: "research" },
+        { button: "statNeedsId", value: "summaryNeedsId", status: "needs-id" },
+        { button: "statThreatened", value: "summaryThreatened", status: "threatened" },
+        { button: "statEndemic", value: "summaryEndemic", status: "endemic" },
+        { button: "statIntroduced", value: "summaryIntroduced", status: "introduced" },
+      ];
+
+      // The last submitted search. Paging and filters use this rather than the
+      // search boxes, so half-edited boxes never leak into the results.
+      let currentSearch = null;
+      let currentPage = 1;
+      let observations = [];
+      // Bumped on every request; responses from an older one are dropped.
+      let requestId = 0;
+      let searchTimeout = null;
+      let filterTimeout = null;
+      let currentView = "grid"; // 'grid', 'photos' or 'table'
+
+      const urlParams = new URLSearchParams(window.location.search);
+      initUsername(usernameInput);
+      initLanguage(languageSelect);
+
+      const urlSort = urlParams.get("sort");
+      if (urlSort && Object.hasOwn(SORT_PARAMS, urlSort)) {
+        sortSelect.value = urlSort;
+      }
+
+      // Initialize location autocomplete
+      initLocationAutocomplete(
+        locationInput,
+        locationAutocomplete,
+        placeIdInput,
+        {
+          persistToStorage: true,
+          loadFromStorage: true,
+          loadFromUrl: true,
+          updateUrlOnSelect: true,
+          includeProjects: true,
+          projectIdInput: projectIdInput,
+        }
+      );
+
+      // Username autocomplete
+      usernameInput.addEventListener("input", (e) => {
+        clearTimeout(searchTimeout);
+        const query = e.target.value.trim();
+
+        if (query.length < 2) {
+          usernameAutocomplete.innerHTML = "";
+          usernameAutocomplete.style.display = "none";
+          return;
+        }
+
+        searchTimeout = setTimeout(async () => {
+          try {
+            const response = await fetch(
+              `${API_BASE}/users/autocomplete?q=${encodeURIComponent(
+                query
+              )}`
+            );
+            const data = await response.json();
+
+            if (data.results && data.results.length > 0) {
+              usernameAutocomplete.innerHTML = data.results
+                .slice(0, 10)
+                .map((user) => {
+                  const obsCount = user.observations_count || 0;
+                  return `
+                    <div class="username-suggestion" data-login="${escapeHtml(user.login)}">
+                      <div class="username-name">${escapeHtml(user.login)}</div>
+                      <div class="username-info">${obsCount.toLocaleString()} observations</div>
+                    </div>
+                  `;
+                })
+                .join("");
+              usernameAutocomplete.style.display = "block";
+
+              document
+                .querySelectorAll(".username-suggestion")
+                .forEach((item) => {
+                  item.addEventListener("click", () => {
+                    usernameInput.value = item.dataset.login;
+                    usernameAutocomplete.innerHTML = "";
+                    usernameAutocomplete.style.display = "none";
+                    search();
+                  });
+                });
+            } else {
+              usernameAutocomplete.innerHTML = "";
+              usernameAutocomplete.style.display = "none";
+            }
+          } catch (error) {
+            console.error("Error fetching users:", error);
+            usernameAutocomplete.innerHTML = "";
+            usernameAutocomplete.style.display = "none";
+          }
+        }, 300);
+      });
+
+      // Hide autocomplete when clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !usernameInput.contains(e.target) &&
+          !usernameAutocomplete.contains(e.target)
+        ) {
+          usernameAutocomplete.style.display = "none";
+        }
+        if (
+          !taxonInput.contains(e.target) &&
+          !taxonAutocomplete.contains(e.target)
+        ) {
+          taxonAutocomplete.style.display = "none";
+        }
+      });
+
+      // Taxon autocomplete
+      let taxonSearchTimeout = null;
+
+      taxonInput.addEventListener("input", (e) => {
+        clearTimeout(taxonSearchTimeout);
+        const query = e.target.value.trim();
+
+        // Clear taxon ID when user types
+        taxonIdInput.value = "";
+
+        if (query.length < 2) {
+          taxonAutocomplete.innerHTML = "";
+          taxonAutocomplete.style.display = "none";
+          return;
+        }
+
+        taxonSearchTimeout = setTimeout(async () => {
+          try {
+            const response = await fetch(
+              `${API_BASE}/taxa/autocomplete?q=${encodeURIComponent(
+                query
+              )}&per_page=10`
+            );
+            const data = await response.json();
+
+            if (data.results && data.results.length > 0) {
+              taxonAutocomplete.innerHTML = data.results
+                .map(
+                  (taxon) => `
+                  <div class="username-suggestion" data-taxon-id="${
+                    taxon.id
+                  }" data-taxon-name="${escapeHtml(taxon.name)}">
+                    <div class="username-name">${
+                      escapeHtml(taxon.preferred_common_name || taxon.name)
+                    }</div>
+                    <div class="username-info">${escapeHtml(taxon.rank)}${
+                    taxon.preferred_common_name ? ` - ${escapeHtml(taxon.name)}` : ""
+                  }</div>
+                  </div>
+                `
+                )
+                .join("");
+              taxonAutocomplete.style.display = "block";
+
+              document
+                .querySelectorAll("#taxonAutocomplete .username-suggestion")
+                .forEach((item) => {
+                  item.addEventListener("click", () => {
+                    taxonInput.value = item.dataset.taxonName;
+                    taxonIdInput.value = item.dataset.taxonId;
+                    taxonAutocomplete.innerHTML = "";
+                    taxonAutocomplete.style.display = "none";
+                  });
+                });
+            } else {
+              taxonAutocomplete.innerHTML = "";
+              taxonAutocomplete.style.display = "none";
+            }
+          } catch (error) {
+            console.error("Error fetching taxa:", error);
+            taxonAutocomplete.innerHTML = "";
+            taxonAutocomplete.style.display = "none";
+          }
+        }, 300);
+      });
+
+      searchButton.addEventListener("click", search);
+
+      [usernameInput, locationInput, taxonInput].forEach((input) => {
+        input.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") search();
+        });
+      });
+
+      // Filters run on the server, across every page, so each change starts
+      // again from page 1.
+      iconicTaxonSelect.addEventListener("change", () => loadPage(1));
+
+      statusFilterSelect.addEventListener("change", () => {
+        updateStatChips();
+        loadPage(1);
+      });
+
+      sortSelect.addEventListener("change", () => {
+        const url = new URL(window.location);
+        if (sortSelect.value === "observed") {
+          url.searchParams.delete("sort");
+        } else {
+          url.searchParams.set("sort", sortSelect.value);
+        }
+        window.history.replaceState({}, "", url);
+        loadPage(1);
+      });
+
+      filterInput.addEventListener("input", () => {
+        clearTimeout(filterTimeout);
+        filterTimeout = setTimeout(() => loadPage(1), 500);
+      });
+
+      STAT_CHIPS.forEach(({ button, status }) => {
+        document.getElementById(button).addEventListener("click", () => {
+          statusFilterSelect.value = statusFilterSelect.value === status ? "" : status;
+          updateStatChips();
+          loadPage(1);
+        });
+      });
+
+      function updateStatChips() {
+        STAT_CHIPS.forEach(({ button, status }) => {
+          document
+            .getElementById(button)
+            .classList.toggle("active", status === statusFilterSelect.value);
+        });
+      }
+
+      gridViewBtn.addEventListener("click", () => setView("grid"));
+      photosViewBtn.addEventListener("click", () => setView("photos"));
+      tableViewBtn.addEventListener("click", () => setView("table"));
+
+      function setView(view) {
+        currentView = view;
+        gridViewBtn.classList.toggle("active", view === "grid");
+        photosViewBtn.classList.toggle("active", view === "photos");
+        tableViewBtn.classList.toggle("active", view === "table");
+        renderObservations();
+      }
+
+      paginations.forEach((nav) => {
+        nav.addEventListener("click", (e) => {
+          const button = e.target.closest("button[data-page]");
+          if (button) goToPage(Number(button.dataset.page));
+        });
+        nav.addEventListener("change", (e) => {
+          if (e.target.matches("select")) goToPage(Number(e.target.value));
+        });
+      });
+
+      function goToPage(page) {
+        viewControls.scrollIntoView({ block: "start" });
+        loadPage(page);
+      }
+
+      function fetchObservations(params) {
+        return fetchJSON(`${OBSERVATIONS_API}?${params}`);
+      }
+
+      async function search() {
+        clearTimeout(filterTimeout);
+        const id = ++requestId;
+        const username = usernameInput.value.trim();
+        const locationName = locationInput.value.trim();
+        const projectId = projectIdInput.value || null;
+        let placeId = placeIdInput.value || null;
+
+        // A box can show a name while nothing is picked; never drop that filter silently
+        if (locationName && !placeId && !projectId) {
+          placeId = await resolvePlaceIdByName(locationName).catch(() => null);
+          if (id !== requestId) return;
+          if (!placeId) {
+            failSearch(`Place "${locationName}" not found. Please pick it from the suggestions list.`);
+            return;
+          }
+          placeIdInput.value = placeId;
+        }
+        if (taxonInput.value.trim() && !taxonIdInput.value) {
+          failSearch("Please pick the taxon from the suggestions list.");
+          return;
+        }
+        if (!username && !placeId && !projectId) {
+          failSearch("Please enter a username or select a place/project");
+          return;
+        }
+        if (Boolean(dateFrom.value) !== Boolean(dateTo.value)) {
+          failSearch("Both initial and final dates are required");
+          return;
+        }
+
+        if (username) saveUsername(username);
+        updateUrlWithUsername(username || null);
+
+        const params =
+          "verifiable=true" +
+          (username ? `&user_id=${encodeURIComponent(username)}` : "") +
+          (placeId ? `&place_id=${placeId}` : "") +
+          (projectId ? `&project_id=${projectId}` : "") +
+          (taxonIdInput.value ? `&taxon_id=${taxonIdInput.value}` : "") +
+          (dateFrom.value ? `&d1=${dateFrom.value}&d2=${dateTo.value}` : "");
+        currentSearch = {
+          params,
+          username,
+          language: commonNameParams(languageSelect.value),
+        };
+        controls.style.display = "none";
+        viewControls.style.display = "none";
+        resultsSummary.style.display = "none";
+        loadStatChips(currentSearch);
+        await loadPage(1);
+      }
+
+      // Drops the previous results along with the message, so an error never
+      // sits above observations from another search.
+      function failSearch(message) {
+        currentSearch = null;
+        observations = [];
+        loading.style.display = "none";
+        controls.style.display = "none";
+        viewControls.style.display = "none";
+        observationsContainer.innerHTML = "";
+        renderPagination(0);
+        showError("errorMessage", message);
+      }
+
+      // Chip totals describe the whole search, before the filters below it.
+      async function loadStatChips(searched) {
+        try {
+          const totals = await Promise.all(
+            STAT_CHIPS.map(({ status }) =>
+              fetchObservations(`${searched.params}${STATUS_PARAMS[status]}&per_page=0`)
+            )
+          );
+          if (searched !== currentSearch) return;
+          STAT_CHIPS.forEach(({ value }, i) => {
+            document.getElementById(value).textContent = totals[i].total_results.toLocaleString();
+          });
+          updateStatChips();
+          resultsSummary.style.display = "flex";
+        } catch (error) {
+          // The chips are a shortcut; the results still work without them
+          console.error("Error fetching totals:", error);
+        }
+      }
+
+      async function loadPage(page) {
+        if (!currentSearch) return;
+        clearTimeout(filterTimeout);
+        const id = ++requestId;
+        const searched = currentSearch;
+        const nameFilter = filterInput.value.trim();
+        const filterParams =
+          (iconicTaxonSelect.value ? `&iconic_taxa=${iconicTaxonSelect.value}` : "") +
+          (STATUS_PARAMS[statusFilterSelect.value] || "") +
+          (nameFilter ? `&q=${encodeURIComponent(nameFilter)}&search_on=names` : "");
+
+        hideError("errorMessage");
+        loading.style.display = "block";
+        observationsContainer.innerHTML = "";
+        resultsCount.textContent = "";
+        observations = [];
+        renderPagination(0);
+
+        try {
+          const data = await fetchObservations(
+            `${searched.params}${filterParams}${SORT_PARAMS[sortSelect.value]}${searched.language}` +
+              `&per_page=${PER_PAGE}&page=${page}&fields=${encodeURIComponent(OBSERVATION_FIELDS)}`
+          );
+          if (id !== requestId) return;
+          loading.style.display = "none";
+
+          const total = data.total_results || 0;
+          observations = data.results || [];
+          currentPage = page;
+
+          if (total === 0 && !filterParams) {
+            if (searched.params === `verifiable=true&user_id=${encodeURIComponent(searched.username)}`) {
+              showWelcome(
+                "errorMessage",
+                "🌱 No observations yet! Record your first sighting on iNaturalist and it will show up here."
+              );
+            } else {
+              showError("errorMessage", "No observations found for this search");
+            }
+            controls.style.display = "none";
+            viewControls.style.display = "none";
+            return;
+          }
+
+          controls.style.display = "flex";
+          viewControls.style.display = "flex";
+          renderResultsCount(total);
+          renderPagination(total);
+          renderObservations();
+        } catch (error) {
+          if (id !== requestId) return;
+          console.error("Error fetching observations:", error);
+          if (searched.username && error.message.startsWith("HTTP 422")) {
+            failSearch(`User "${searched.username}" not found`);
+            return;
+          }
+          loading.style.display = "none";
+          showError("errorMessage", "Error fetching observations. Please try again.");
+        }
+      }
+
+      function renderResultsCount(total) {
+        if (total === 0) {
+          resultsCount.textContent = "No observations match these filters";
+          return;
+        }
+        const first = (currentPage - 1) * PER_PAGE + 1;
+        const last = first + observations.length - 1;
+        resultsCount.textContent = `${first.toLocaleString()}–${last.toLocaleString()} of ${total.toLocaleString()} observation${
+          total !== 1 ? "s" : ""
+        }`;
+      }
+
+      function renderPagination(total) {
+        const totalPages = Math.ceil(Math.min(total, MAX_RESULTS) / PER_PAGE);
+        limitNote.style.display = total > MAX_RESULTS ? "block" : "none";
+        const button = (page, label, disabled) =>
+          `<button type="button" data-page="${page}"${disabled ? " disabled" : ""}>${label}</button>`;
+        const options = Array.from(
+          { length: totalPages },
+          (_, i) =>
+            `<option value="${i + 1}"${i + 1 === currentPage ? " selected" : ""}>${i + 1}</option>`
+        ).join("");
+        const isFirst = currentPage === 1;
+        const isLast = currentPage === totalPages;
+        paginations.forEach((nav) => {
+          nav.classList.toggle("show", totalPages > 1);
+          nav.innerHTML =
+            totalPages > 1
+              ? button(1, "« First", isFirst) +
+                button(currentPage - 1, "‹ Previous", isFirst) +
+                `<label class="page-info">Page <select>${options}</select> of ${totalPages}</label>` +
+                button(currentPage + 1, "Next ›", isLast) +
+                button(totalPages, "Last »", isLast)
+              : "";
+        });
+      }
+
+      function formatObservedOn(observedOn) {
+        if (!observedOn) return "No date";
+        return new Date(`${observedOn}T00:00:00Z`).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+      }
+
+      function badge(text, cssClass) {
+        return `<span class="conservation-status ${cssClass}">${escapeHtml(text)}</span>`;
+      }
+
+      function statusBadges(obs) {
+        const taxon = obs.taxon || {};
+        const badges = [];
+        if (obs.quality_grade === "research") badges.push(badge("Research Grade", "status-research"));
+        if (obs.quality_grade === "needs_id") badges.push(badge("Needs ID", "status-needs-id"));
+        const conservation = taxon.conservation_status;
+        const config = conservation && getConservationStatus(conservation.status);
+        if (config) {
+          badges.push(badge(conservation.status_name || config.badge, config.class));
+        } else if (taxon.threatened) {
+          badges.push(badge("Threatened", "status-en"));
+        }
+        if (taxon.endemic) badges.push(badge("Endemic", "status-endemic"));
+        if (taxon.introduced) badges.push(badge("Introduced", "status-introduced"));
+        return badges.join(" ");
+      }
+
+      // Everything both views show for one observation, already HTML-safe
+      function describeObservation(obs) {
+        const taxon = obs.taxon || {};
+        const sciName = taxon.name || "";
+        const name = taxon.preferred_common_name || sciName || obs.species_guess || "Unknown";
+        const photos = obs.photos || [];
+        return {
+          url: `https://www.inaturalist.org/observations/${obs.id}`,
+          name: escapeHtml(name),
+          sciName: sciName !== name ? escapeHtml(sciName) : "",
+          // Photo URLs come back as the 75px square; swap in the wanted size
+          photo: (size) =>
+            photos.length ? escapeHtml(photos[0].url.replace("/square.", `/${size}.`)) : "",
+          photoCount: photos.length,
+          icon: (obs.sounds || []).length ? "🔊" : getIconicTaxonIcon(taxon.iconic_taxon_name),
+          date: formatObservedOn(obs.observed_on),
+          place: escapeHtml(obs.place_guess || "Unknown place"),
+          observer: escapeHtml(obs.user ? obs.user.login : ""),
+          faves: obs.faves_count || 0,
+          comments: obs.comments_count || 0,
+          badges: statusBadges(obs),
+        };
+      }
+
+      function renderCard(obs) {
+        const o = describeObservation(obs);
+        const image = o.photoCount
+          ? `<img class="species-image" src="${o.photo("medium")}" alt="${o.name}" loading="lazy" />`
+          : `<div class="species-image-placeholder">${o.icon}</div>`;
+        const extras = [
+          o.photoCount > 1 ? `📷 ${o.photoCount}` : "",
+          o.faves ? `⭐ ${o.faves}` : "",
+          o.comments ? `💬 ${o.comments}` : "",
+        ].filter(Boolean);
+        return `
+          <a class="species-card" href="${o.url}" target="_blank" rel="noopener">
+            ${image}
+            <div class="species-content">
+              <div class="species-common-name">${o.name}</div>
+              ${o.sciName ? `<div class="species-sci-name">${o.sciName}</div>` : ""}
+              <div class="observation-meta">${o.date}</div>
+              <div class="observation-meta observation-place" title="${o.place}">${o.place}</div>
+              ${currentSearch.username ? "" : `<div class="observation-meta">by ${o.observer}</div>`}
+              ${extras.length ? `<div class="observation-meta">${extras.join(" · ")}</div>` : ""}
+              ${o.badges}
+            </div>
+          </a>`;
+      }
+
+      // Photo only; the details move to the tooltip. Observations without a
+      // photo keep an icon tile so the page still adds up to the count.
+      function renderPhoto(obs) {
+        const o = describeObservation(obs);
+        const label = `${o.name} · ${o.date} · ${o.place}${currentSearch.username ? "" : ` · ${o.observer}`}`;
+        return `
+          <a class="photo-tile" href="${o.url}" target="_blank" rel="noopener" title="${label}">
+            ${
+              o.photoCount
+                ? `<img src="${o.photo("medium")}" alt="${o.name}" loading="lazy" />`
+                : `<span role="img" aria-label="${o.name}">${o.icon}</span>`
+            }
+          </a>`;
+      }
+
+      function renderRow(obs) {
+        const o = describeObservation(obs);
+        const image = o.photoCount
+          ? `<img class="table-image" src="${o.photo("square")}" alt="${o.name}" loading="lazy" />`
+          : `<div class="table-image-placeholder">${o.icon}</div>`;
+        return `
+          <tr>
+            <td><a href="${o.url}" target="_blank" rel="noopener">${image}</a></td>
+            <td>
+              <a class="table-name-link" href="${o.url}" target="_blank" rel="noopener">
+                <div class="table-common-name">${o.name}</div>
+                <div class="table-sci-name">${o.sciName}</div>
+              </a>
+            </td>
+            <td class="table-date">${o.date}</td>
+            <td>${o.place}</td>
+            <td>${o.observer}</td>
+            <td>${o.faves}</td>
+            <td>${o.badges}</td>
+          </tr>`;
+      }
+
+      function renderObservations() {
+        const isTable = currentView === "table";
+        observationsContainer.classList.toggle("table-view", isTable);
+        observationsContainer.classList.toggle("photos-view", currentView === "photos");
+        if (!observations.length) {
+          observationsContainer.innerHTML = "";
+        } else if (isTable) {
+          observationsContainer.innerHTML = `
+            <table class="species-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Observed</th>
+                  <th>Place</th>
+                  <th>Observer</th>
+                  <th>Faves</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>${observations.map(renderRow).join("")}</tbody>
+            </table>`;
+        } else {
+          observationsContainer.innerHTML = observations
+            .map(currentView === "photos" ? renderPhoto : renderCard)
+            .join("");
+        }
+      }
+    </script>
+    <button class="feedback-button" id="feedbackBtn">Send feedback</button>
+    <script
+      defer
+      data-domain="glauberramos.github.io/inat"
+      src="https://plausible.io/js/script.js"
+    ></script>
+    <script type="text/javascript">
+      initFeedbackButton();
+    </script>
+    <script src="dark-mode.js?v=2"></script>
+    <script>
+      registerServiceWorker();
+    </script>
+  </body>
+</html>
