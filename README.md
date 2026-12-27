@@ -19,6 +19,7 @@ A suite of companion tools for [iNaturalist](https://www.inaturalist.org) — ex
 ### Explore your species
 
 - **SpeciesDex** — find the species you're missing nearby, Pokédex-style: the most observed species in a place, marked with the ones you've already seen
+- **Fresh Nearby** — species seen in a place over the last 7, 14 or 30 days that you haven't recorded yet, compared with all your observations or only those from that place
 - **Species Observed** — browse and filter all species you've observed (includes a "My Rarest Species" view — your species with the fewest observations worldwide)
 - **Observations** — browse observations by user, place or project, 200 per page, with the same filters as Species Observed
 - **Species Identified** — browse species you've identified for others

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Runs before first paint so dark pages never flash white;
+      // dark-mode.js (end of body) syncs <body> and builds the toggle.
+      if (localStorage.getItem("darkMode") === "true") {
+        document.documentElement.classList.add("dark-mode");
+      }
+    </script>
+    <title>Fresh Nearby - New Species for You, Reported Near You on iNaturalist</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#74ac00" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="logo.png" />
+    <link rel="canonical" href="https://glauberramos.github.io/inat/fresh-nearby" />
+    <meta
+      name="description"
+      content="See which species were reported in a place over the last 7, 14 or 30 days on iNaturalist that you haven't observed yet."
+    />
+    <meta property="og:title" content="Fresh Nearby - New Species for You on iNaturalist" />
+    <meta property="og:description" content="Species reported in a place over the last few days that you haven't observed yet." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://glauberramos.github.io/inat/fresh-nearby" />
+    <meta property="og:site_name" content="iNaturalist Tools" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://glauberramos.github.io/inat/logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Glauber Ramos" />
+    <link rel="stylesheet" href="dark-mode.css?v=8" />
+    <style>
+      :root {
+        --card: #fff;
+        --line: #ddd;
+        --ink: #2c3e50;
+        --soft: #5f6b70;
+        --tile: #eaf2dc;
+        --green-text: #4f7600;
+      }
+      html.dark-mode {
+        --card: #2d2d2d;
+        --line: #4a4a4a;
+        --ink: #e8e8e8;
+        --soft: #b0b0b0;
+        --tile: #37402b;
+        --green-text: #a5d25a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 70px 20px 90px;
+        background: #f5f5f5;
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      .back-button {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: #2d2d2d;
+        color: #ddd !important;
+        text-decoration: none;
+        font-size: 0.85rem;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        color: var(--ink);
+      }
+      .subtitle {
+        margin: 0 0 20px;
+        color: var(--soft);
+      }
+      form {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        align-items: end;
+      }
+      .field {
+        position: relative;
+        min-width: 0;
+      }
+      .field > label,
+      legend {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+        padding: 0;
+        color: var(--ink) !important;
+      }
+      input[type="text"],
+      select {
+        width: 100%;
+        height: 46px;
+        padding: 0 12px;
+        font-size: 16px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      input[type="text"]:focus,
+      select:focus {
+        outline: none;
+        border-color: #74ac00;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+      }
+      .days {
+        display: flex;
+      }
+      .days label {
+        flex: 1;
+        position: relative;
+      }
+      .days input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+      .days span {
+        display: grid;
+        place-items: center;
+        height: 46px;
+        border: 2px solid var(--line);
+        margin-left: -2px;
+        color: var(--ink);
+      }
+      .days label:first-child span {
+        border-radius: 8px 0 0 8px;
+        margin-left: 0;
+      }
+      .days label:last-child span {
+        border-radius: 0 8px 8px 0;
+      }
+      .days input:checked + span {
+        background: #4f7600;
+        border-color: #4f7600;
+        color: #fff;
+        font-weight: 600;
+      }
+      .days input:focus-visible + span,
+      button:focus-visible,
+      .check input:focus-visible {
+        outline: 3px solid #74ac00;
+        outline-offset: 2px;
+      }
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-height: 46px;
+        cursor: pointer;
+        color: var(--ink) !important;
+      }
+      .check input {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        accent-color: #4f7600;
+      }
+      button.main,
+      button.more {
+        height: 46px;
+        padding: 0 24px;
+        font-size: 16px;
+        font-weight: 600;
+        background: #4f7600 !important;
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button.main:hover,
+      button.more:hover {
+        background: #3f5e00 !important;
+      }
+      button.main:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .autocomplete {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        z-index: 100;
+        display: none;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+      /* A slow suggestion must not pop open over the results */
+      form.submitted .autocomplete {
+        display: none !important;
+      }
+      .autocomplete-item {
+        padding: 10px 12px;
+        cursor: pointer;
+        border-bottom: 1px solid var(--line);
+      }
+      .autocomplete-item:hover {
+        background: var(--tile);
+      }
+      .autocomplete-name {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .autocomplete-login,
+      .autocomplete-rank {
+        font-size: 13px;
+        color: var(--soft);
+      }
+      .error {
+        display: none;
+        margin-top: 16px;
+        padding: 14px;
+        border-radius: 8px;
+        background: #fdecea;
+        color: #a11;
+      }
+      #progress {
+        margin-top: 20px;
+        color: var(--soft);
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        justify-content: space-between;
+        align-items: end;
+        margin: 26px 0 14px;
+      }
+      .head h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+      .head p {
+        margin: 2px 0 0;
+        color: var(--soft);
+      }
+      .head select {
+        width: auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+        gap: 16px;
+      }
+      .fresh {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .pic {
+        aspect-ratio: 4 / 3;
+        background: var(--tile);
+        display: grid;
+        place-items: center;
+        font-size: 3.2rem;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .text {
+        padding: 12px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+        overflow-wrap: anywhere;
+      }
+      .text h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      .text i,
+      .sight {
+        color: var(--soft);
+        font-size: 0.9rem;
+      }
+      .sight {
+        flex: 1;
+      }
+      .text a {
+        color: var(--green-text) !important;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      button.more {
+        display: block;
+        margin: 24px auto 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .feedback-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #74ac00;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        z-index: 999;
+      }
+      @media (max-width: 800px) {
+        form {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 540px) {
+        body {
+          padding-inline: 16px;
+        }
+        form {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <script src="analytics.js"></script>
+  </head>
+  <body>
+    <a href="/inat" class="back-button">← More tools</a>
+
+    <h1>Fresh Nearby</h1>
+    <p class="subtitle">Species seen in a place over the last few days that you haven't recorded yet.</p>
+
+    <form id="searchForm">
+      <div class="field">
+        <label for="usernameInput">Your username</label>
+        <input type="text" id="usernameInput" placeholder="iNaturalist username" autocomplete="off" autocapitalize="none" spellcheck="false" />
+        <div class="autocomplete" id="usernameAutocomplete"></div>
+      </div>
+      <div class="field">
+        <label for="placeInput">Place</label>
+        <input type="text" id="placeInput" placeholder="City, park, state…" autocomplete="off" />
+        <input type="hidden" id="placeIdInput" />
+        <div class="autocomplete" id="placeAutocomplete"></div>
+      </div>
+      <div class="field">
+        <label for="taxonInput">Taxon (optional)</label>
+        <input type="text" id="taxonInput" placeholder="Birds, insects, orchids…" autocomplete="off" />
+        <input type="hidden" id="taxonIdInput" />
+        <div class="autocomplete" id="taxonAutocomplete"></div>
+      </div>
+      <fieldset>
+        <legend>Seen in the last</legend>
+        <div class="days">
+          <label><input type="radio" name="days" id="days7" value="7" checked /><span>7 days</span></label>
+          <label><input type="radio" name="days" id="days14" value="14" /><span>14 days</span></label>
+          <label><input type="radio" name="days" id="days30" value="30" /><span>30 days</span></label>
+        </div>
+      </fieldset>
+      <label class="check" title="Off: hides every species you have recorded anywhere. On: hides only species you have recorded in this place.">
+        <input type="checkbox" id="onlyPlaceCheckbox" />
+        <span>Compare only with my observations from this place</span>
+      </label>
+      <button type="submit" class="main" id="searchButton">Find species</button>
+    </form>
+
+    <div class="error" id="error" role="alert"></div>
+    <p id="progress" role="status" hidden></p>
+
+    <section id="results" hidden>
+      <div class="head">
+        <div>
+          <h2 id="resultTitle"></h2>
+          <p id="resultScope"></p>
+        </div>
+        <select id="sortSelect" aria-label="Sort by">
+          <option value="reported">Most reported</option>
+          <option value="rarest">Rarest worldwide</option>
+          <option value="name">Name (A to Z)</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+      <button type="button" class="more" id="moreButton" hidden>Show more</button>
+    </section>
+
+    <script src="constants.js"></script>
+    <script src="shared-utils.js?v=9"></script>
+    <script src="autocomplete.js"></script>
+    <script src="fresh-nearby.js?v=1"></script>
+    <script>
+      const PAGE_SIZE = 30;
+      const PAGE_DELAY_MS = 700;
+      const el = (id) => document.getElementById(id);
+      const usernameInput = el("usernameInput");
+      const placeInput = el("placeInput");
+      const placeIdInput = el("placeIdInput");
+      const taxonInput = el("taxonInput");
+      const taxonIdInput = el("taxonIdInput");
+
+      let runId = 0; // Bumped by each search so answers to older ones are dropped
+      let current = null; // { query, rows, sightings, shown }
+
+      // Editing the text drops the picked id, so a stale id is never searched
+      placeInput.addEventListener("input", () => (placeIdInput.value = ""));
+      taxonInput.addEventListener("input", () => (taxonIdInput.value = ""));
+
+      initUsernameAutocomplete(usernameInput, el("usernameAutocomplete"));
+      initPlaceAutocomplete(placeInput, el("placeAutocomplete"), null, placeIdInput);
+      initTaxonAutocomplete(
+        taxonInput,
+        el("taxonAutocomplete"),
+        (taxon) => {
+          if (taxon) taxonInput.value = taxon.preferred_common_name || taxon.name;
+        },
+        taxonIdInput
+      );
+      initAutocompleteClickOutside([
+        { input: usernameInput, container: el("usernameAutocomplete") },
+        { input: placeInput, container: el("placeAutocomplete") },
+        { input: taxonInput, container: el("taxonAutocomplete") },
+      ]);
+
+      async function findUser(login) {
+        const data = await fetchJSON(
+          `${API_BASE}/users/autocomplete?q=${encodeURIComponent(login)}&per_page=20`
+        );
+        return (data.results || []).find((u) => u.login.toLowerCase() === login.toLowerCase());
+      }
+
+      function saveQueryToUrl(query) {
+        const url = new URL(window.location);
+        const params = {
+          user: query.username,
+          place_id: query.placeId,
+          place: query.placeName,
+          taxon_id: query.taxonId,
+          taxon: query.taxonId ? query.taxonName : "",
+          days: query.days,
+          compare: query.onlyThisPlace ? "place" : "",
+        };
+        for (const [key, value] of Object.entries(params)) {
+          if (value) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+        }
+        window.history.replaceState({}, "", url);
+      }
+
+      function setBusy(text) {
+        el("progress").hidden = !text;
+        el("progress").textContent = text || "";
+        el("searchButton").disabled = Boolean(text);
+      }
+
+      async function search() {
+        const run = ++runId;
+        hideError("error");
+        el("results").hidden = true;
+        const query = {
+          username: usernameInput.value.trim().replace(/^@/, ""),
+          placeId: placeIdInput.value,
+          placeName: placeInput.value.trim(),
+          taxonId: taxonIdInput.value,
+          taxonName: taxonInput.value.trim(),
+          days: normalizeFreshDays(document.querySelector("[name=days]:checked").value),
+          onlyThisPlace: el("onlyPlaceCheckbox").checked,
+        };
+        if (!query.username) return showError("error", "Enter your iNaturalist username.");
+        if (!query.placeName) return showError("error", "Choose a place to look in.");
+        if (query.taxonName && !query.taxonId) {
+          return showError("error", "Pick the taxon from the suggestions, or clear that field.");
+        }
+
+        try {
+          setBusy("Looking up your account…");
+          if (!query.placeId) {
+            query.placeId = await resolvePlaceIdByName(query.placeName);
+            if (!query.placeId) throw new Error("Pick the place from the suggestions.");
+            placeIdInput.value = query.placeId;
+          }
+          const user = await findUser(query.username);
+          if (!user) throw new Error(`No iNaturalist user is called “${query.username}”.`);
+          query.username = user.login;
+          query.userId = user.id;
+          query.since = freshSince(query.days);
+          saveUsername(user.login);
+          savePlace(query.placeId, query.placeName);
+          saveQueryToUrl(query);
+
+          const load = (params, label) =>
+            fetchSpeciesCountPages(`${API_BASE}/observations/species_counts?${params}`, {
+              delayMs: PAGE_DELAY_MS,
+              onPage: (page, total) => {
+                if (run === runId) setBusy(total > 1 ? `${label} (${page} of ${total})…` : `${label}…`);
+              },
+            });
+          setBusy("Loading recent sightings…");
+          const placeRows = await load(
+            freshPlaceParams(query) + commonNameParams(getSavedLanguage()),
+            "Loading recent sightings"
+          );
+          setBusy("Checking your species…");
+          const myRows = placeRows.length ? await load(myListParams(query), "Checking your species") : [];
+          if (run !== runId) return;
+
+          current = {
+            query,
+            rows: pickFreshSpecies(placeRows, myRows),
+            total: placeRows.length,
+            sightings: new Map(),
+            shown: PAGE_SIZE,
+          };
+          setBusy("");
+          render();
+        } catch (error) {
+          if (run !== runId) return;
+          setBusy("");
+          showError("error", error.message);
+        }
+      }
+
+      function render() {
+        const { query, rows, total } = current;
+        const what = query.taxonId ? ` in ${query.taxonName}` : "";
+        el("resultTitle").textContent = rows.length
+          ? `${rows.length.toLocaleString()} species new to you${what}`
+          : total
+            ? "Nothing new: you have recorded them all"
+            : "No sightings in this period";
+        el("resultScope").textContent = total
+          ? `Of ${total.toLocaleString()} seen in ${query.placeName} in the last ${query.days} days, ` +
+            `compared with your observations ${query.onlyThisPlace ? "from this place only" : "from anywhere"}.`
+          : "Try more days, a larger place or a wider taxon.";
+        el("sortSelect").hidden = !rows.length;
+        el("results").hidden = false;
+        renderCards();
+      }
+
+      function sightingText(row) {
+        const obs = current.sightings.get(row.taxon.id);
+        if (obs === undefined) return "Finding the latest sighting…";
+        if (!obs) return "";
+        const [year, month, day] = (obs.observed_on || "").split("-").map(Number);
+        const date = year
+          ? new Date(year, month - 1, day).toLocaleDateString(undefined, { day: "numeric", month: "short" })
+          : "";
+        const where = obs.place_guess || "";
+        const obscured = obs.obscured ? " (location obscured)" : "";
+        const who = obs.user ? ` by ${obs.user.login}` : "";
+        return `Latest: ${[date, where].filter(Boolean).join(", ")}${obscured}${who}`;
+      }
+
+      function cardHtml(row) {
+        const { taxon, count } = row;
+        const { query, sightings } = current;
+        const obs = sightings.get(taxon.id);
+        const photo = taxon.default_photo && taxon.default_photo.medium_url;
+        const all =
+          `https://www.inaturalist.org/observations?place_id=${query.placeId}` +
+          `&taxon_id=${taxon.id}&d1=${query.since}&verifiable=true`;
+        const picUrl = obs
+          ? `https://www.inaturalist.org/observations/${obs.id}`
+          : `https://www.inaturalist.org/taxa/${taxon.id}`;
+        const sci = taxon.preferred_common_name ? `<i>${escapeHtml(taxon.name)}</i>` : "";
+        return `
+          <article class="fresh">
+            <a class="pic" href="${escapeHtml(picUrl)}" target="_blank" rel="noopener" aria-label="${escapeHtml(freshName(taxon))}">
+              ${photo ? `<img src="${escapeHtml(photo)}" alt="" loading="lazy" />` : getIconicTaxonIcon(taxon.iconic_taxon_name)}
+            </a>
+            <div class="text">
+              <h3>${escapeHtml(freshName(taxon))}</h3>
+              ${sci}
+              <span class="sight">${escapeHtml(sightingText(row))}</span>
+              <a href="${escapeHtml(all)}" target="_blank" rel="noopener">${
+                count === 1 ? "See the sighting" : `See all ${Number(count).toLocaleString()} sightings`
+              }</a>
+            </div>
+          </article>`;
+      }
+
+      async function renderCards() {
+        const search = current;
+        const sorted = sortFreshSpecies(search.rows, el("sortSelect").value);
+        const visible = sorted.slice(0, search.shown);
+        const draw = () => (el("grid").innerHTML = visible.map(cardHtml).join(""));
+        draw();
+        el("moreButton").hidden = sorted.length <= search.shown;
+
+        const token = (search.drawing = {});
+        const pending = visible.map((r) => r.taxon.id).filter((id) => !search.sightings.has(id));
+        for (let i = 0; i < pending.length; i += PAGE_SIZE) {
+          const ids = pending.slice(i, i + PAGE_SIZE);
+          let found = new Map();
+          try {
+            found = await fetchLatestSightings(
+              ids,
+              (wanted) =>
+                `${API_BASE}/observations?${freshPlaceParams({ ...search.query, taxonId: wanted.join(",") })}` +
+                `&order_by=observed_on&order=desc&per_page=${SIGHTINGS_PER_PAGE}`,
+              fetchJSON
+            );
+          } catch (error) {
+            // The cards still link to every sighting, so carry on without this line
+            console.error("Error loading sightings:", error);
+          }
+          ids.forEach((id) => search.sightings.set(id, found.get(id) || null));
+          // A newer search or sort is drawing the grid now
+          if (search !== current || search.drawing !== token) return;
+          draw();
+        }
+      }
+
+      el("searchForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        el("searchForm").classList.add("submitted");
+        search();
+      });
+      el("searchForm").addEventListener("input", () => {
+        el("searchForm").classList.remove("submitted");
+      });
+      el("sortSelect").addEventListener("change", renderCards);
+      el("moreButton").addEventListener("click", () => {
+        current.shown += PAGE_SIZE;
+        renderCards();
+      });
+
+      // Restore the search from the link, else the saved username and place
+      const params = new URLSearchParams(window.location.search);
+      initUsername(usernameInput);
+      initPlace(placeInput, placeIdInput);
+      if (params.get("taxon_id") && params.get("taxon")) {
+        taxonIdInput.value = params.get("taxon_id");
+        taxonInput.value = params.get("taxon");
+      }
+      el(`days${normalizeFreshDays(params.get("days"))}`).checked = true;
+      el("onlyPlaceCheckbox").checked = params.get("compare") === "place";
+      if (params.get("user") && params.get("place_id")) search();
+    </script>
+    <button class="feedback-button" id="feedbackBtn">Send feedback</button>
+    <script>
+      initFeedbackButton();
+    </script>
+    <script src="dark-mode.js?v=2"></script>
+    <script>
+      registerServiceWorker();
+    </script>
+  </body>
+</html>
