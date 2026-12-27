@@ -9,6 +9,7 @@ A suite of companion tools for [iNaturalist](https://www.inaturalist.org) — ex
 ### Your stats & progress
 
 - **User Profile** — detailed stats: observation quality grades, identification categories, threatened/endemic/introduced/native species, streaks, and a world coverage map
+- **Year in Review** — observations, species, new finds, rarest find and monthly rhythm for any user, project or place, for any year or all time
 - **Achievements** — milestones and badges earned from your observations
 - **Lifelist Timeline** — your species sorted by first observation date
 - **Tree of Life** — how much of the tree of life have you seen? Progress across any taxonomic rank

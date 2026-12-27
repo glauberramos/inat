@@ -12,16 +12,59 @@
     </script>
     <title>Year in Review - iNaturalist Stats for Any Year, User, Project or Place</title>
     <link rel="icon" href="favicon.ico" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#74ac00" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="logo.png" />
+    <link rel="canonical" href="https://glauberramos.github.io/inat/year-in-review" />
     <meta
       name="description"
       content="A live Year in Review for any iNaturalist user, project, or place, for any year or all time. Observations, species, new-to-you finds, rarest find, and monthly rhythm - computed fresh from the API."
     />
-    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Year in Review - iNaturalist Stats for Any Year" />
+    <meta property="og:description" content="Year in Review for any iNaturalist user, project, or place: observations, species, new finds, rarest find and monthly rhythm." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://glauberramos.github.io/inat/year-in-review" />
+    <meta property="og:site_name" content="iNaturalist Tools" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://glauberramos.github.io/inat/logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://glauberramos.github.io/inat/logo.png" />
+    <meta name="twitter:title" content="Year in Review - iNaturalist Stats for Any Year" />
+    <meta name="twitter:description" content="Year in Review for any iNaturalist user, project, or place: observations, species, new finds, rarest find and monthly rhythm." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Glauber Ramos" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Year in Review",
+      "description": "Year in Review for any iNaturalist user, project, or place: observations, species, new finds, rarest find and monthly rhythm.",
+      "url": "https://glauberramos.github.io/inat/year-in-review",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@type": "Person",
+        "name": "Glauber Ramos"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "iNaturalist Tools", "item": "https://glauberramos.github.io/inat/" },
+        { "@type": "ListItem", "position": 2, "name": "Year in Review", "item": "https://glauberramos.github.io/inat/year-in-review" }
+      ]
+    }
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="dark-mode.css?v=8" />
     <style>
       /* ==================================================================
-         Year in Review (draft) — "the almanac cover"
+         Year in Review — "the almanac cover"
          Family tokens shared with profile.css / speciesdex.css.
          ================================================================== */
       body.yir-page {
@@ -492,6 +535,16 @@
         opacity: 1;
       }
 
+      /* Tooltips near the edges open inwards, or they widen the page on phones */
+      body.yir-page .yr-tip.tip-start {
+        left: 0;
+        transform: translate(0, -100%);
+      }
+      body.yir-page .yr-tip.tip-end {
+        left: auto;
+        right: 0;
+        transform: translate(0, -100%);
+      }
       html.dark-mode body.yir-page .yr-tip {
         background: #e0e0e0;
         color: #1f1f1f;
@@ -1048,7 +1101,29 @@
           transition: none;
         }
       }
+
+      body.yir-page .feedback-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: auto;
+        background: #74ac00;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        z-index: 999;
+      }
+
+      body.yir-page .feedback-button:hover {
+        background: #5d8a00;
+      }
     </style>
+    <script src="analytics.js"></script>
   </head>
   <body class="yir-page">
     <a href="index.html" class="back-button">
@@ -1134,7 +1209,7 @@
         </div>
 
         <div class="yr-card" id="mapCard" style="display: none">
-          <h2>Where the year happened</h2>
+          <h2 id="mapTitle">Where the year happened</h2>
           <div class="yr-card-sub" id="mapSub"></div>
           <div class="yr-map" id="yrMap"></div>
         </div>
@@ -1187,11 +1262,16 @@
       const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const SPECIES_PAGE_CAP = 4; // 4 × 500 = up to 2000 species per list
       const FIRST_INAT_YEAR = 2008;
+      // Old finds get uploaded too, so "All time" starts well before iNaturalist.
+      // The histogram needs an explicit d1: without one it covers only a year.
+      const ALL_TIME_START = '1900-01-01';
+      const NEW_SPECIES_CHUNK = 200; // taxon ids per "seen before?" request
 
       let mode = 'user';
       let selectedSubject = null; // {id, label, login/slug}
       let suggestIndex = -1;
       let suggestTimer = null;
+      let suggestSeq = 0;
       let isRunning = false;
 
       const subjectInput = document.getElementById('subjectInput');
@@ -1214,6 +1294,7 @@
       // ---- Mode toggle ----
       const MODE_LABELS = { user: 'user', project: 'project', place: 'place' };
       function setMode(next) {
+        if (isRunning) return; // the running review reads the mode
         const changed = mode !== next;
         mode = next;
         document.getElementById('modeUser').classList.toggle('active', mode === 'user');
@@ -1235,15 +1316,19 @@
 
       // ---- Autocomplete (keyboard-accessible) ----
       function closeSuggestions() {
+        clearTimeout(suggestTimer);
+        suggestSeq++; // drop any response still on its way
         suggestionsEl.classList.remove('open');
         suggestionsEl.innerHTML = '';
         suggestIndex = -1;
       }
 
       async function fetchSuggestions(q) {
+        const seq = ++suggestSeq;
         try {
           const endpoint = mode === 'user' ? 'users' : mode === 'project' ? 'projects' : 'places';
           const data = await fetchJSON(`${API_BASE}/${endpoint}/autocomplete?q=${encodeURIComponent(q)}`);
+          if (seq !== suggestSeq) return;
           const results = (data.results || []).slice(0, 8);
           if (!results.length) return closeSuggestions();
           suggestionsEl.innerHTML = results.map((r, i) => {
@@ -1265,7 +1350,7 @@
           });
           suggestionsEl._results = results;
         } catch (err) {
-          closeSuggestions();
+          if (seq === suggestSeq) closeSuggestions();
         }
       }
 
@@ -1334,7 +1419,11 @@
           const p = results.find((r) => r.title.toLowerCase() === query.toLowerCase() || r.slug === query) || results[0];
           return { id: p.id, label: p.title, slug: p.slug };
         }
-        const pl = results.find((r) => r.display_name.toLowerCase() === query.toLowerCase()) || results[0];
+        // "Porto Alegre" must find "Porto Alegre, RS, BR", not the first hit
+        const wanted = query.toLowerCase();
+        const pl = results.find((r) => r.display_name.toLowerCase() === wanted)
+          || results.find((r) => r.display_name.toLowerCase().startsWith(wanted + ','))
+          || results[0];
         return { id: pl.id, label: pl.display_name };
       }
 
@@ -1359,6 +1448,7 @@
         }
 
         isRunning = true;
+        closeSuggestions();
         generateBtn.disabled = true;
         resultsEl.style.display = 'none';
 
@@ -1375,7 +1465,7 @@
           const isAllTime = yearVal === 'all';
           const year = isAllTime ? null : parseInt(yearVal, 10);
           const today = new Date();
-          const d1 = isAllTime ? `${FIRST_INAT_YEAR}-01-01` : `${year}-01-01`;
+          const d1 = isAllTime ? ALL_TIME_START : `${year}-01-01`;
           const d2 = isAllTime || year === today.getFullYear()
             ? formatDateParam(today)
             : `${year}-12-31`;
@@ -1445,10 +1535,20 @@
           let beforeTruncated = false;
           if (!isAllTime && year > FIRST_INAT_YEAR) {
             setStatus('Finding first-time species...');
-            const before = await fetchSpeciesPages(`${base}/species_counts?${subjParam}&verifiable=true&d2=${year - 1}-12-31&per_page=500`);
-            const beforeIds = new Set(before.list.map((s) => s.taxon.id));
-            beforeTruncated = before.truncated;
-            newSpecies = speciesInfo.list.filter((s) => !beforeIds.has(s.taxon.id));
+            // Ask only about this year's species, in chunks. Listing everything
+            // seen before would hit the page cap on big accounts and report
+            // the species past it as new.
+            const beforeIds = new Set();
+            // Species rank or finer: an ID stuck at genus is not a new species.
+            const candidates = speciesInfo.list.filter((x) => x.taxon.rank_level <= 10);
+            const ids = candidates.map((x) => x.taxon.id);
+            for (let i = 0; i < ids.length; i += NEW_SPECIES_CHUNK) {
+              const chunk = ids.slice(i, i + NEW_SPECIES_CHUNK).join(',');
+              const before = await fetchSpeciesPages(`${base}/species_counts?${subjParam}&verifiable=true&d2=${year - 1}-12-31&taxon_id=${chunk}&per_page=500`);
+              before.list.forEach((x) => beforeIds.add(x.taxon.id));
+              if (before.truncated) beforeTruncated = true;
+            }
+            newSpecies = candidates.filter((x) => !beforeIds.has(x.taxon.id));
           }
 
           // 7. Mode-specific extras
@@ -1479,7 +1579,7 @@
 
             setStatus('Mapping your identification community...');
             try {
-              const helpedData = await fetchJSON(`${base}/identifiers?${subjParam}&d1=${d1}&d2=${d2}&per_page=4`);
+              const helpedData = await fetchJSON(`${base}/identifiers?${subjParam}&verifiable=true&d1=${d1}&d2=${d2}&per_page=4`);
               helpedYou = {
                 total: helpedData.total_results || 0,
                 top: (helpedData.results || [])
@@ -1501,7 +1601,7 @@
             }
           } else {
             setStatus('Counting observers...');
-            const obsvData = await fetchJSON(`${base}/observers?${subjParam}&d1=${d1}&d2=${d2}&per_page=10`);
+            const obsvData = await fetchJSON(`${base}/observers?${subjParam}&verifiable=true&d1=${d1}&d2=${d2}&per_page=10`);
             observers = {
               total: obsvData.total_results || 0,
               top: obsvData.results || [],
@@ -1551,7 +1651,10 @@
         const params = new URLSearchParams();
         if (mode === 'user') params.set('user', subject.login);
         else if (mode === 'project') params.set('project', subject.slug || subject.id);
-        else params.set('place', subject.label);
+        else {
+          params.set('place_id', subject.id);
+          params.set('place', subject.label);
+        }
         params.set('year', yearVal);
         history.replaceState({}, '', `${location.pathname}?${params}`);
       }
@@ -1747,14 +1850,17 @@
           </div>
         `;
 
-        chart.style.gap = granularity === 'day' ? '1px' : granularity === 'week' ? '2px' : '6px';
+        // 364 gaps of 1px are wider than a phone
+        const dayGap = window.innerWidth <= 640 ? '0' : '1px';
+        chart.style.gap = granularity === 'day' ? dayGap : granularity === 'week' ? '2px' : '6px';
         chart.innerHTML = axis + buckets.map((count, i) => {
           const h = Math.round((count / max) * 100);
           const ghost = prevBuckets
             ? `<div class="yr-bar-ghost" style="height: ${Math.round((prevBuckets[i] / max) * 100)}%"></div>`
             : '';
+          const edge = i < buckets.length / 4 ? ' tip-start' : i >= (buckets.length * 3) / 4 ? ' tip-end' : '';
           const tip = `
-            <div class="yr-tip">
+            <div class="yr-tip${edge}">
               ${labels[i]}${r.isAllTime ? '' : ' ' + r.year}: ${count.toLocaleString()} obs${
                 prevBuckets ? `<br><small>${r.year - 1}: ${prevBuckets[i].toLocaleString()} obs</small>` : ''
               }
@@ -1767,7 +1873,7 @@
                 ${ghost}
                 <div class="yr-bar${i === peak && count > 0 ? ' peak' : ''}" style="height: ${h}%"></div>
               </div>
-              <div class="yr-chart-label">${showLabel(i) ? (granularity === 'month' || r.isAllTime ? labels[i] : labels[i].replace('Week of ', '').split(' ')[0]) : ''}</div>
+              <div class="yr-chart-label">${showLabel(i) ? (granularity === 'month' || r.isAllTime ? labels[i] : labels[i].replace('Week of ', '').split(' ')[0]) : '&nbsp;'}</div>
             </div>
           `;
         }).join('');
@@ -1875,6 +1981,8 @@
           return;
         }
 
+        document.getElementById('mapTitle').textContent =
+          r.isAllTime ? 'Where it all happened' : 'Where the year happened';
         document.getElementById('mapSub').textContent =
           `${observed.size.toLocaleString()} grid square${observed.size !== 1 ? 's' : ''} of the world with observations in this period.`;
         let html = '<img src="https://tile.openstreetmap.org/0/0/0.png" alt="World map" />';
@@ -2069,9 +2177,9 @@
           cum += c;
           return [new Date(d).getTime(), cum];
         });
-        const t0 = new Date(r.d1).getTime();
+        const t0 = r.isAllTime ? pts[0][0] : new Date(r.d1).getTime();
         const t1 = new Date(r.d2).getTime();
-        const W = 1000;
+        const W = window.innerWidth <= 640 ? 400 : 1000; // keeps the labels readable on phones
         const H = 220;
         const PAD = 8;
         const x = (t) => PAD + ((t - t0) / (t1 - t0)) * (W - PAD * 2);
@@ -2083,7 +2191,7 @@
         // Ticks: month starts for a single year, January firsts for all time
         const ticks = [];
         if (r.isAllTime) {
-          const y0 = new Date(r.d1).getUTCFullYear();
+          const y0 = new Date(t0).getUTCFullYear();
           const y1 = new Date(r.d2).getUTCFullYear();
           const step = Math.max(1, Math.ceil((y1 - y0) / 9));
           for (let yy = y0 + 1; yy <= y1; yy += step) {
@@ -2237,7 +2345,7 @@
           r.mode === 'user' ? 'New to you' : r.mode === 'project' ? 'New to the project' : 'New to this place';
         let sub = `${r.newSpecies.length.toLocaleString()} species observed for the first time in ${r.year}.`;
         if (r.species.truncated || r.beforeTruncated) {
-          sub += ` Based on the first ${(SPECIES_PAGE_CAP * 500).toLocaleString()} species per list — large accounts may show approximate results.`;
+          sub += ` Based on the ${(SPECIES_PAGE_CAP * 500).toLocaleString()} most observed species of the year, so the real number may differ.`;
         }
         document.getElementById('newSpeciesSub').textContent = sub;
         const grid = document.getElementById('yrNewSpecies');
@@ -2266,6 +2374,7 @@
       }
 
       // ---- Share ----
+      if (navigator.share) document.getElementById('shareBtn').textContent = 'Share';
       document.getElementById('shareBtn').addEventListener('click', async () => {
         const btn = document.getElementById('shareBtn');
         try {
@@ -2294,6 +2403,8 @@
         } else if (place) {
           setMode('place');
           subjectInput.value = place;
+          const placeId = params.get('place_id');
+          if (/^\d+$/.test(placeId || '')) selectedSubject = { id: Number(placeId), label: place };
         } else if (user) {
           subjectInput.value = user;
         } else {
@@ -2306,6 +2417,18 @@
         }
       })();
     </script>
+    <button class="feedback-button" id="feedbackBtn">Send feedback</button>
+    <script
+      defer
+      data-domain="glauberramos.github.io/inat"
+      src="https://plausible.io/js/script.js"
+    ></script>
+    <script type="text/javascript">
+      initFeedbackButton();
+    </script>
     <script src="dark-mode.js?v=2"></script>
+    <script>
+      registerServiceWorker();
+    </script>
   </body>
 </html>
