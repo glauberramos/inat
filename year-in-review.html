@@ -1191,6 +1191,19 @@
           <div class="yr-suggestions" id="subjectSuggestions"></div>
         </div>
         <select id="yearSelect" title="Which period to review"></select>
+        <select id="languageSelect" title="Language for common names">
+          <option value="en" selected>English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="pt-BR">Portuguese (Brazil)</option>
+          <option value="pt">Portuguese (Portugal)</option>
+          <option value="it">Italian</option>
+          <option value="nl">Dutch</option>
+          <option value="ru">Russian</option>
+          <option value="ja">Japanese</option>
+          <option value="zh">Chinese</option>
+        </select>
         <button type="button" id="generateBtn">Generate</button>
       </div>
 
@@ -1314,6 +1327,8 @@
       const suggestionsEl = document.getElementById('subjectSuggestions');
       const yearSelect = document.getElementById('yearSelect');
       const generateBtn = document.getElementById('generateBtn');
+      const languageSelect = document.getElementById('languageSelect');
+      initLanguage(languageSelect);
       const statusEl = document.getElementById('yrStatus');
       const resultsEl = document.getElementById('yrResults');
 
@@ -1510,6 +1525,7 @@
             : mode === 'project' ? `project_id=${subject.id}`
             : `place_id=${subject.id}`;
           const base = `${API_BASE}/observations`;
+          const nameParams = commonNameParams(languageSelect.value);
 
           if (mode === 'user') {
             localStorage.setItem('inatUsername', subject.login);
@@ -1555,7 +1571,7 @@
           setStatus('Picking photos...');
           let mosaicObs = [];
           try {
-            const mosaicData = await fetchJSON(`${base}?${subjParam}&verifiable=true&d1=${d1}&d2=${d2}&photos=true&per_page=28&order_by=votes`);
+            const mosaicData = await fetchJSON(`${base}?${subjParam}&verifiable=true&d1=${d1}&d2=${d2}&photos=true&per_page=28&order_by=votes${nameParams}`);
             mosaicObs = mosaicData.results || [];
           } catch {
             mosaicObs = []; // non-essential; the mosaic falls back to taxon photos
@@ -1564,7 +1580,7 @@
 
           // 5. Species in range (capped, loudly)
           setStatus('Listing species...');
-          const speciesInfo = await fetchSpeciesPages(`${base}/species_counts?${subjParam}&verifiable=true&d1=${d1}&d2=${d2}&per_page=500`);
+          const speciesInfo = await fetchSpeciesPages(`${base}/species_counts?${subjParam}&verifiable=true&d1=${d1}&d2=${d2}&per_page=500${nameParams}`);
 
           // 6. Species before the range → "new to you" (single-year mode)
           let newSpecies = null;
@@ -1710,7 +1726,7 @@
         if (!mosaicTiles.length) {
           mosaicTiles = r.species.list
             .filter((s) => s.taxon.default_photo?.square_url)
-            .map((s) => ({ url: s.taxon.default_photo.square_url, link: `https://www.inaturalist.org/taxa/${s.taxon.id}` }));
+            .map((s) => ({ url: s.taxon.default_photo.square_url, link: reviewLink(r, { taxon_id: s.taxon.id }) }));
         }
         document.getElementById('yrMosaic').innerHTML = mosaicTiles
           .slice(0, 28)
@@ -1733,7 +1749,7 @@
           tiles.push(tile(r.newSpecies.length + (r.species.truncated || r.beforeTruncated ? '+' : ''), 'New species', 'first time ever for ' + (r.mode === 'user' ? 'you' : r.mode === 'project' ? 'this project' : 'this place')));
         }
         if (bestDay) {
-          const link = bestDayLink(r, bestDay.date);
+          const link = reviewLink(r, { on: bestDay.date });
           tiles.push(tile(bestDay.count, 'Best day', formatDay(bestDay.date), link));
         }
         tiles.push(tile(daysActive, r.isAllTime ? 'Days observing' : 'Days observing', 'days with at least one observation'));
@@ -1776,12 +1792,25 @@
         return `<div class="yr-tile">${link ? `<a href="${escapeHtml(link)}" target="_blank">${inner}</a>` : inner}</div>`;
       }
 
-      function bestDayLink(r, date) {
-        const subj =
-          r.mode === 'user' ? `user_id=${r.subject.id}`
-          : r.mode === 'project' ? `project_id=${r.subject.id}`
-          : `place_id=${r.subject.id}`;
-        return `https://www.inaturalist.org/observations?${subj}&on=${date}`;
+      // iNaturalist's observation list narrowed to this review: same subject,
+      // period and verifiable filter, so its total matches the number clicked.
+      function reviewLink(r, extra) {
+        const params = new URLSearchParams();
+        params.set(r.mode === 'user' ? 'user_id' : r.mode === 'project' ? 'project_id' : 'place_id', r.subject.id);
+        params.set('verifiable', 'true');
+        if (!r.isAllTime && !extra.on) {
+          params.set('d1', r.d1);
+          params.set('d2', r.d2);
+        }
+        for (const [key, value] of Object.entries(extra)) params.set(key, value);
+        return `https://www.inaturalist.org/observations?${params}`;
+      }
+
+      // Someone else's observations that the reviewed user identified. No dates:
+      // the review counts IDs made in the period, on observations of any age.
+      function helpedLink(r, login) {
+        const params = new URLSearchParams({ user_id: login, ident_user_id: r.subject.login, verifiable: 'any' });
+        return `https://www.inaturalist.org/observations?${params}`;
       }
 
       // Round up to 1/1.5/2/2.5/3/4/5/6/8/10 × 10^n so axis ticks are tidy
@@ -2033,11 +2062,11 @@
       }
 
       // ---- Identification community (user mode only) ----
-      function idPerson(entry, unit) {
+      function idPerson(entry, unit, linkFor) {
         const u = entry.user || {};
         const avatar = u.icon_url || u.icon;
         return `
-          <a class="yr-id-person" href="https://www.inaturalist.org/people/${escapeHtml(u.login || '')}" target="_blank" rel="noopener">
+          <a class="yr-id-person" href="${escapeHtml(linkFor(u.login || ''))}" target="_blank" rel="noopener">
             ${avatar ? `<img src="${escapeHtml(avatar)}" alt="" loading="lazy" />` : '<div class="yr-id-avatar"></div>'}
             ${escapeHtml(u.login || '?')}
             <small>${(entry.count || 0).toLocaleString()} ${unit}</small>
@@ -2058,7 +2087,7 @@
           cols.push(`
             <div>
               <h3>Who helped ${escapeHtml(r.subject.login)} most</h3>
-              ${r.helpedYou.top.map((p) => idPerson(p, 'IDs')).join('')}
+              ${r.helpedYou.top.map((p) => idPerson(p, 'IDs', (login) => reviewLink(r, { ident_user_id: login }))).join('')}
             </div>
           `);
         }
@@ -2066,7 +2095,7 @@
           cols.push(`
             <div>
               <h3>Who ${escapeHtml(r.subject.login)} helped most</h3>
-              ${r.youHelped.top.map((p) => idPerson(p, 'IDs')).join('')}
+              ${r.youHelped.top.map((p) => idPerson(p, 'IDs', (login) => helpedLink(r, login))).join('')}
             </div>
           `);
         }
@@ -2375,7 +2404,7 @@
               <div class="yr-rarest-item">
                 ${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(t.name)}" loading="lazy" />` : ''}
                 <div>
-                  <div class="yr-rarest-name"><a href="https://www.inaturalist.org/taxa/${t.id}" target="_blank">${escapeHtml(t.preferred_common_name || t.name)}</a></div>
+                  <div class="yr-rarest-name"><a href="${escapeHtml(reviewLink(r, { taxon_id: t.id }))}" target="_blank">${escapeHtml(t.preferred_common_name || t.name)}</a></div>
                   ${t.preferred_common_name ? `<div class="yr-rarest-sci">${escapeHtml(t.name)}</div>` : ''}
                   <div class="yr-rarest-fact">Only ${obsCount.toLocaleString()} observation${obsCount !== 1 ? 's' : ''} worldwide</div>
                 </div>
@@ -2416,11 +2445,11 @@
         card.style.display = 'block';
       }
 
-      function speciesCard(s, metaText) {
+      function speciesCard(r, s, metaText) {
         const t = s.taxon;
         const photo = t.default_photo?.medium_url;
         return `
-          <a class="yr-sp" href="https://www.inaturalist.org/taxa/${t.id}" target="_blank">
+          <a class="yr-sp" href="${escapeHtml(reviewLink(r, { taxon_id: t.id }))}" target="_blank">
             ${photo ? `<img src="${escapeHtml(photo)}" alt="" loading="lazy" />` : ''}
             <div class="yr-sp-body">
               <div class="yr-sp-name">${escapeHtml(t.preferred_common_name || t.name)}</div>
@@ -2442,7 +2471,7 @@
             ? (r.mode === 'user' ? 'Your most observed species of all time.' : 'The most observed species of all time.')
             : 'The species observed most often this year.';
         document.getElementById('yrTopSpecies').innerHTML =
-          top.map((s) => speciesCard(s, `${s.count.toLocaleString()} observation${s.count !== 1 ? 's' : ''}`)).join('');
+          top.map((s) => speciesCard(r, s, `${s.count.toLocaleString()} observation${s.count !== 1 ? 's' : ''}`)).join('');
         card.style.display = 'block';
       }
 
@@ -2462,7 +2491,7 @@
         const grid = document.getElementById('yrNewSpecies');
         grid.classList.add('yr-scroll');
         grid.innerHTML =
-          r.newSpecies.map((s) => speciesCard(s, `${s.count.toLocaleString()} obs in ${r.year}`)).join('');
+          r.newSpecies.map((s) => speciesCard(r, s, `${s.count.toLocaleString()} obs in ${r.year}`)).join('');
         card.style.display = 'block';
       }
 
@@ -2475,7 +2504,7 @@
         document.getElementById('observersSub').textContent =
           `${r.observers.total.toLocaleString()} people contributed observations in this period.`;
         document.getElementById('yrObservers').innerHTML = r.observers.top.map((o) => `
-          <a class="yr-observer" href="https://www.inaturalist.org/people/${escapeHtml(o.user.login)}" target="_blank">
+          <a class="yr-observer" href="${escapeHtml(reviewLink(r, { user_id: o.user.login }))}" target="_blank">
             ${o.user.icon_url ? `<img src="${escapeHtml(o.user.icon_url)}" alt="" />` : ''}
             ${escapeHtml(o.user.login)}
             <small>${(o.observation_count || 0).toLocaleString()} obs</small>
