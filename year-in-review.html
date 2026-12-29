@@ -924,12 +924,39 @@
         margin-top: 14px;
       }
 
+      body.yir-page .yr-rarest-list.many {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        max-height: 580px;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+
+      body.yir-page .yr-rarest-list.many .yr-rarest-name {
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+      }
+
+      body.yir-page .yr-rarest-nophoto {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 110px;
+        height: 110px;
+        border-radius: 12px;
+        border: 2px dashed var(--yr-gold);
+        color: var(--yr-muted);
+        font-size: 0.75rem;
+        flex-shrink: 0;
+      }
+
       body.yir-page .yr-rarest-item {
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 10px;
         text-align: center;
+        color: inherit;
+        text-decoration: none;
       }
 
       body.yir-page .yr-rarest img {
@@ -956,12 +983,7 @@
         color: var(--yr-ink);
       }
 
-      body.yir-page .yr-rarest-name a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      body.yir-page .yr-rarest-name a:hover {
+      body.yir-page .yr-rarest-item:hover .yr-rarest-name {
         color: var(--yr-green-strong);
       }
 
@@ -1314,6 +1336,7 @@
       // Old finds get uploaded too, so "All time" starts well before iNaturalist.
       // The histogram needs an explicit d1: without one it covers only a year.
       const ALL_TIME_START = '1900-01-01';
+      const RAREST_PAGE_CAP = 40; // 40 × 500 = up to 20,000 species checked
       const NEW_SPECIES_CHUNK = 200; // taxon ids per "seen before?" request
 
       let mode = 'user';
@@ -1582,6 +1605,14 @@
           setStatus('Listing species...');
           const speciesInfo = await fetchSpeciesPages(`${base}/species_counts?${subjParam}&verifiable=true&d1=${d1}&d2=${d2}&per_page=500${nameParams}`);
 
+          // That list is the most observed species first, so on big places the
+          // cap drops exactly the rare ones: loadRarest looks for those later.
+          const rarest = {
+            list: speciesInfo.truncated ? [] : rarestOf(speciesInfo.list),
+            exact: !speciesInfo.truncated,
+            loading: speciesInfo.truncated,
+          };
+
           // 6. Species before the range → "new to you" (single-year mode)
           let newSpecies = null;
           let beforeTruncated = false;
@@ -1670,12 +1701,17 @@
             mapGrid = null; // non-essential; the card just stays hidden
           }
 
-          render({
+          const review = {
             subject, mode, year, isAllTime, d1, d2,
             totalObs, researchCount, dayData, prevDayData,
-            species: speciesInfo, newSpecies, beforeTruncated, mosaicObs,
+            species: speciesInfo, rarest, newSpecies, beforeTruncated, mosaicObs,
             idsForOthers, idCategories, helpedYou, youHelped, observers, mapGrid,
-          });
+          };
+          render(review);
+          // Not awaited: it can take a minute, and the rest is ready to read
+          if (rarest.loading) {
+            loadRarest(review, `${base}/species_counts?${subjParam}&verifiable=true&d1=${d1}&d2=${d2}&per_page=500&order=asc${nameParams}`);
+          }
         } catch (error) {
           console.error('Year in Review error:', error);
           showError('yrError', 'Something went wrong (' + error.message + '). The API may be rate-limiting — wait a minute and try again.');
@@ -1697,6 +1733,69 @@
           if (list.length >= total) break;
         }
         return { list, total, truncated: total > list.length };
+      }
+
+      // Every species with a single observation worldwide, or the three rarest
+      // when there are fewer than three of those. Ties show photos first.
+      function rarestOf(list) {
+        const sorted = list
+          .filter((s) => (s.taxon.observations_count || 0) > 0 && s.taxon.rank === 'species')
+          .sort((a, b) =>
+            a.taxon.observations_count - b.taxon.observations_count
+            || Boolean(b.taxon.default_photo) - Boolean(a.taxon.default_photo));
+        const singles = sorted.filter((s) => s.taxon.observations_count === 1).length;
+        return sorted.slice(0, Math.max(3, singles));
+      }
+
+      // Read species least observed here first. A species has at least as many
+      // observations worldwide as here, so once the local count is past 1 every
+      // single has been seen, and once it reaches the third rarest's worldwide
+      // count nothing further down can beat it.
+      async function loadRarest(r, baseUrl) {
+        const byId = new Map(r.species.list.map((s) => [s.taxon.id, s]));
+        let exact = false;
+        try {
+          for (let page = 1; page <= RAREST_PAGE_CAP && !exact; page += 2) {
+            const batch = await Promise.all([page, page + 1].map((p) => fetchJSON(`${baseUrl}&page=${p}`)));
+            if (r !== lastRenderData) return; // another review was generated
+            let reached = 0;
+            let exhausted = false;
+            for (const data of batch) {
+              const results = data.results || [];
+              results.forEach((s) => byId.set(s.taxon.id, s));
+              if (results.length) reached = results[results.length - 1].count;
+              if (results.length < 500) exhausted = true;
+            }
+            const list = rarestOf([...byId.values()]);
+            exact = exhausted || (reached > 1 && list.length >= 3 && list[2].taxon.observations_count <= reached);
+            const first = !r.rarest.list.length;
+            r.rarest = { list, exact, loading: true, checked: Math.min((page + 1) * 500, r.species.total) };
+            if (exact) break;
+            // Redraw once at the start and once at the end, so the list does
+            // not jump while someone is reading it
+            if (first) renderRarest(r);
+            else document.getElementById('rarestSub').textContent = rarestSubText(r);
+            await sleep(700);
+          }
+        } catch (error) {
+          console.error('Rarest finds error:', error);
+        }
+        if (r !== lastRenderData) return;
+        if (!r.rarest.list.length) r.rarest.list = rarestOf(r.species.list);
+        r.rarest.loading = false;
+        renderRarest(r);
+      }
+
+      function rarestSubText(r) {
+        const { list, exact, loading, checked } = r.rarest;
+        const singles = list.filter((s) => s.taxon.observations_count === 1).length;
+        if (loading) {
+          return `Looking for the rarest species: ${(checked || 0).toLocaleString()} of up to ${r.species.total.toLocaleString()} checked${singles ? `, ${singles.toLocaleString()} with only 1 observation worldwide so far` : ''}...`;
+        }
+        const text = singles > 3
+          ? `${singles.toLocaleString()} species with only 1 observation worldwide on iNaturalist.`
+          : `The least-observed species ${r.isAllTime ? 'in this list' : 'of the year'}, by observations worldwide on iNaturalist.`;
+        return text + (exact ? '' : ' Not every species here could be checked, so there may be more.');
       }
 
       function updateUrl(subject, yearVal) {
@@ -2008,37 +2107,26 @@
         });
       });
 
-      // ---- Observation map (UTF grid over a zoom-0 world tile) ----
+      // ---- Observation map (squares over a zoom-0 world tile) ----
       function renderMap(r) {
         const card = document.getElementById('mapCard');
         const g = r.mapGrid;
-        if (!g || !g.grid || !g.keys || !g.data) {
+        if (!g || !g.data) {
           card.style.display = 'none';
           return;
         }
 
-        // Decode the UTF grid: each cell's character maps to a key index;
-        // any resolved key means observations in that cell (same as profile).
+        // Each entry is one map square, with the position of its center. The
+        // grid characters are no good for this: they trace drawn dots, which
+        // spill over into the squares around them.
         const displayGridSize = 32;
-        const utfGridSize = g.grid.length;
-        const groupSize = utfGridSize / displayGridSize;
         const observed = new Set();
-        for (const dataKey of Object.keys(g.data)) {
-          const keyIndex = g.keys.indexOf(dataKey);
-          if (keyIndex <= 0) continue;
-          for (let row = 0; row < utfGridSize; row++) {
-            const gridRow = g.grid[row];
-            if (!gridRow) continue;
-            for (let col = 0; col < gridRow.length; col++) {
-              let id = gridRow.charCodeAt(col);
-              if (id >= 93) id--;
-              if (id >= 35) id--;
-              id -= 32;
-              if (id === keyIndex) {
-                observed.add(`${Math.floor(row / groupSize)},${Math.floor(col / groupSize)}`);
-              }
-            }
-          }
+        for (const { latitude, longitude } of Object.values(g.data)) {
+          if (latitude == null || longitude == null) continue;
+          const sin = Math.sin((latitude * Math.PI) / 180);
+          const row = Math.floor((0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * displayGridSize);
+          const col = Math.floor(((Number(longitude) + 180) / 360) * displayGridSize);
+          observed.add(`${row},${col}`);
         }
 
         if (!observed.size) {
@@ -2384,31 +2472,28 @@
 
       function renderRarest(r) {
         const wrap = document.getElementById('rarestCardWrap');
-        const candidates = r.species.list.filter((s) => (s.taxon.observations_count || 0) > 0 && s.taxon.rank === 'species');
-        if (!candidates.length) {
+        const { list: rarest, loading } = r.rarest;
+        if (!rarest.length && !loading) {
           wrap.style.display = 'none';
           return;
         }
-        const rarest = [...candidates]
-          .sort((a, b) => a.taxon.observations_count - b.taxon.observations_count)
-          .slice(0, 3);
         wrap.className = 'yr-card yr-rarest';
         wrap.style.display = 'block';
         wrap.innerHTML = `
           <div class="yr-rarest-eyebrow">Rarest find${rarest.length !== 1 ? 's' : ''}</div>
-          <div class="yr-card-sub">The least-observed species ${r.isAllTime ? 'in this list' : 'of the year'}, by observations worldwide on iNaturalist.</div>
-          <div class="yr-rarest-list">${rarest.map(({ taxon: t }) => {
+          <div class="yr-card-sub" id="rarestSub">${rarestSubText(r)}</div>
+          <div class="yr-rarest-list${rarest.length > 3 ? ' many' : ''}">${rarest.map(({ taxon: t }) => {
             const photo = t.default_photo?.medium_url;
             const obsCount = t.observations_count;
             return `
-              <div class="yr-rarest-item">
-                ${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(t.name)}" loading="lazy" />` : ''}
+              <a class="yr-rarest-item" href="${escapeHtml(reviewLink(r, { taxon_id: t.id }))}" target="_blank">
+                ${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(t.name)}" loading="lazy" />` : '<div class="yr-rarest-nophoto">No photo</div>'}
                 <div>
-                  <div class="yr-rarest-name"><a href="${escapeHtml(reviewLink(r, { taxon_id: t.id }))}" target="_blank">${escapeHtml(t.preferred_common_name || t.name)}</a></div>
+                  <div class="yr-rarest-name">${escapeHtml(t.preferred_common_name || t.name)}</div>
                   ${t.preferred_common_name ? `<div class="yr-rarest-sci">${escapeHtml(t.name)}</div>` : ''}
                   <div class="yr-rarest-fact">Only ${obsCount.toLocaleString()} observation${obsCount !== 1 ? 's' : ''} worldwide</div>
                 </div>
-              </div>
+              </a>
             `;
           }).join('')}</div>
         `;
