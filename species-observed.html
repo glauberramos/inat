@@ -738,6 +738,7 @@
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       }
     </style>
+    <link rel="stylesheet" href="taxon-exclude.css?v=2" />
       <script src="analytics.js"></script>
   </head>
   <body>
@@ -820,7 +821,8 @@
               <div id="taxonAutocomplete" class="username-autocomplete"></div>
               <input type="hidden" id="taxonId" value="" />
             </div>
-            <div style="display: flex; gap: 8px; align-items: center; flex: 1; min-width: 150px;">
+            <div id="excludeTaxa" class="taxon-exclude-inline"></div>
+            <div style="display: flex; gap: 8px; align-items: center; flex: 1; min-width: min(290px, 100%);">
               <input
                 type="date"
                 id="dateFrom"
@@ -956,6 +958,8 @@
     <script src="constants.js"></script>
     <script src="shared-utils.js?v=9"></script>
     <script src="location-autocomplete.js?v=2"></script>
+    <script src="autocomplete.js?v=2"></script>
+    <script src="taxon-exclude.js?v=2"></script>
     <script>
       const usernameInput = document.getElementById("usernameInput");
       const usernameAutocomplete = document.getElementById(
@@ -970,6 +974,11 @@
       const taxonInput = document.getElementById("taxonInput");
       const taxonAutocomplete = document.getElementById("taxonAutocomplete");
       const taxonIdInput = document.getElementById("taxonId");
+      const excludeTaxa = initTaxonExclude(document.getElementById("excludeTaxa"), {
+        inputId: "excludeTaxonInput",
+        storageKey: "speciesObservedExcludedTaxa",
+        placeholder: "Exclude taxa",
+      });
       const searchButton = document.getElementById("searchButton");
       const loading = document.getElementById("loading");
       const resultsCount = document.getElementById("resultsCount");
@@ -1320,6 +1329,7 @@
         // Get taxon ID if taxon filter is set
         const taxonId = taxonIdInput.value || null;
         const taxonParam = taxonId ? `&taxon_id=${taxonId}` : "";
+        const excludeParam = excludeTaxa.getParams();
 
         // Get date range if set
         const d1 = dateFrom.value;
@@ -1368,7 +1378,7 @@
 
           // Shared query for every species_counts request in this search
           const userParam = userId ? `user_id=${userId}&` : "";
-          const baseParams = `${userParam}verifiable=true${placeParam}${projectParam}${taxonParam}${dateParam}`;
+          const baseParams = `${userParam}verifiable=true${placeParam}${projectParam}${taxonParam}${excludeParam}${dateParam}`;
           currentObsFilter = [
             userId ? `user_id=${userId}` : "",
             placeId ? `place_id=${placeId}` : "",
@@ -1389,7 +1399,7 @@
             document.getElementById("resultsSummary").style.display = "none";
             viewControls.style.display = "none";
             const locationMsg = locationName ? ` in ${locationName}` : "";
-            if (username && !locationMsg && !taxonParam && !dateParam) {
+            if (username && !locationMsg && !taxonParam && !excludeParam && !dateParam) {
               showWelcome("errorMessage", "🌱 No observations yet! Record your first sighting on iNaturalist and your species will show up here.");
             } else {
               const scope = username ? `for this user${locationMsg}` : locationMsg.trim();

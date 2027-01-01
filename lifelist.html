@@ -688,7 +688,8 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="retro-mode.css?v=2" />
+    <link rel="stylesheet" href="taxon-exclude.css?v=2" />
+    <link rel="stylesheet" href="retro-mode.css?v=3" />
       <script src="analytics.js"></script>
   </head>
   <body class="lifelist-page">
@@ -754,6 +755,7 @@
         <input type="hidden" id="taxonId" />
         <div class="autocomplete" id="taxonAutocomplete"></div>
       </div>
+      <div id="excludeTaxa" class="taxon-exclude-inline"></div>
       <select id="languageSelect" class="language-select" style="padding: 10px 15px; border: 2px solid #ddd; border-radius: 5px; font-size: 14px; cursor: pointer;">
         <option value="en" selected>English</option>
         <option value="es">Spanish</option>
@@ -812,6 +814,8 @@
 
     <script src="constants.js"></script>
     <script src="shared-utils.js?v=9"></script>
+    <script src="autocomplete.js?v=2"></script>
+    <script src="taxon-exclude.js?v=2"></script>
     <script>
       let isSearching = false;
       let searchTimeout = null;
@@ -1165,6 +1169,11 @@
       // Taxon autocomplete
       const taxonInput = document.getElementById("taxonInput");
       const taxonIdInput = document.getElementById("taxonId");
+      const excludeTaxa = initTaxonExclude(document.getElementById("excludeTaxa"), {
+        inputId: "excludeTaxonInput",
+        storageKey: "lifelistExcludedTaxa",
+        placeholder: "Exclude taxa",
+      });
       const taxonAutocompleteEl = document.getElementById("taxonAutocomplete");
       const speciesPhotoCheckbox = document.getElementById("speciesPhotoCheckbox");
       let taxonSearchTimeout = null;
@@ -1306,7 +1315,7 @@
         }
       }
 
-      async function getUserSpeciesCounts(username, placeId = null, projectId = null, taxonId = null) {
+      async function getUserSpeciesCounts(username, placeId = null, projectId = null, taxonId = null, excludeParam = "") {
         updateProgress(0, "Fetching species list...", "");
 
         const perPage = 500;
@@ -1324,6 +1333,7 @@
         if (placeId) baseUrl += `&place_id=${placeId}`;
         if (projectId) baseUrl += `&project_id=${projectId}`;
         if (taxonId) baseUrl += `&taxon_id=${taxonId}`;
+        baseUrl += excludeParam;
         if (speciesStatus) baseUrl += `&${speciesStatus}=true`;
 
         // Fetch first page to get total count
@@ -1365,7 +1375,7 @@
           }));
       }
 
-      async function getFirstObservationsBatch(username, taxaMap, onProgress, onFound, placeId = null, projectId = null) {
+      async function getFirstObservationsBatch(username, taxaMap, onProgress, onFound, placeId = null, projectId = null, excludeParam = "") {
         const BATCH_SIZE = 1000;
         const PER_PAGE = 200;
 
@@ -1404,7 +1414,7 @@
             onProgress(results.size, taxaMap.size, apiCalls);
 
             const userParam = username ? `&user_login=${username}` : "";
-            const url = `${API_BASE}/observations?taxon_id=${batchIds.join(",")}&per_page=${PER_PAGE}&page=${page}&order_by=observed_on&order=asc&quality_grade=${qualityGrade}${userParam}${placeParam}${projectParam}`;
+            const url = `${API_BASE}/observations?taxon_id=${batchIds.join(",")}&per_page=${PER_PAGE}&page=${page}&order_by=observed_on&order=asc&quality_grade=${qualityGrade}${userParam}${placeParam}${projectParam}${excludeParam}`;
 
             try {
               const data = await fetchJSON(url);
@@ -1602,6 +1612,7 @@
         let placeId = placeIdInput.value || null;
         const projectId = projectIdInput.value || null;
         const taxonId = taxonIdInput.value || null;
+        const excludeParam = excludeTaxa.getParams();
 
         // The place box can show a name while nothing is picked; never drop that filter silently
         const placeName = placeInput.value.trim();
@@ -1646,10 +1657,10 @@
 
         try {
           // Step 1: Get all species counts for the user (with optional filters)
-          const allSpecies = await getUserSpeciesCounts(username, placeId, projectId, taxonId);
+          const allSpecies = await getUserSpeciesCounts(username, placeId, projectId, taxonId, excludeParam);
 
           if (allSpecies.length === 0) {
-            if (username && !placeId && !projectId && !taxonId) {
+            if (username && !placeId && !projectId && !taxonId && !excludeParam) {
               showWelcome("error", "🌱 No observations yet! Record your first sighting on iNaturalist and your lifelist will start growing here.");
             } else {
               showError("error", username ? "No species found for this user" : "No species found for this place/project");
@@ -1710,7 +1721,8 @@
               addGridItem(itemData, foundCount, true);
             },
             placeId,
-            projectId
+            projectId,
+            excludeParam
           );
 
           // Step 4: Re-sort and re-display with year separators

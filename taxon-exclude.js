@@ -10,8 +10,12 @@
  *   const excludeTaxa = initTaxonExclude(document.getElementById("excludeTaxa"), {
  *     inputId: "excludeTaxonInput", // ties the input to the page's <label>
  *     storageKey: "mypageExcludedTaxa", // optional, remembers the picks
+ *     placeholder: "Exclude taxa", // optional
  *     onChange: (taxa) => {}, // optional
  *   });
+ *
+ * In a flex row of search boxes, use <div id="excludeTaxa" class="taxon-exclude-inline">:
+ * the input sits in the row like the other boxes and the chips wrap onto their own line.
  *   fetch(`${API_BASE}/observations/species_counts?...${excludeTaxa.getParams()}`);
  */
 
@@ -39,13 +43,18 @@ function parseExcludedTaxa(json) {
 }
 
 function initTaxonExclude(container, options = {}) {
-  const { inputId = "", storageKey = null, onChange = null } = options;
+  const {
+    inputId = "",
+    storageKey = null,
+    placeholder = "Search a taxon to exclude...",
+    onChange = null,
+  } = options;
   let taxa = storageKey ? parseExcludedTaxa(localStorage.getItem(storageKey)) : [];
 
   container.classList.add("taxon-exclude");
   container.innerHTML = `
     <div class="taxon-exclude-search">
-      <input type="text" class="taxon-input" placeholder="Search a taxon to exclude..." autocomplete="off" />
+      <input type="text" class="taxon-input" placeholder="${escapeHtml(placeholder)}" autocomplete="off" />
       <div class="taxon-autocomplete"></div>
     </div>
     <div class="taxon-exclude-chips"></div>

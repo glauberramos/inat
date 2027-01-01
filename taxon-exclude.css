@@ -1,5 +1,6 @@
-/* "Exclude taxa" field (taxon-exclude.js). The input and suggestions reuse the
-   .taxon-input / .taxon-autocomplete styles from styles.css and dark-mode.css. */
+/* "Exclude taxa" field (taxon-exclude.js). Self-contained apart from the text
+   input, which takes the page's own look, and the .taxon-* dark colors in
+   dark-mode.css. Load after styles.css and the page's own <style>. */
 
 .taxon-exclude-search {
   position: relative;
@@ -12,6 +13,75 @@
   box-sizing: border-box;
   width: 100%;
   margin: 0;
+}
+
+/* :where() keeps these as easy to theme as the plain .taxon-* rules */
+:where(.taxon-exclude) .taxon-autocomplete {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  background: white;
+  border: 2px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  z-index: 1000;
+}
+
+:where(.taxon-exclude) .taxon-suggestion {
+  padding: 5px 15px;
+  cursor: pointer;
+  text-align: left;
+}
+
+:where(.taxon-exclude) .taxon-suggestion:hover {
+  background-color: #f5f5f5;
+}
+
+:where(.taxon-exclude) .taxon-name {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+:where(.taxon-exclude) .taxon-rank {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Inline variant: input and chips become items of the surrounding flex row */
+.taxon-exclude-inline {
+  display: contents;
+}
+
+.taxon-exclude-inline .taxon-exclude-search {
+  flex: 1;
+  width: auto;
+  min-width: 150px;
+  margin: 0;
+}
+
+.taxon-exclude-inline .taxon-exclude-chips {
+  order: 1;
+  flex-basis: 100%;
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+/* The rows stack into a column here, so keep the chips under their input */
+@media (max-width: 768px) {
+  .taxon-exclude-inline .taxon-exclude-search {
+    flex: none;
+    width: 100%;
+  }
+
+  .taxon-exclude-inline .taxon-exclude-chips {
+    order: 0;
+    flex-basis: auto;
+    width: 100%;
+  }
 }
 
 .taxon-exclude-chips {
@@ -38,7 +108,7 @@
   font-size: 0.88rem;
 }
 
-.taxon-exclude-chip button {
+.taxon-exclude-chips .taxon-exclude-chip button {
   width: 24px;
   height: 24px;
   margin: 0;
@@ -52,7 +122,7 @@
   cursor: pointer;
 }
 
-.taxon-exclude-chip button:hover {
+.taxon-exclude-chips .taxon-exclude-chip button:hover {
   background: rgba(128, 128, 128, 0.25);
 }
 
