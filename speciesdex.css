@@ -671,7 +671,8 @@ body.speciesdex-page .month-checkboxes .advanced-options-checkbox label {
 
 body.speciesdex-page .month-filter-label,
 body.speciesdex-page .date-range-label,
-body.speciesdex-page .my-list-label {
+body.speciesdex-page .my-list-label,
+body.speciesdex-page .exclude-taxa-label {
   display: block;
   margin: 0 0 6px;
   font-family: var(--dex-mono);
@@ -702,6 +703,17 @@ body.speciesdex-page .my-list-selects {
 body.speciesdex-page .my-list-select {
   padding-right: 34px;
   max-width: 100%;
+}
+
+/* "Exclude taxa" field (taxon-exclude.js / .css) in the dex palette */
+body.speciesdex-page .exclude-taxa-container {
+  margin-top: 16px;
+}
+
+html body.speciesdex-page .taxon-exclude-chip {
+  background: var(--dex-green-tint);
+  border: 1.5px solid var(--dex-green);
+  color: var(--dex-ink);
 }
 
 body.speciesdex-page .language-select-container {

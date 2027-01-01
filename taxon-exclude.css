@@ -1,0 +1,74 @@
+/* "Exclude taxa" field (taxon-exclude.js). The input and suggestions reuse the
+   .taxon-input / .taxon-autocomplete styles from styles.css and dark-mode.css. */
+
+.taxon-exclude-search {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.taxon-exclude-search .taxon-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+
+.taxon-exclude-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.taxon-exclude-chips:empty {
+  display: none;
+}
+
+.taxon-exclude-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 12px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #f0f0f0;
+  color: #333;
+  font-size: 0.88rem;
+}
+
+.taxon-exclude-chip button {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.taxon-exclude-chip button:hover {
+  background: rgba(128, 128, 128, 0.25);
+}
+
+html.dark-mode body .taxon-exclude-chip {
+  background: #2d2d2d;
+  border-color: #444;
+  color: #e0e0e0;
+}
+
+/* dark-mode.css paints every button green; keep the remove button plain */
+html.dark-mode body .taxon-exclude-chip button:not(:hover) {
+  background: transparent;
+  color: inherit;
+}
+
+html.dark-mode body .taxon-exclude-chip button:hover {
+  background: rgba(128, 128, 128, 0.35);
+  color: inherit;
+}

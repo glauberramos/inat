@@ -40,6 +40,9 @@ function createAutocomplete(config) {
         const response = await fetch(url);
         const data = await response.json();
 
+        // Text changed (or a pick cleared it) while this was loading
+        if (inputElement.value.trim() !== query) return;
+
         if (data.results && data.results.length > 0) {
           const results = data.results.slice(0, maxResults);
           containerElement.innerHTML = results.map(formatResult).join("");

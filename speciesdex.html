@@ -482,7 +482,8 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="speciesdex.css?v=6" />
+    <link rel="stylesheet" href="taxon-exclude.css" />
+    <link rel="stylesheet" href="speciesdex.css?v=7" />
       <script src="analytics.js"></script>
   </head>
   <body class="speciesdex-page">
@@ -782,6 +783,10 @@
               </span>
             </div>
           </div>
+          <div class="exclude-taxa-container">
+            <label class="exclude-taxa-label" for="excludeTaxonInput">Exclude taxa:</label>
+            <div id="excludeTaxa"></div>
+          </div>
           <div class="my-list-container">
             <label class="my-list-label" for="myListPeriodSelect">Compare with my:</label>
             <div class="my-list-selects">
@@ -844,7 +849,9 @@
     </div>
     <script src="constants.js"></script>
     <script src="shared-utils.js?v=9"></script>
-    <script src="script.js?v=3"></script>
+    <script src="autocomplete.js?v=2"></script>
+    <script src="taxon-exclude.js"></script>
+    <script src="script.js?v=4"></script>
     <script src="search.js?v=3"></script>
     <script src="download.js?v=2"></script>
     <!-- Map Modal -->
