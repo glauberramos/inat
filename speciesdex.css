@@ -359,7 +359,7 @@ html.dark-mode:not(.retro-mode) body.speciesdex-page .checkbox-container {
 }
 
 /* The place name stacks above the buttons here, so keep the sides even */
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   html.dark-mode:not(.retro-mode) body.speciesdex-page .checkbox-container {
     padding: 8px;
   }
