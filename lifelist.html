@@ -1199,14 +1199,12 @@
 
       casualCheckbox.addEventListener("change", () => {
         localStorage.setItem("inatIncludeCasual", casualCheckbox.checked);
-        startSearch();
       });
 
       const speciesOnlyCheckbox = document.getElementById("speciesOnlyCheckbox");
       speciesOnlyCheckbox.checked = localStorage.getItem("lifelistSpeciesOnly") === "true";
       speciesOnlyCheckbox.addEventListener("change", () => {
         localStorage.setItem("lifelistSpeciesOnly", speciesOnlyCheckbox.checked);
-        startSearch();
       });
 
       function updatePhotos() {
