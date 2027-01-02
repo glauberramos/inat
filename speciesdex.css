@@ -671,8 +671,7 @@ body.speciesdex-page .month-checkboxes .advanced-options-checkbox label {
 
 body.speciesdex-page .month-filter-label,
 body.speciesdex-page .date-range-label,
-body.speciesdex-page .my-list-label,
-body.speciesdex-page .exclude-taxa-label {
+body.speciesdex-page .my-list-label {
   display: block;
   margin: 0 0 6px;
   font-family: var(--dex-mono);
@@ -706,10 +705,6 @@ body.speciesdex-page .my-list-select {
 }
 
 /* Include / exclude taxa fields (taxon-filter.js / .css) in the dex palette */
-body.speciesdex-page .exclude-taxa-container {
-  margin-top: 16px;
-}
-
 html body.speciesdex-page .taxon-filter-chip {
   border-width: 1.5px;
   color: var(--dex-ink);
@@ -724,7 +719,8 @@ html body.speciesdex-page .taxon-filter-chip.include {
 @media (min-width: 481px) {
   body.speciesdex-page .search-container .taxon-filter-search {
     flex: none;
-    width: 200px;
+    /* narrow enough for the whole row to fit one line on a laptop */
+    width: 160px;
   }
 
   body.speciesdex-page .search-container .taxon-filter-chips {

@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
     mode: "exclude",
     inputId: "excludeTaxonInput",
     storageKey: "speciesdexExcludedTaxa",
-    placeholder: "Search a taxon to exclude...",
+    placeholder: "Exclude taxa",
   });
   let dateRangePreset = "all";
 
