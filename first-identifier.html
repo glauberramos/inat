@@ -244,7 +244,7 @@
       .species-image {
         display: block;
         width: 100%;
-        aspect-ratio: 3 / 2;
+        aspect-ratio: 1;
         object-fit: cover;
         background: #eee;
       }
@@ -880,7 +880,7 @@
                       imageUrl:
                         identification.observation?.photos?.[0]?.url?.replace(
                           "square",
-                          "small"
+                          "medium"
                         ),
                       firstIdentifier: identification.user?.login,
                     });

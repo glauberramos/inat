@@ -41,14 +41,14 @@
 }
 
 /* Low-res canvas drawn by retro-mode.js, stretched over the card photo.
-   On the lifelist the photo is the 120px strip at the top of the card; the
+   On the lifelist the photo is the square at the top of the card; the
    img underneath keeps its layout box so loading="lazy" still triggers. */
 body.lifelist-page .retro-pixel-canvas {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 120px; /* same as .card-image */
+  aspect-ratio: 1; /* same as .card-image */
   image-rendering: pixelated;
   pointer-events: none;
 }

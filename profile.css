@@ -499,7 +499,7 @@ body.profile-page .top-species-photo {
 
 body.profile-page .top-species-photo img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   object-fit: cover;
   transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
@@ -510,7 +510,7 @@ body.profile-page .top-species-item:hover .top-species-photo img {
 
 body.profile-page .top-species-photo-placeholder {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;

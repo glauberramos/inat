@@ -241,9 +241,11 @@ button:hover {
   color: inherit;
 }
 
+/* Square photos, like iNaturalist's own grids */
 .species-card img {
+  display: block;
   width: 100%;
-  height: 200px;
+  aspect-ratio: 1;
   object-fit: cover;
   border-radius: 7px 7px 0 0px;
 }
@@ -480,10 +482,6 @@ button:hover {
 
   .advanced-actions button {
     width: 100%;
-  }
-
-  .species-card img {
-    height: 150px;
   }
 
   .species-card h3 {

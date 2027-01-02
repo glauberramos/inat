@@ -19,7 +19,7 @@
   // image-rendering: pixelated). Drawing — not reading back — a
   // cross-origin image is allowed, so this works for every photo host.
   const PIXEL_WIDTH = 130; // internal resolution; smaller = chunkier
-  const PIXEL_HEIGHT = 98; // 4:3, matching the card photo box
+  const PIXEL_HEIGHT = 130; // square, matching the card photo box
 
   function drawPixelated(img, canvas) {
     const w = img.naturalWidth;
@@ -28,7 +28,7 @@
     canvas.width = PIXEL_WIDTH;
     canvas.height = PIXEL_HEIGHT;
     const ctx = canvas.getContext("2d");
-    // crop the source to 4:3 like object-fit: cover
+    // crop the source to a square like object-fit: cover
     const scale = Math.max(PIXEL_WIDTH / w, PIXEL_HEIGHT / h);
     const sw = PIXEL_WIDTH / scale;
     const sh = PIXEL_HEIGHT / scale;
