@@ -90,15 +90,13 @@
     <style>
       @media (max-width: 480px) {
         .place-search-container,
-        .username-search-container,
-        .taxon-search-container {
+        .username-search-container {
           width: 100%;
           display: block;
         }
 
         .place-search-container input,
-        .username-search-container input,
-        .taxon-search-container input {
+        .username-search-container input {
           width: 100%;
           margin-right: 0;
         }
@@ -482,8 +480,8 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="taxon-exclude.css?v=2" />
-    <link rel="stylesheet" href="speciesdex.css?v=7" />
+    <link rel="stylesheet" href="taxon-filter.css" />
+    <link rel="stylesheet" href="speciesdex.css?v=8" />
       <script src="analytics.js"></script>
   </head>
   <body class="speciesdex-page">
@@ -525,17 +523,7 @@
           </p>
         </div>
         <div class="search-container">
-          <div class="taxon-search-container">
-            <input
-              type="text"
-              id="taxonInput"
-              class="taxon-input"
-              placeholder="All Species"
-              autocomplete="off"
-            />
-            <div id="taxonAutocomplete" class="taxon-autocomplete"></div>
-            <input type="hidden" id="taxonIdHidden" value="" />
-          </div>
+          <div id="includeTaxa" class="taxon-filter-inline"></div>
           <div class="place-search-wrapper">
             <div class="place-search-container">
               <input
@@ -850,10 +838,10 @@
     <script src="constants.js"></script>
     <script src="shared-utils.js?v=9"></script>
     <script src="autocomplete.js?v=2"></script>
-    <script src="taxon-exclude.js?v=2"></script>
-    <script src="script.js?v=4"></script>
+    <script src="taxon-filter.js"></script>
+    <script src="script.js?v=5"></script>
     <script src="search.js?v=3"></script>
-    <script src="download.js?v=2"></script>
+    <script src="download.js?v=3"></script>
     <!-- Map Modal -->
     <div class="map-modal" id="mapModal">
       <div class="map-modal-content">

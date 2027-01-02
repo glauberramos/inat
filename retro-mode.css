@@ -427,7 +427,7 @@ html.retro-mode body.lifelist-page .feedback-button:hover {
   transform: none;
 }
 
-/* "Exclude taxa" field (taxon-exclude.js) */
+/* Include / exclude taxa fields (taxon-filter.js) */
 html.retro-mode body.lifelist-page .taxon-autocomplete {
   background: var(--rx-surface);
   border: 2px solid var(--rx-ink);
@@ -450,15 +450,19 @@ html.retro-mode body.lifelist-page .taxon-suggestion .taxon-rank {
   color: var(--rx-muted);
 }
 
-html.retro-mode body.lifelist-page .taxon-exclude-chip {
+html.retro-mode body.lifelist-page .taxon-filter-chip {
   background: var(--rx-green-tint);
   border: 2px solid var(--rx-ink);
   border-radius: 0;
   color: var(--rx-ink);
 }
 
-html.retro-mode body.lifelist-page .taxon-exclude-chip button,
-html.retro-mode body.lifelist-page .taxon-exclude-chip button:hover {
+html.retro-mode body.lifelist-page .taxon-filter-chip.exclude {
+  background: var(--rx-surface-2);
+}
+
+html.retro-mode body.lifelist-page .taxon-filter-chip button,
+html.retro-mode body.lifelist-page .taxon-filter-chip button:hover {
   background: transparent;
   border: none;
   box-shadow: none;

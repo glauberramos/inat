@@ -755,7 +755,7 @@
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       }
     </style>
-    <link rel="stylesheet" href="taxon-exclude.css?v=2" />
+    <link rel="stylesheet" href="taxon-filter.css" />
       <script src="analytics.js"></script>
   </head>
   <body>
@@ -827,18 +827,8 @@
               <input type="hidden" id="placeId" value="" />
               <input type="hidden" id="projectId" value="" />
             </div>
-            <div class="username-search-container" style="flex: 1; min-width: 150px;">
-              <input
-                type="text"
-                id="taxonInput"
-                placeholder="Filter by taxon (optional)"
-                autocomplete="off"
-                style="width: 100%"
-              />
-              <div id="taxonAutocomplete" class="username-autocomplete"></div>
-              <input type="hidden" id="taxonId" value="" />
-            </div>
-            <div id="excludeTaxa" class="taxon-exclude-inline"></div>
+            <div id="includeTaxa" class="taxon-filter-inline"></div>
+            <div id="excludeTaxa" class="taxon-filter-inline"></div>
             <div style="display: flex; gap: 8px; align-items: center; flex: 1; min-width: min(290px, 100%);">
               <input
                 type="date"
@@ -982,7 +972,7 @@
     <script src="shared-utils.js?v=9"></script>
     <script src="location-autocomplete.js?v=2"></script>
     <script src="autocomplete.js?v=2"></script>
-    <script src="taxon-exclude.js?v=2"></script>
+    <script src="taxon-filter.js"></script>
     <script>
       const usernameInput = document.getElementById("usernameInput");
       const usernameAutocomplete = document.getElementById(
@@ -994,10 +984,15 @@
       );
       const placeIdInput = document.getElementById("placeId");
       const projectIdInput = document.getElementById("projectId");
+      const includeTaxa = initTaxonFilter(document.getElementById("includeTaxa"), {
+        mode: "include",
+        inputId: "taxonInput",
+        storageKey: "observationsTaxa",
+        placeholder: "Filter by taxa",
+      });
       const taxonInput = document.getElementById("taxonInput");
-      const taxonAutocomplete = document.getElementById("taxonAutocomplete");
-      const taxonIdInput = document.getElementById("taxonId");
-      const excludeTaxa = initTaxonExclude(document.getElementById("excludeTaxa"), {
+      const excludeTaxa = initTaxonFilter(document.getElementById("excludeTaxa"), {
+        mode: "exclude",
         inputId: "excludeTaxonInput",
         storageKey: "observationsExcludedTaxa",
         placeholder: "Exclude taxa",
@@ -1156,78 +1151,6 @@
         ) {
           usernameAutocomplete.style.display = "none";
         }
-        if (
-          !taxonInput.contains(e.target) &&
-          !taxonAutocomplete.contains(e.target)
-        ) {
-          taxonAutocomplete.style.display = "none";
-        }
-      });
-
-      // Taxon autocomplete
-      let taxonSearchTimeout = null;
-
-      taxonInput.addEventListener("input", (e) => {
-        clearTimeout(taxonSearchTimeout);
-        const query = e.target.value.trim();
-
-        // Clear taxon ID when user types
-        taxonIdInput.value = "";
-
-        if (query.length < 2) {
-          taxonAutocomplete.innerHTML = "";
-          taxonAutocomplete.style.display = "none";
-          return;
-        }
-
-        taxonSearchTimeout = setTimeout(async () => {
-          try {
-            const response = await fetch(
-              `${API_BASE}/taxa/autocomplete?q=${encodeURIComponent(
-                query
-              )}&per_page=10`
-            );
-            const data = await response.json();
-
-            if (data.results && data.results.length > 0) {
-              taxonAutocomplete.innerHTML = data.results
-                .map(
-                  (taxon) => `
-                  <div class="username-suggestion" data-taxon-id="${
-                    taxon.id
-                  }" data-taxon-name="${escapeHtml(taxon.name)}">
-                    <div class="username-name">${
-                      escapeHtml(taxon.preferred_common_name || taxon.name)
-                    }</div>
-                    <div class="username-info">${escapeHtml(taxon.rank)}${
-                    taxon.preferred_common_name ? ` - ${escapeHtml(taxon.name)}` : ""
-                  }</div>
-                  </div>
-                `
-                )
-                .join("");
-              taxonAutocomplete.style.display = "block";
-
-              document
-                .querySelectorAll("#taxonAutocomplete .username-suggestion")
-                .forEach((item) => {
-                  item.addEventListener("click", () => {
-                    taxonInput.value = item.dataset.taxonName;
-                    taxonIdInput.value = item.dataset.taxonId;
-                    taxonAutocomplete.innerHTML = "";
-                    taxonAutocomplete.style.display = "none";
-                  });
-                });
-            } else {
-              taxonAutocomplete.innerHTML = "";
-              taxonAutocomplete.style.display = "none";
-            }
-          } catch (error) {
-            console.error("Error fetching taxa:", error);
-            taxonAutocomplete.innerHTML = "";
-            taxonAutocomplete.style.display = "none";
-          }
-        }, 300);
       });
 
       searchButton.addEventListener("click", search);
@@ -1328,7 +1251,7 @@
           }
           placeIdInput.value = placeId;
         }
-        if (taxonInput.value.trim() && !taxonIdInput.value) {
+        if (taxonInput.value.trim()) {
           failSearch("Please pick the taxon from the suggestions list.");
           return;
         }
@@ -1349,7 +1272,7 @@
           (username ? `&user_id=${encodeURIComponent(username)}` : "") +
           (placeId ? `&place_id=${placeId}` : "") +
           (projectId ? `&project_id=${projectId}` : "") +
-          (taxonIdInput.value ? `&taxon_id=${taxonIdInput.value}` : "") +
+          includeTaxa.getParams() +
           excludeTaxa.getParams() +
           (dateFrom.value ? `&d1=${dateFrom.value}&d2=${dateTo.value}` : "");
         currentSearch = {

@@ -705,15 +705,33 @@ body.speciesdex-page .my-list-select {
   max-width: 100%;
 }
 
-/* "Exclude taxa" field (taxon-exclude.js / .css) in the dex palette */
+/* Include / exclude taxa fields (taxon-filter.js / .css) in the dex palette */
 body.speciesdex-page .exclude-taxa-container {
   margin-top: 16px;
 }
 
-html body.speciesdex-page .taxon-exclude-chip {
-  background: var(--dex-green-tint);
-  border: 1.5px solid var(--dex-green);
+html body.speciesdex-page .taxon-filter-chip {
+  border-width: 1.5px;
   color: var(--dex-ink);
+}
+
+html body.speciesdex-page .taxon-filter-chip.include {
+  background: var(--dex-green-tint);
+  border-color: var(--dex-green);
+}
+
+/* The main search row wraps instead of stacking until 480px */
+@media (min-width: 481px) {
+  body.speciesdex-page .search-container .taxon-filter-search {
+    flex: none;
+    width: 200px;
+  }
+
+  body.speciesdex-page .search-container .taxon-filter-chips {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
 }
 
 body.speciesdex-page .language-select-container {

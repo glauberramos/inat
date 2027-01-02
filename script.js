@@ -2,9 +2,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const placeNameInput = document.getElementById("placeNameInput");
   const placeIdInput = document.getElementById("placeIdInput");
   const usernameInput = document.getElementById("usernameInput");
-  const taxonInput = document.getElementById("taxonInput");
-  const taxonAutocomplete = document.getElementById("taxonAutocomplete");
-  const taxonIdHidden = document.getElementById("taxonIdHidden");
   const searchButton = document.getElementById("searchButton");
   const speciesGrid = document.getElementById("speciesGrid");
   const loading = document.getElementById("loading");
@@ -33,17 +30,53 @@ document.addEventListener("DOMContentLoaded", function () {
   const myListPeriodSelect = document.getElementById("myListPeriodSelect");
   const myListPlaceSelect = document.getElementById("myListPlaceSelect");
   const observedPeriod = document.getElementById("observedPeriod");
-  const excludeTaxa = initTaxonExclude(document.getElementById("excludeTaxa"), {
+  // Carry over the single taxon remembered before several could be picked
+  const oldTaxonId = Number(localStorage.getItem("inatTaxonId"));
+  const oldTaxonName = localStorage.getItem("inatTaxonName");
+  if (oldTaxonId && oldTaxonName && !localStorage.getItem("speciesdexTaxa")) {
+    localStorage.setItem(
+      "speciesdexTaxa",
+      JSON.stringify([{ id: oldTaxonId, name: oldTaxonName }])
+    );
+  }
+  localStorage.removeItem("inatTaxonId");
+  localStorage.removeItem("inatTaxonName");
+
+  const popularTaxa = [
+    { id: 1, name: "Animals", rank: "Kingdom" },
+    { id: 355675, name: "Vertebrates", rank: "Subphylum" },
+    { id: 3, name: "Birds", rank: "Class" },
+    { id: 40151, name: "Mammals", rank: "Class" },
+    { id: 26036, name: "Reptiles", rank: "Class" },
+    { id: 20978, name: "Amphibians", rank: "Class" },
+    { id: 47178, name: "Fish", rank: "Superclass" },
+    { id: 47158, name: "Insects", rank: "Class" },
+    { id: 47157, name: "Butterflies and Moths", rank: "Order" },
+    { id: 47208, name: "Beetles", rank: "Order" },
+    { id: 47119, name: "Arachnids", rank: "Class" },
+    { id: 47115, name: "Mollusks", rank: "Phylum" },
+    { id: 47126, name: "Plants", rank: "Kingdom" },
+    { id: 47170, name: "Fungi", rank: "Kingdom" },
+  ];
+  const includeTaxa = initTaxonFilter(document.getElementById("includeTaxa"), {
+    mode: "include",
+    inputId: "taxonInput",
+    storageKey: "speciesdexTaxa",
+    placeholder: "All Species",
+    popularTaxa,
+  });
+  const excludeTaxa = initTaxonFilter(document.getElementById("excludeTaxa"), {
+    mode: "exclude",
     inputId: "excludeTaxonInput",
     storageKey: "speciesdexExcludedTaxa",
+    placeholder: "Search a taxon to exclude...",
   });
   let dateRangePreset = "all";
 
-  // Load saved username, place ID, taxon, and limit preference from localStorage
+  // Load saved username, place ID, and limit preference from localStorage
   const savedUsername = localStorage.getItem("inatUsername");
   const savedPlaceId = localStorage.getItem("inatPlaceId");
   const savedPlaceName = localStorage.getItem("inatPlaceName");
-  const savedTaxon = localStorage.getItem("inatTaxonId");
   const savedLimit = localStorage.getItem("inatLimit");
   const savedProject = localStorage.getItem("inatProject");
 
@@ -69,14 +102,6 @@ document.addEventListener("DOMContentLoaded", function () {
   } else if (savedPlaceId && savedPlaceName) {
     placeIdInput.value = savedPlaceId;
     placeNameInput.value = savedPlaceName;
-  }
-
-  if (savedTaxon && savedTaxon !== "all") {
-    taxonIdHidden.value = savedTaxon;
-    const savedTaxonName = localStorage.getItem("inatTaxonName");
-    if (savedTaxonName) {
-      taxonInput.value = savedTaxonName;
-    }
   }
 
   if (savedLimit) {
@@ -121,120 +146,6 @@ document.addEventListener("DOMContentLoaded", function () {
       if (mapBoundsInput) mapBoundsInput.value = "";
       updateUrlWithPlace(null, null);
       updateLocationName();
-    }
-  });
-
-  // Predefined popular taxons
-  const predefinedTaxons = [
-    { id: "", name: "All Species", rank: "" },
-    { id: "1", name: "Animals", rank: "Kingdom" },
-    { id: "355675", name: "Vertebrates", rank: "Subphylum" },
-    { id: "3", name: "Birds", rank: "Class" },
-    { id: "40151", name: "Mammals", rank: "Class" },
-    { id: "26036", name: "Reptiles", rank: "Class" },
-    { id: "20978", name: "Amphibians", rank: "Class" },
-    { id: "47178", name: "Fish", rank: "Superclass" },
-    { id: "47158", name: "Insects", rank: "Class" },
-    { id: "47157", name: "Butterflies and Moths", rank: "Order" },
-    { id: "47208", name: "Beetles", rank: "Order" },
-    { id: "47119", name: "Arachnids", rank: "Class" },
-    { id: "47115", name: "Mollusks", rank: "Phylum" },
-    { id: "47126", name: "Plants", rank: "Kingdom" },
-    { id: "47170", name: "Fungi", rank: "Kingdom" },
-  ];
-
-  let taxonSearchTimeout;
-
-  function showPredefinedTaxons() {
-    taxonAutocomplete.innerHTML = predefinedTaxons
-      .map(
-        (taxon) => `
-        <div class="taxon-suggestion" data-id="${taxon.id}" data-name="${taxon.name}">
-          <div class="taxon-name">${taxon.name}</div>
-          <div class="taxon-rank">${taxon.rank || "All taxa"}</div>
-        </div>
-      `
-      )
-      .join("");
-    taxonAutocomplete.classList.add("active");
-    attachTaxonClickHandlers();
-  }
-
-  function attachTaxonClickHandlers() {
-    taxonAutocomplete.querySelectorAll(".taxon-suggestion").forEach((item) => {
-      item.addEventListener("click", () => {
-        const id = item.dataset.id;
-        const name = item.dataset.name;
-        taxonInput.value = id ? name : "";
-        taxonIdHidden.value = id;
-        if (id) {
-          localStorage.setItem("inatTaxonId", id);
-          localStorage.setItem("inatTaxonName", name);
-        } else {
-          localStorage.removeItem("inatTaxonId");
-          localStorage.removeItem("inatTaxonName");
-        }
-        taxonAutocomplete.classList.remove("active");
-      });
-    });
-  }
-
-  taxonInput.addEventListener("focus", () => {
-    if (!taxonInput.value.trim()) {
-      showPredefinedTaxons();
-    }
-  });
-
-  taxonInput.addEventListener("input", (e) => {
-    clearTimeout(taxonSearchTimeout);
-    const query = e.target.value.trim();
-
-    // Clear taxon ID when input changes
-    taxonIdHidden.value = "";
-
-    if (!query) {
-      showPredefinedTaxons();
-      return;
-    }
-
-    if (query.length < 2) {
-      taxonAutocomplete.classList.remove("active");
-      return;
-    }
-
-    taxonSearchTimeout = setTimeout(async () => {
-      try {
-        const response = await fetch(
-          `${API_BASE}/taxa/autocomplete?q=${encodeURIComponent(query)}&per_page=10`
-        );
-        const data = await response.json();
-
-        if (data.results && data.results.length > 0) {
-          taxonAutocomplete.innerHTML = data.results
-            .map(
-              (taxon) => `
-              <div class="taxon-suggestion" data-id="${taxon.id}" data-name="${escapeHtml(taxon.preferred_common_name || taxon.name)}">
-                <div class="taxon-name">${escapeHtml(taxon.preferred_common_name || taxon.name)}</div>
-                <div class="taxon-rank">${escapeHtml(taxon.name)} · ${escapeHtml(taxon.rank)}</div>
-              </div>
-            `
-            )
-            .join("");
-          taxonAutocomplete.classList.add("active");
-          attachTaxonClickHandlers();
-        } else {
-          taxonAutocomplete.classList.remove("active");
-        }
-      } catch (error) {
-        console.error("Error searching taxons:", error);
-      }
-    }, 300);
-  });
-
-  // Hide taxon autocomplete when clicking outside
-  document.addEventListener("click", (e) => {
-    if (!taxonInput.contains(e.target) && !taxonAutocomplete.contains(e.target)) {
-      taxonAutocomplete.classList.remove("active");
     }
   });
 
@@ -438,7 +349,7 @@ document.addEventListener("DOMContentLoaded", function () {
   async function searchEspecies() {
     let placeId = placeIdInput.value.trim();
     const username = usernameInput.value.trim();
-    let taxonId = taxonIdHidden.value || "all";
+    const taxonParam = includeTaxa.getParams();
 
     // Check for map bounds selection
     let mapBounds = null;
@@ -471,18 +382,21 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       loading.style.display = "block";
       speciesGrid.innerHTML = "";
+      // download.js names the report after the taxa that were searched
+      speciesGrid.dataset.taxa = includeTaxa.getNames();
       updateStatus(0, 0); // Reset status
       if (observedPeriod) {
-        observedPeriod.textContent = [describeMyList(), excludeTaxa.describe()]
+        const excluded = excludeTaxa.getNames();
+        observedPeriod.textContent = [describeMyList(), excluded && `Excluding ${excluded}`]
           .filter(Boolean)
           .join(" · ");
       }
 
       // First, get the user's observations
-      const userObservations = await getUserObservations(username, placeId, taxonId, mapBounds);
+      const userObservations = await getUserObservations(username, placeId, taxonParam, mapBounds);
 
       // Then get the top species for the place
-      const topSpecies = await getTopSpecies(placeId, taxonId, mapBounds);
+      const topSpecies = await getTopSpecies(placeId, taxonParam, mapBounds);
 
       // Display the species
       displaySpecies(topSpecies, userObservations);
@@ -507,8 +421,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  async function getUserObservations(username, placeId, taxonId, mapBounds) {
-    const taxonParam = taxonId === "all" ? "" : `&taxon_id=${taxonId}`;
+  async function getUserObservations(username, placeId, taxonParam, mapBounds) {
     const captiveParam = wildCheckbox && wildCheckbox.checked ? "&captive=false" : "";
     const researchGrade =
       researchGradeCheckbox && researchGradeCheckbox.checked ? "&quality_grade=research" : "";
@@ -552,8 +465,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return allObservationIds;
   }
 
-  async function getTopSpecies(placeId, taxonId, mapBounds) {
-    const taxonParam = taxonId === "all" ? "" : `&taxon_id=${taxonId}`;
+  async function getTopSpecies(placeId, taxonParam, mapBounds) {
     const captiveParam = wildCheckbox && wildCheckbox.checked ? "&captive=false" : "";
     const researchGrade =
       researchGradeCheckbox && researchGradeCheckbox.checked ? "&quality_grade=research" : "";

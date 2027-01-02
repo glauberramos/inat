@@ -1,22 +1,22 @@
-/* "Exclude taxa" field (taxon-exclude.js). Self-contained apart from the text
+/* Include / exclude taxa fields (taxon-filter.js). Self-contained apart from the text
    input, which takes the page's own look, and the .taxon-* dark colors in
    dark-mode.css. Load after styles.css and the page's own <style>. */
 
-.taxon-exclude-search {
+.taxon-filter-search {
   position: relative;
   width: 280px;
   max-width: 100%;
   margin: 0 auto;
 }
 
-.taxon-exclude-search .taxon-input {
+.taxon-filter-search .taxon-input {
   box-sizing: border-box;
   width: 100%;
   margin: 0;
 }
 
 /* :where() keeps these as easy to theme as the plain .taxon-* rules */
-:where(.taxon-exclude) .taxon-autocomplete {
+:where(.taxon-filter) .taxon-autocomplete {
   position: absolute;
   top: 100%;
   left: 0;
@@ -31,39 +31,39 @@
   z-index: 1000;
 }
 
-:where(.taxon-exclude) .taxon-suggestion {
+:where(.taxon-filter) .taxon-suggestion {
   padding: 5px 15px;
   cursor: pointer;
   text-align: left;
 }
 
-:where(.taxon-exclude) .taxon-suggestion:hover {
+:where(.taxon-filter) .taxon-suggestion:hover {
   background-color: #f5f5f5;
 }
 
-:where(.taxon-exclude) .taxon-name {
+:where(.taxon-filter) .taxon-name {
   font-weight: 500;
   color: #2c3e50;
 }
 
-:where(.taxon-exclude) .taxon-rank {
+:where(.taxon-filter) .taxon-rank {
   font-size: 0.85rem;
   color: #666;
 }
 
 /* Inline variant: input and chips become items of the surrounding flex row */
-.taxon-exclude-inline {
+.taxon-filter-inline {
   display: contents;
 }
 
-.taxon-exclude-inline .taxon-exclude-search {
+.taxon-filter-inline .taxon-filter-search {
   flex: 1;
   width: auto;
   min-width: 150px;
   margin: 0;
 }
 
-.taxon-exclude-inline .taxon-exclude-chips {
+.taxon-filter-inline .taxon-filter-chips {
   order: 1;
   flex-basis: 100%;
   justify-content: flex-start;
@@ -72,19 +72,19 @@
 
 /* The rows stack into a column here, so keep the chips under their input */
 @media (max-width: 768px) {
-  .taxon-exclude-inline .taxon-exclude-search {
+  .taxon-filter-inline .taxon-filter-search {
     flex: none;
     width: 100%;
   }
 
-  .taxon-exclude-inline .taxon-exclude-chips {
+  .taxon-filter-inline .taxon-filter-chips {
     order: 0;
     flex-basis: auto;
     width: 100%;
   }
 }
 
-.taxon-exclude-chips {
+.taxon-filter-chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -92,23 +92,38 @@
   margin-top: 8px;
 }
 
-.taxon-exclude-chips:empty {
+.taxon-filter-chips:empty {
   display: none;
 }
 
-.taxon-exclude-chip {
+.taxon-filter-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px 6px 4px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid #74ac00;
   border-radius: 999px;
-  background: #f0f0f0;
+  background: #eef4dc;
   color: #333;
   font-size: 0.88rem;
 }
 
-.taxon-exclude-chips .taxon-exclude-chip button {
+/* A sign as well as a color, so the two kinds never depend on color alone */
+.taxon-filter-chip::before {
+  content: "+";
+  font-weight: 700;
+}
+
+.taxon-filter-chip.exclude {
+  border-color: #d9796b;
+  background: #fbe9e6;
+}
+
+.taxon-filter-chip.exclude::before {
+  content: "−";
+}
+
+.taxon-filter-chips .taxon-filter-chip button {
   width: 24px;
   height: 24px;
   margin: 0;
@@ -122,23 +137,26 @@
   cursor: pointer;
 }
 
-.taxon-exclude-chips .taxon-exclude-chip button:hover {
+.taxon-filter-chips .taxon-filter-chip button:hover {
   background: rgba(128, 128, 128, 0.25);
 }
 
-html.dark-mode body .taxon-exclude-chip {
-  background: #2d2d2d;
-  border-color: #444;
+html.dark-mode body .taxon-filter-chip {
+  background: #2b3520;
   color: #e0e0e0;
 }
 
+html.dark-mode body .taxon-filter-chip.exclude {
+  background: #43241f;
+}
+
 /* dark-mode.css paints every button green; keep the remove button plain */
-html.dark-mode body .taxon-exclude-chip button:not(:hover) {
+html.dark-mode body .taxon-filter-chip button:not(:hover) {
   background: transparent;
   color: inherit;
 }
 
-html.dark-mode body .taxon-exclude-chip button:hover {
+html.dark-mode body .taxon-filter-chip button:hover {
   background: rgba(128, 128, 128, 0.35);
   color: inherit;
 }

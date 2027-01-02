@@ -74,11 +74,14 @@ const sharedGlobals = {
   initProjectAutocomplete: "readonly",
   initAutocompleteClickOutside: "readonly",
   initLocationAutocomplete: "readonly",
-  // taxon-exclude.js
-  buildExcludeTaxaParams: "readonly",
-  describeExcludedTaxa: "readonly",
-  parseExcludedTaxa: "readonly",
-  initTaxonExclude: "readonly",
+  // taxon-filter.js
+  TAXON_FILTER_MODES: "readonly",
+  buildTaxonFilterParams: "readonly",
+  taxonFilterNames: "readonly",
+  parseSavedTaxa: "readonly",
+  parseUrlTaxa: "readonly",
+  updateUrlWithTaxa: "readonly",
+  initTaxonFilter: "readonly",
   // calendar-modal.js / download.js / widgets
   initCalendarModal: "readonly",
   // bird-stickers-data.js / mammal-stickers-data.js / sticker-collage.js
@@ -186,7 +189,7 @@ module.exports = [
       "notifications.js",
       "autocomplete.js",
       "location-autocomplete.js",
-      "taxon-exclude.js",
+      "taxon-filter.js",
       "calendar-modal.js",
       "bird-stickers-data.js",
       "mammal-stickers-data.js",

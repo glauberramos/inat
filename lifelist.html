@@ -688,8 +688,8 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="taxon-exclude.css?v=2" />
-    <link rel="stylesheet" href="retro-mode.css?v=3" />
+    <link rel="stylesheet" href="taxon-filter.css" />
+    <link rel="stylesheet" href="retro-mode.css?v=4" />
       <script src="analytics.js"></script>
   </head>
   <body class="lifelist-page">
@@ -745,17 +745,8 @@
         <input type="hidden" id="projectId" />
         <div class="autocomplete" id="placeAutocomplete"></div>
       </div>
-      <div class="input-wrapper">
-        <input
-          type="text"
-          id="taxonInput"
-          placeholder="Filter by taxon (optional)"
-          autocomplete="off"
-        />
-        <input type="hidden" id="taxonId" />
-        <div class="autocomplete" id="taxonAutocomplete"></div>
-      </div>
-      <div id="excludeTaxa" class="taxon-exclude-inline"></div>
+      <div id="includeTaxa" class="taxon-filter-inline"></div>
+      <div id="excludeTaxa" class="taxon-filter-inline"></div>
       <select id="languageSelect" class="language-select" style="padding: 10px 15px; border: 2px solid #ddd; border-radius: 5px; font-size: 14px; cursor: pointer;">
         <option value="en" selected>English</option>
         <option value="es">Spanish</option>
@@ -815,7 +806,7 @@
     <script src="constants.js"></script>
     <script src="shared-utils.js?v=9"></script>
     <script src="autocomplete.js?v=2"></script>
-    <script src="taxon-exclude.js?v=2"></script>
+    <script src="taxon-filter.js"></script>
     <script>
       let isSearching = false;
       let searchTimeout = null;
@@ -1021,12 +1012,6 @@
         ) {
           placeAutocompleteEl.classList.remove("active");
         }
-        if (
-          !taxonInput.contains(e.target) &&
-          !taxonAutocompleteEl.contains(e.target)
-        ) {
-          taxonAutocompleteEl.classList.remove("active");
-        }
       });
 
       // Place/Project autocomplete
@@ -1166,24 +1151,26 @@
         }
       }
 
-      // Taxon autocomplete
-      const taxonInput = document.getElementById("taxonInput");
-      const taxonIdInput = document.getElementById("taxonId");
-      const excludeTaxa = initTaxonExclude(document.getElementById("excludeTaxa"), {
+      // Taxon filters
+      const includeTaxa = initTaxonFilter(document.getElementById("includeTaxa"), {
+        mode: "include",
+        inputId: "taxonInput",
+        storageKey: "lifelistTaxa",
+        placeholder: "Filter by taxa",
+        onChange: updateUrlWithTaxa,
+      });
+      const excludeTaxa = initTaxonFilter(document.getElementById("excludeTaxa"), {
+        mode: "exclude",
         inputId: "excludeTaxonInput",
         storageKey: "lifelistExcludedTaxa",
         placeholder: "Exclude taxa",
       });
-      const taxonAutocompleteEl = document.getElementById("taxonAutocomplete");
       const speciesPhotoCheckbox = document.getElementById("speciesPhotoCheckbox");
-      let taxonSearchTimeout = null;
 
-      // Load taxon from URL parameter
-      const urlTaxonId = urlParams.get("taxon_id");
-      const urlTaxonName = urlParams.get("taxon");
-      if (urlTaxonId && urlTaxonName) {
-        taxonIdInput.value = urlTaxonId;
-        taxonInput.value = urlTaxonName;
+      // Taxa in the URL win over the remembered ones
+      const urlTaxa = parseUrlTaxa(urlParams.get("taxon_id"), urlParams.get("taxon"));
+      if (urlTaxa.length > 0) {
+        includeTaxa.setTaxa(urlTaxa);
       }
 
       // Load checkbox states from localStorage
@@ -1257,65 +1244,7 @@
         });
       }
 
-      taxonInput.addEventListener("input", (e) => {
-        clearTimeout(taxonSearchTimeout);
-        const query = e.target.value.trim();
-
-        if (query.length < 2) {
-          taxonAutocompleteEl.innerHTML = "";
-          taxonAutocompleteEl.classList.remove("active");
-          // Clear taxon ID and URL if input is cleared
-          if (query.length === 0) {
-            taxonIdInput.value = "";
-            updateUrlWithTaxon(null, null);
-          }
-          return;
-        }
-
-        taxonSearchTimeout = setTimeout(() => searchTaxons(query), 300);
-      });
-
-      async function searchTaxons(query) {
-        try {
-          const response = await fetch(
-            `${API_BASE}/taxa/autocomplete?q=${encodeURIComponent(query)}&per_page=10&rank=kingdom,phylum,subphylum,class,subclass,order,suborder,family,subfamily,tribe,subtribe,genus,subgenus`
-          );
-          const data = await response.json();
-
-          if (data.results && data.results.length > 0) {
-            taxonAutocompleteEl.innerHTML = data.results
-              .map(
-                (taxon) => `
-              <div class="autocomplete-item" data-id="${taxon.id}" data-name="${escapeHtml(taxon.name)}">
-                <div class="autocomplete-name">${escapeHtml(taxon.preferred_common_name || taxon.name)}</div>
-                <div class="autocomplete-rank">${escapeHtml(taxon.rank)}${taxon.preferred_common_name ? ` - ${escapeHtml(taxon.name)}` : ""}</div>
-              </div>
-            `
-              )
-              .join("");
-
-            taxonAutocompleteEl
-              .querySelectorAll(".autocomplete-item")
-              .forEach((item) => {
-                item.addEventListener("click", () => {
-                  taxonInput.value = item.dataset.name;
-                  taxonIdInput.value = item.dataset.id;
-                  updateUrlWithTaxon(item.dataset.id, item.dataset.name);
-                  taxonAutocompleteEl.classList.remove("active");
-                });
-              });
-
-            taxonAutocompleteEl.classList.add("active");
-          } else {
-            taxonAutocompleteEl.innerHTML = "";
-            taxonAutocompleteEl.classList.remove("active");
-          }
-        } catch (error) {
-          console.error("Error searching taxa:", error);
-        }
-      }
-
-      async function getUserSpeciesCounts(username, placeId = null, projectId = null, taxonId = null, excludeParam = "") {
+      async function getUserSpeciesCounts(username, placeId = null, projectId = null, taxaParams = "") {
         updateProgress(0, "Fetching species list...", "");
 
         const perPage = 500;
@@ -1332,8 +1261,7 @@
         if (username) baseUrl += `&user_login=${username}`;
         if (placeId) baseUrl += `&place_id=${placeId}`;
         if (projectId) baseUrl += `&project_id=${projectId}`;
-        if (taxonId) baseUrl += `&taxon_id=${taxonId}`;
-        baseUrl += excludeParam;
+        baseUrl += taxaParams;
         if (speciesStatus) baseUrl += `&${speciesStatus}=true`;
 
         // Fetch first page to get total count
@@ -1578,12 +1506,12 @@
 
         const username = document.getElementById("username").value.trim();
         const placeName = placeInput.value.trim();
-        const taxonName = taxonInput.value.trim();
+        const taxonName = includeTaxa.getNames();
 
         // Build filename with optional filters
         let filename = `lifelist_${username}`;
         if (placeName) filename += `_${placeName.replace(/[^a-zA-Z0-9]/g, "_")}`;
-        if (taxonName) filename += `_${taxonName.replace(/[^a-zA-Z0-9]/g, "_")}`;
+        if (taxonName) filename += `_${taxonName.replace(/[^a-zA-Z0-9]/g, "_").slice(0, 80)}`;
         filename += `_${new Date().toISOString().split("T")[0]}.csv`;
 
         const headers = ["Number", "Common Name", "Scientific Name", "Date", "Observation URL"];
@@ -1611,7 +1539,7 @@
         const username = document.getElementById("username").value.trim() || null;
         let placeId = placeIdInput.value || null;
         const projectId = projectIdInput.value || null;
-        const taxonId = taxonIdInput.value || null;
+        const taxaParams = includeTaxa.getParams() + excludeTaxa.getParams();
         const excludeParam = excludeTaxa.getParams();
 
         // The place box can show a name while nothing is picked; never drop that filter silently
@@ -1644,7 +1572,6 @@
         hideError("error");
         autocompleteEl.classList.remove("active");
         placeAutocompleteEl.classList.remove("active");
-        taxonAutocompleteEl.classList.remove("active");
         isSearching = true;
         lifelistData = [];
         document.getElementById("searchBtn").disabled = true;
@@ -1657,10 +1584,10 @@
 
         try {
           // Step 1: Get all species counts for the user (with optional filters)
-          const allSpecies = await getUserSpeciesCounts(username, placeId, projectId, taxonId, excludeParam);
+          const allSpecies = await getUserSpeciesCounts(username, placeId, projectId, taxaParams);
 
           if (allSpecies.length === 0) {
-            if (username && !placeId && !projectId && !taxonId && !excludeParam) {
+            if (username && !placeId && !projectId && !taxaParams) {
               showWelcome("error", "🌱 No observations yet! Record your first sighting on iNaturalist and your lifelist will start growing here.");
             } else {
               showError("error", username ? "No species found for this user" : "No species found for this place/project");

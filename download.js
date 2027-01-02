@@ -19,9 +19,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const periodEl = document.getElementById("observedPeriod");
     const periodNote = periodEl ? periodEl.textContent.trim() : "";
 
-    // Get taxon name from the taxon input
-    const taxonInput = document.getElementById("taxonInput");
-    let taxonName = taxonInput && taxonInput.value.trim() ? taxonInput.value.trim() : "All Species";
+    // Taxa of the search on screen (set by script.js)
+    const taxonName = document.getElementById("speciesGrid").dataset.taxa || "All Species";
 
     // Check if we have a project selected
     const projectName = localStorage.getItem("inatProject");
@@ -79,6 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
     a.href = url;
     a.download = `species-list-${fileNameLocationName}-${taxonName
       .replace(/[^a-z0-9]/gi, "-")
+      .slice(0, 80)
       .toLowerCase()}-${currentDate.replace(/\//g, "-")}.txt`;
     document.body.appendChild(a);
     a.click();
