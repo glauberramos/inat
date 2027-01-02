@@ -1598,6 +1598,14 @@
           total: 100,
           completed: annotatedObservationsCount >= 100,
         };
+        const annotatedObservation1000 = calculateCountAchievement(
+          annotatedObservationsCount,
+          1000
+        );
+        const annotatedObservation10000 = calculateCountAchievement(
+          annotatedObservationsCount,
+          10000
+        );
 
         // Project participation achievement
         const projectParticipant = {
@@ -1942,6 +1950,8 @@
           soundPhotoObservation,
           annotatedObservation50,
           annotatedObservation100,
+          annotatedObservation1000,
+          annotatedObservation10000,
           projectParticipant,
           projectCreator,
           taxonPhotoAchievement,
@@ -2141,7 +2151,8 @@
 
         const communityAchievements = [
           favorited10, mostFavorited10, taxonPhotoAchievement,
-          annotatedObservation50, annotatedObservation100, projectParticipant, projectCreator,
+          annotatedObservation50, annotatedObservation100, annotatedObservation1000, annotatedObservation10000,
+          projectParticipant, projectCreator,
           cityNatureChallenge1, cityNatureChallenge3
         ];
 
@@ -2750,6 +2761,24 @@
                 "Super Annotator",
                 "Annotate 100 observations",
                 annotatedObservation100.current > 0
+                  ? `https://www.inaturalist.org/observations?annotation_user_id=${currentUsername}&verifiable=any`
+                  : null
+              )}
+              ${renderAchievementCard(
+                annotatedObservation1000,
+                "🏷️",
+                "Master Annotator",
+                "Annotate 1,000 observations",
+                annotatedObservation1000.current > 0
+                  ? `https://www.inaturalist.org/observations?annotation_user_id=${currentUsername}&verifiable=any`
+                  : null
+              )}
+              ${renderAchievementCard(
+                annotatedObservation10000,
+                "🏷️",
+                "Legend Annotator",
+                "Annotate 10,000 observations",
+                annotatedObservation10000.current > 0
                   ? `https://www.inaturalist.org/observations?annotation_user_id=${currentUsername}&verifiable=any`
                   : null
               )}
