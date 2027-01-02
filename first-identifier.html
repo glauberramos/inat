@@ -231,8 +231,6 @@
         gap: 15px;
       }
       .species-item {
-        display: flex;
-        flex-direction: column;
         border: 1px solid #eee;
         border-radius: 8px;
         overflow: hidden;
@@ -272,17 +270,17 @@
         color: #999;
         font-size: 13px;
       }
+      /* The link wraps the whole card, so all of it is clickable */
       .species-link {
-        margin-top: auto;
-        padding-top: 4px;
-        font-size: 14px;
-      }
-      .species-link {
-        color: #74ac00;
+        display: block;
+        height: 100%;
+        color: inherit;
         text-decoration: none;
       }
-      .species-link:hover {
-        text-decoration: underline;
+      .species-link:focus-visible {
+        outline: 2px solid #74ac00;
+        outline-offset: -2px;
+        border-radius: 8px;
       }
       .no-results {
         grid-column: 1 / -1;
@@ -938,7 +936,12 @@
         const formattedDate = sp.createdAt
           ? new Date(sp.createdAt).toLocaleDateString()
           : "Unknown";
+        // Without an observation to open, the card is a plain, unclickable <a>
+        const href = sp.observationId
+          ? ` href="https://www.inaturalist.org/observations/${sp.observationId}" target="_blank"`
+          : "";
         li.innerHTML = `
+        <a class="species-link"${href}>
         <img class="species-image" src="${escapeHtml(
           sp.imageUrl || "https://via.placeholder.com/80?text=No+Image"
         )}" alt="${escapeHtml(sp.commonName)}">
@@ -946,12 +949,8 @@
           <div class="species-name">${escapeHtml(sp.commonName)}${rankLabel}</div>
           <div class="species-scientific">${escapeHtml(sp.taxonName)}</div>
           <div class="species-date">First identified: ${formattedDate}</div>
-          ${
-            sp.observationId
-              ? `<a class="species-link" href="https://www.inaturalist.org/observations/${sp.observationId}" target="_blank">View observation</a>`
-              : ""
-          }
         </div>
+        </a>
       `;
         listEl.appendChild(li);
       }
