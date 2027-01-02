@@ -353,6 +353,18 @@ body.speciesdex-page .checkbox-container {
   padding: 6px 0;
 }
 
+/* dark-mode.css gives this row a visible box, so it needs side padding */
+html.dark-mode:not(.retro-mode) body.speciesdex-page .checkbox-container {
+  padding: 8px 8px 8px 16px;
+}
+
+/* The place name stacks above the buttons here, so keep the sides even */
+@media (max-width: 768px) {
+  html.dark-mode:not(.retro-mode) body.speciesdex-page .checkbox-container {
+    padding: 8px;
+  }
+}
+
 body.speciesdex-page .location-name {
   font-family: var(--dex-display);
   font-weight: 600;
