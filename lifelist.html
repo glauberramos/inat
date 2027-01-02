@@ -773,6 +773,10 @@
         <input type="checkbox" id="casualCheckbox" checked />
         Include casual
       </label>
+      <label class="checkbox-label" title="Hide taxa only identified to genus, family or other higher ranks">
+        <input type="checkbox" id="speciesOnlyCheckbox" />
+        Species level only
+      </label>
     </div>
 
     <div class="error" id="error"></div>
@@ -1198,6 +1202,13 @@
         startSearch();
       });
 
+      const speciesOnlyCheckbox = document.getElementById("speciesOnlyCheckbox");
+      speciesOnlyCheckbox.checked = localStorage.getItem("lifelistSpeciesOnly") === "true";
+      speciesOnlyCheckbox.addEventListener("change", () => {
+        localStorage.setItem("lifelistSpeciesOnly", speciesOnlyCheckbox.checked);
+        startSearch();
+      });
+
       function updatePhotos() {
         const useSpeciesPhoto = speciesPhotoCheckbox.checked;
         // Create a map of taxonId to species data
@@ -1264,6 +1275,8 @@
         if (projectId) baseUrl += `&project_id=${projectId}`;
         baseUrl += taxaParams;
         if (speciesStatus) baseUrl += `&${speciesStatus}=true`;
+        // "Species or finer": rank=species would drop species only recorded as a subspecies
+        if (speciesOnlyCheckbox.checked) baseUrl += "&hrank=species";
 
         // Fetch first page to get total count
         updateProgress(0, "Fetching species list (page 1)...", "");
@@ -1588,7 +1601,7 @@
           const allSpecies = await getUserSpeciesCounts(username, placeId, projectId, taxaParams);
 
           if (allSpecies.length === 0) {
-            if (username && !placeId && !projectId && !taxaParams) {
+            if (username && !placeId && !projectId && !taxaParams && !speciesOnlyCheckbox.checked) {
               showWelcome("error", "🌱 No observations yet! Record your first sighting on iNaturalist and your lifelist will start growing here.");
             } else {
               showError("error", username ? "No species found for this user" : "No species found for this place/project");

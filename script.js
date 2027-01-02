@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const threatenedCheckbox = document.getElementById("threatenedCheckbox");
   const endemicCheckbox = document.getElementById("endemicCheckbox");
   const verifiableCheckbox = document.getElementById("verifiableCheckbox");
+  const speciesOnlyCheckbox = document.getElementById("speciesOnlyCheckbox");
   const languageSelect = document.getElementById("languageSelect");
   const downloadButton = document.getElementById("downloadButton");
   const locationName = document.getElementById("locationName");
@@ -474,6 +475,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const verifiable = verifiableCheckbox && verifiableCheckbox.checked ? "&verifiable=true" : "";
     // Only needed here: the user's own list is just matched against these species
     const excludeParam = excludeTaxa.getParams();
+    // "Species or finer": rank=species would drop species only recorded as a subspecies
+    const rankParam = speciesOnlyCheckbox && speciesOnlyCheckbox.checked ? "&hrank=species" : "";
     const limit = document.getElementById("limitSelect").value;
     const selectedLanguage = languageSelect ? languageSelect.value : "en";
     const languageParam = commonNameParams(selectedLanguage);
@@ -510,7 +513,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (limit === "5000") {
       const getSpeciesCounts = (page = 1) =>
         fetch(
-          `${baseUrl}&per_page=500&page=${page}${taxonParam}${captiveParam}${researchGrade}${threatened}${endemic}${verifiable}${languageParam}${monthParam}${dateParam}${excludeParam}`
+          `${baseUrl}&per_page=500&page=${page}${taxonParam}${captiveParam}${researchGrade}${threatened}${endemic}${verifiable}${languageParam}${monthParam}${dateParam}${excludeParam}${rankParam}`
         )
           .then((response) => response.json())
           .then((data) => data.results);
@@ -526,13 +529,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const results = [];
 
       // First call: get first 500 species
-      const url1 = `${baseUrl}&per_page=500${taxonParam}${captiveParam}${researchGrade}${threatened}${endemic}${verifiable}${languageParam}${monthParam}${dateParam}${excludeParam}`;
+      const url1 = `${baseUrl}&per_page=500${taxonParam}${captiveParam}${researchGrade}${threatened}${endemic}${verifiable}${languageParam}${monthParam}${dateParam}${excludeParam}${rankParam}`;
       const response1 = await fetch(url1);
       const data1 = await response1.json();
       results.push(...data1.results);
 
       // Second call: get next 500 species (page 2)
-      const url2 = `${baseUrl}&per_page=500&page=2${taxonParam}${captiveParam}${researchGrade}${threatened}${endemic}${verifiable}${languageParam}${monthParam}${dateParam}${excludeParam}`;
+      const url2 = `${baseUrl}&per_page=500&page=2${taxonParam}${captiveParam}${researchGrade}${threatened}${endemic}${verifiable}${languageParam}${monthParam}${dateParam}${excludeParam}${rankParam}`;
       const response2 = await fetch(url2);
       const data2 = await response2.json();
       results.push(...data2.results);
@@ -540,7 +543,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return results;
     } else {
       // Regular single API call for other limits
-      const url = `${baseUrl}&per_page=${limit}${taxonParam}${captiveParam}${researchGrade}${threatened}${endemic}${verifiable}${languageParam}${monthParam}${dateParam}${excludeParam}`;
+      const url = `${baseUrl}&per_page=${limit}${taxonParam}${captiveParam}${researchGrade}${threatened}${endemic}${verifiable}${languageParam}${monthParam}${dateParam}${excludeParam}${rankParam}`;
       const response = await fetch(url);
       const data = await response.json();
 
